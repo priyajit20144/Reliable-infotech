@@ -73,4 +73,34 @@ export const adminService = {
   async getAllInquiries() {
     return apiRequest<{ success: boolean; count: number; data: ProjectInquiry[] }>('/admin/inquiries');
   },
+
+  async getAllContacts() {
+    return apiRequest<{
+      success: boolean;
+      count: number;
+      data: Array<{
+        _id: string;
+        name: string;
+        email: string;
+        phone?: string;
+        subject?: string;
+        message: string;
+        status: 'UNREAD' | 'READ' | 'REPLIED' | 'RESOLVED';
+        createdAt: string;
+      }>;
+    }>('/admin/contacts');
+  },
+
+  async updateContactStatus(id: string, status: 'UNREAD' | 'READ' | 'REPLIED' | 'RESOLVED') {
+    return apiRequest<{ success: boolean; data: any }>(`/admin/contacts/${id}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ status }),
+    });
+  },
+
+  async deleteContact(id: string) {
+    return apiRequest<{ success: boolean; message: string }>(`/admin/contacts/${id}`, {
+      method: 'DELETE',
+    });
+  },
 };

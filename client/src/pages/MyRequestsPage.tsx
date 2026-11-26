@@ -15,6 +15,7 @@ import { requestService } from '../services/requestService';
 import { adminService } from '../services/adminService';
 import { useAuth } from '../context/AuthContext';
 import { CustomRequest, CustomRequestStatus } from '../types';
+import { websocketService } from '../services/websocketService';
 import { Card } from '../components/common/Card';
 import { Badge } from '../components/common/Badge';
 import { Button } from '../components/common/Button';
@@ -63,6 +64,40 @@ export const MyRequestsPage: React.FC = () => {
       }
     };
     fetchRequests();
+
+    const unsubNew = websocketService.subscribe('NEW_CUSTOM_REQUEST', (created: any) => {
+      if (!created?._id) return;
+      setRequests((prev) => (prev.some((r) => r._id === created._id) ? prev : [created, ...prev]));
+      if (isTeamMember) {
+        setAllClientRequests((prev) =>
+          prev.some((r) => r._id === created._id) ? prev : [created, ...prev]
+        );
+      }
+    });
+
+    const unsubUpd = websocketService.subscribe('REQUEST_UPDATED', (updated: any) => {
+      if (!updated?._id) return;
+      setRequests((prev) => prev.map((r) => (r._id === updated._id ? { ...r, ...updated } : r)));
+      if (isTeamMember) {
+        setAllClientRequests((prev) =>
+          prev.map((r) => (r._id === updated._id ? { ...r, ...updated } : r))
+        );
+      }
+    });
+
+    const unsubDel = websocketService.subscribe('REQUEST_DELETED', (payload: any) => {
+      if (!payload?._id) return;
+      setRequests((prev) => prev.filter((r) => r._id !== payload._id));
+      if (isTeamMember) {
+        setAllClientRequests((prev) => prev.filter((r) => r._id !== payload._id));
+      }
+    });
+
+    return () => {
+      unsubNew();
+      unsubUpd();
+      unsubDel();
+    };
   }, [isTeamMember]);
 
   const activeList = isTeamMember && scope === 'all' ? allClientRequests : requests;

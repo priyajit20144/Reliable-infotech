@@ -4,32 +4,28 @@ import {
   Bell,
   Menu,
   ChevronDown,
-  User as UserIcon,
   LogOut,
   ExternalLink,
-  Check,
-  Shield,
-  Layers,
-  Sparkles,
   Settings,
+  CheckCheck,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import { useNotifications } from '../../context/NotificationContext';
 import { useNavigate, Link } from 'react-router-dom';
 
 interface AdminNavbarProps {
   onOpenMobileSidebar: () => void;
   searchQuery: string;
   onSearchChange: (q: string) => void;
-  unreadCount?: number;
 }
 
 export const AdminNavbar: React.FC<AdminNavbarProps> = ({
   onOpenMobileSidebar,
   searchQuery,
   onSearchChange,
-  unreadCount = 5,
 }) => {
   const { user, logout } = useAuth();
+  const { notifications, unreadCount, markAsRead, markAllAsRead } = useNotifications();
   const navigate = useNavigate();
   const [showNotifications, setShowNotifications] = useState(false);
   const [showUserMenu, setShowUserMenu] = useState(false);
@@ -37,7 +33,6 @@ export const AdminNavbar: React.FC<AdminNavbarProps> = ({
   const notifRef = useRef<HTMLDivElement>(null);
   const userMenuRef = useRef<HTMLDivElement>(null);
 
-  // Keyboard shortcut listener (Cmd+K / Ctrl+K)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
@@ -49,7 +44,6 @@ export const AdminNavbar: React.FC<AdminNavbarProps> = ({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  // Click outside listener
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       if (notifRef.current && !notifRef.current.contains(e.target as Node)) {
@@ -68,49 +62,20 @@ export const AdminNavbar: React.FC<AdminNavbarProps> = ({
     navigate('/login');
   };
 
-  const notificationsList = [
-    {
-      id: '1',
-      title: 'New project inquiry received',
-      desc: 'E-commerce Website requirement by rahul@example.com',
-      time: '2 hours ago',
-      unread: true,
-    },
-    {
-      id: '2',
-      title: 'Custom request submitted',
-      desc: 'Business Website Development #REQ-002',
-      time: '3 hours ago',
-      unread: true,
-    },
-    {
-      id: '3',
-      title: 'User registered',
-      desc: 'rahul@example.com created a client account',
-      time: '4 hours ago',
-      unread: true,
-    },
-    {
-      id: '4',
-      title: 'Request status updated',
-      desc: '#REQ-001 moved to Under Review',
-      time: '5 hours ago',
-      unread: false,
-    },
-    {
-      id: '5',
-      title: 'New message received',
-      desc: 'Discussion on project #PRJ-003',
-      time: '6 hours ago',
-      unread: false,
-    },
-  ];
+  const formatTimeAgo = (ts?: string) => {
+    if (!ts) return 'Just now';
+    const diff = Date.now() - new Date(ts).getTime();
+    const mins = Math.floor(diff / 60000);
+    if (mins < 1) return 'Just now';
+    if (mins < 60) return `${mins}m ago`;
+    const hrs = Math.floor(mins / 60);
+    if (hrs < 24) return `${hrs}h ago`;
+    return `${Math.floor(hrs / 24)}d ago`;
+  };
 
   return (
     <header className="sticky top-0 z-30 h-16 w-full bg-[#121212]/95 backdrop-blur-md border-b border-[#262626] px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-4">
-      {/* Left Area: Mobile Menu Trigger + Search Bar */}
       <div className="flex items-center gap-2 sm:gap-4 flex-1 min-w-0 max-w-xl">
-        {/* Mobile Hamburger Button */}
         <button
           onClick={onOpenMobileSidebar}
           className="lg:hidden p-2 text-[#888888] hover:text-[#EEEEEE] hover:bg-[#181818] transition-colors shrink-0"
@@ -119,7 +84,6 @@ export const AdminNavbar: React.FC<AdminNavbarProps> = ({
           <Menu className="w-5 h-5" />
         </button>
 
-        {/* Global Search Bar */}
         <div className="relative w-full max-w-md min-w-0">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#777777] pointer-events-none" />
           <input
@@ -139,7 +103,6 @@ export const AdminNavbar: React.FC<AdminNavbarProps> = ({
         </div>
       </div>
 
-      {/* Right Area: Notification Bell & Admin Profile */}
       <div className="flex items-center gap-1.5 sm:gap-4 shrink-0">
         {/* Notification Bell Dropdown */}
         <div className="relative" ref={notifRef}>
@@ -150,55 +113,89 @@ export const AdminNavbar: React.FC<AdminNavbarProps> = ({
           >
             <Bell className="w-5 h-5" />
             {unreadCount > 0 && (
-              <span className="absolute top-1.5 right-1.5 w-4 h-4 bg-[#EEEEEE] text-[#0B0B0B] text-[10px] font-mono font-bold flex items-center justify-center">
-                {unreadCount}
+              <span className="absolute top-1 right-1 min-w-[16px] h-4 px-1 bg-[#EEEEEE] text-[#0B0B0B] text-[10px] font-mono font-bold flex items-center justify-center">
+                {unreadCount > 99 ? '99+' : unreadCount}
               </span>
             )}
           </button>
 
-          {/* Notifications Dropdown Panel */}
           {showNotifications && (
-            <div className="nf-frame absolute right-0 sm:right-0 mt-2 w-[calc(100vw-1.5rem)] max-w-sm bg-[#121212] border border-[#262626] shadow-2xl z-50">
+            <div className="nf-frame fixed inset-x-3 top-16 sm:inset-x-auto sm:top-auto sm:absolute sm:right-0 sm:mt-2 sm:w-96 bg-[#121212] border border-[#262626] shadow-2xl z-50">
               <span className="nf-c nf-c-tl" />
               <span className="nf-c nf-c-tr" />
               <span className="nf-c nf-c-bl" />
               <span className="nf-c nf-c-br" />
 
-              <div className="p-3.5 border-b border-[#262626] flex items-center justify-between">
+              <div className="p-3.5 border-b border-[#262626] flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-xs font-bold text-[#EEEEEE] uppercase tracking-wider">Telemetry Notifications</span>
-                  <span className="px-1.5 py-0.2 text-[10px] font-mono bg-[#181818] text-[#AAAAAA] border border-[#262626]">
+                  <span className="font-mono text-xs font-bold text-[#EEEEEE] uppercase tracking-wider">
+                    Live Notifications
+                  </span>
+                  <span className="px-1.5 py-0.5 text-[10px] font-mono bg-[#181818] text-[#AAAAAA] border border-[#262626]">
                     {unreadCount} New
                   </span>
                 </div>
-                <button
-                  onClick={() => setShowNotifications(false)}
-                  className="text-[11px] font-mono text-[#888888] hover:text-[#EEEEEE] transition-colors"
-                >
-                  Close
-                </button>
+                {unreadCount > 0 ? (
+                  <button
+                    onClick={markAllAsRead}
+                    className="inline-flex items-center gap-1 text-[11px] font-mono text-[#AAAAAA] hover:text-[#EEEEEE] transition-colors"
+                  >
+                    <CheckCheck className="w-3.5 h-3.5" />
+                    <span>Mark read</span>
+                  </button>
+                ) : (
+                  <button
+                    onClick={() => setShowNotifications(false)}
+                    className="text-[11px] font-mono text-[#888888] hover:text-[#EEEEEE] transition-colors"
+                  >
+                    Close
+                  </button>
+                )}
               </div>
 
               <div className="max-h-80 overflow-y-auto divide-y divide-[#262626]">
-                {notificationsList.map((n) => (
-                  <div
-                    key={n.id}
-                    className={`p-3 text-left transition-colors hover:bg-[#181818] flex items-start gap-3 ${
-                      n.unread ? 'bg-[#181818]/60' : ''
-                    }`}
-                  >
-                    <div
-                      className={`w-2 h-2 mt-1.5 shrink-0 ${
-                        n.unread ? 'bg-[#EEEEEE]' : 'bg-[#444444]'
-                      }`}
-                    />
-                    <div className="min-w-0 flex-1">
-                      <p className="text-xs font-semibold text-[#EEEEEE] truncate">{n.title}</p>
-                      <p className="text-[11px] text-[#888888] mt-0.5 line-clamp-2">{n.desc}</p>
-                      <span className="text-[10px] font-mono text-[#666666] mt-1 block">{n.time}</span>
-                    </div>
+                {notifications.length === 0 ? (
+                  <div className="p-6 text-center text-xs font-mono text-[#777777]">
+                    No notifications recorded yet.
                   </div>
-                ))}
+                ) : (
+                  notifications.slice(0, 8).map((n) => (
+                    <button
+                      type="button"
+                      key={n._id}
+                      onClick={() => markAsRead(n._id)}
+                      className={`w-full p-3 text-left transition-colors hover:bg-[#181818] flex items-start gap-3 ${
+                        !n.isRead ? 'bg-[#181818]/60' : ''
+                      }`}
+                    >
+                      <div
+                        className={`w-2 h-2 mt-1.5 shrink-0 ${
+                          !n.isRead ? 'bg-[#EEEEEE]' : 'bg-[#444444]'
+                        }`}
+                      />
+                      <div className="min-w-0 flex-1">
+                        <p className="text-xs font-semibold text-[#EEEEEE] truncate">{n.title}</p>
+                        <p className="text-[11px] text-[#888888] mt-0.5 line-clamp-2">{n.message}</p>
+                        <span className="text-[10px] font-mono text-[#666666] mt-1 block">
+                          {formatTimeAgo(n.createdAt)}
+                        </span>
+                      </div>
+                    </button>
+                  ))
+                )}
+              </div>
+
+              <div className="p-2.5 border-t border-[#262626] text-center bg-[#0F0F0F]">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowNotifications(false);
+                    navigate('/admin?tab=notifications');
+                  }}
+                  className="text-[11px] font-mono text-[#CCCCCC] hover:text-white transition-colors"
+                >
+                  Open Notification Center →
+                </button>
               </div>
             </div>
           )}
@@ -227,14 +224,13 @@ export const AdminNavbar: React.FC<AdminNavbarProps> = ({
                 {user?.name?.split(' ')[0] || 'Admin'}
               </p>
               <p className="text-[9px] font-mono text-[#777777] uppercase tracking-wider mt-1 leading-none">
-                Master Admin
+                {user?.role === 'TEAM_MEMBER' ? 'Team Member' : 'Master Admin'}
               </p>
             </div>
 
             <ChevronDown className="w-3.5 h-3.5 text-[#888888] group-hover:text-white transition-transform duration-200" />
           </button>
 
-          {/* User Profile Dropdown Menu */}
           {showUserMenu && (
             <div className="nf-frame absolute right-0 mt-2 w-56 bg-[#121212] border border-[#262626] shadow-2xl py-1.5 z-50">
               <span className="nf-c nf-c-tl" />
@@ -244,9 +240,11 @@ export const AdminNavbar: React.FC<AdminNavbarProps> = ({
 
               <div className="px-3.5 py-2 border-b border-[#262626]">
                 <p className="text-xs font-bold text-[#EEEEEE]">{user?.name || 'Administrator'}</p>
-                <p className="text-[10px] font-mono text-[#888888] truncate">{user?.email || 'admin@reliableinfotech.io'}</p>
+                <p className="text-[10px] font-mono text-[#888888] truncate">
+                  {user?.email || 'admin@reliableinfotech.io'}
+                </p>
                 <span className="inline-block mt-1 px-1.5 py-0.5 text-[9px] font-mono font-bold bg-[#181818] text-[#CCCCCC] border border-[#333333]">
-                  SUPER ADMIN
+                  {user?.role === 'TEAM_MEMBER' ? 'TEAM MEMBER' : 'SUPER ADMIN'}
                 </span>
               </div>
 

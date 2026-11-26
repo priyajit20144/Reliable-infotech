@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { PieChart, ChevronDown } from 'lucide-react';
+import { CustomRequest } from '../../types';
 
 interface RequestTypeItem {
   id: string;
@@ -9,20 +10,55 @@ interface RequestTypeItem {
   color: string;
 }
 
-export const AdminRequestTypesDonut: React.FC = () => {
-  const [filterPeriod, setFilterPeriod] = useState<'month' | 'last_month' | 'all'>('month');
+interface AdminRequestTypesDonutProps {
+  requests?: CustomRequest[];
+  inquiriesCount?: number;
+}
+
+export const AdminRequestTypesDonut: React.FC<AdminRequestTypesDonutProps> = ({
+  requests = [],
+  inquiriesCount = 0,
+}) => {
+  const [filterPeriod, setFilterPeriod] = useState<'month' | 'last_month' | 'all'>('all');
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [hoveredSegment, setHoveredSegment] = useState<string | null>(null);
 
-  const items: RequestTypeItem[] = [
-    { id: 'custom', label: 'Custom Website', percent: 46, count: 22, color: '#8B5CF6' },
-    { id: 'inquiry', label: 'Project Inquiry', percent: 25, count: 12, color: '#3B82F6' },
-    { id: 'existing', label: 'Existing Project', percent: 15, count: 7, color: '#06B6D4' },
-    { id: 'support', label: 'Support', percent: 10, count: 5, color: '#F59E0B' },
-    { id: 'other', label: 'Other', percent: 4, count: 2, color: '#64748B' },
-  ];
+  const filteredRequests = requests.filter((r) => {
+    if (filterPeriod === 'all' || !r.createdAt) return true;
+    const d = new Date(r.createdAt);
+    const now = new Date();
+    const diffDays = (now.getTime() - d.getTime()) / (1000 * 60 * 60 * 24);
+    if (filterPeriod === 'month') return diffDays <= 30;
+    return diffDays > 30 && diffDays <= 60;
+  });
 
-  const totalCount = items.reduce((sum, item) => sum + item.count, 0);
+  const palette = ['#8B5CF6', '#3B82F6', '#06B6D4', '#F59E0B', '#64748B'];
+  const countsMap = new Map<string, number>();
+  filteredRequests.forEach((r) => {
+    const key = r.websiteType || 'Custom Website';
+    countsMap.set(key, (countsMap.get(key) || 0) + 1);
+  });
+  if (inquiriesCount > 0 && filterPeriod === 'all') {
+    countsMap.set('Project Inquiry', inquiriesCount);
+  }
+
+  const rawEntries = Array.from(countsMap.entries());
+  const rawTotal = rawEntries.reduce((acc, [, c]) => acc + c, 0);
+
+  const items: RequestTypeItem[] =
+    rawTotal > 0
+      ? rawEntries.slice(0, 5).map(([label, count], idx) => ({
+          id: `seg_${idx}`,
+          label,
+          count,
+          percent: Math.max(1, Math.round((count / rawTotal) * 100)),
+          color: palette[idx % palette.length],
+        }))
+      : [
+          { id: 'empty', label: 'No Requests Yet', percent: 100, count: 0, color: '#262626' },
+        ];
+
+  const totalCount = rawTotal;
 
   // SVG Donut calculation
   const size = 180;

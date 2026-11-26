@@ -3,33 +3,39 @@ type WebSocketEventHandler = (payload: any) => void;
 class WebSocketService {
   private ws: WebSocket | null = null;
   private listeners: Map<string, Set<WebSocketEventHandler>> = new Map();
-  private reconnectTimeout: NodeJS.Timeout | null = null;
-  private pingInterval: NodeJS.Timeout | null = null;
+  private reconnectTimeout: ReturnType<typeof setTimeout> | null = null;
+  private pingInterval: ReturnType<typeof setInterval> | null = null;
   private reconnectAttempts = 0;
-  private maxReconnectAttempts = 15;
+  private maxReconnectAttempts = 10;
   private isExplicitlyClosed = false;
   private lastPingTime = 0;
   private latency = 0;
   private currentUser: { id?: string; role?: string } | null = null;
 
   constructor() {
-    // Auto-connect when in browser environment
     if (typeof window !== 'undefined') {
       this.connect();
     }
   }
 
   private getWebSocketUrl(): string {
+    const customWs = import.meta.env.VITE_WS_URL || '';
+    if (customWs.startsWith('ws://') || customWs.startsWith('wss://')) {
+      return customWs;
+    }
+
     const customApi = import.meta.env.VITE_API_URL || '';
     if (customApi.startsWith('http')) {
-      const url = new URL(customApi);
-      const protocol = url.protocol === 'https:' ? 'wss:' : 'ws:';
-      return `${protocol}//${url.host}/ws`;
+      try {
+        const url = new URL(customApi);
+        const protocol = url.protocol === 'https:' ? 'wss:' : 'ws:';
+        return `${protocol}//${url.host}/ws`;
+      } catch {
+        // Ignore invalid VITE_API_URL
+      }
     }
-    // Fallback: check if running on vite dev port 5173 -> connect to backend 5000
-    if (window.location.port === '5173' || window.location.port === '5174') {
-      return `ws://${window.location.hostname}:5000/ws`;
-    }
+
+    // Always use same-origin /ws so Vite dev proxy and production TLS/reverse-proxy work uniformly
     const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
     return `${protocol}//${window.location.host}/ws`;
   }
@@ -39,8 +45,11 @@ class WebSocketService {
       this.currentUser = user;
     }
 
-    if (this.ws && (this.ws.readyState === WebSocket.OPEN || this.ws.readyState === WebSocket.CONNECTING)) {
-      if (user) {
+    if (
+      this.ws &&
+      (this.ws.readyState === WebSocket.OPEN || this.ws.readyState === WebSocket.CONNECTING)
+    ) {
+      if (user && this.ws.readyState === WebSocket.OPEN) {
         this.identify(user);
       }
       return;
@@ -54,13 +63,13 @@ class WebSocketService {
       if (this.currentUser?.id) params.set('userId', this.currentUser.id);
       if (this.currentUser?.role) params.set('role', this.currentUser.role);
 
-      const fullUrl = `${baseUrl}${params.toString() ? '?' + params.toString() : ''}`;
+      const fullUrl = `${baseUrl}${params.toString() ? `?${params.toString()}` : ''}`;
       this.ws = new WebSocket(fullUrl);
 
       this.ws.onopen = () => {
-        console.log('[WebSocket] Connected to real-time gateway');
         this.reconnectAttempts = 0;
         this.startHeartbeat();
+        this.sendPing();
         this.emit('STATUS_CHANGE', { connected: true, latency: this.latency });
 
         if (this.currentUser) {
@@ -72,31 +81,33 @@ class WebSocketService {
         try {
           const message = JSON.parse(event.data);
           if (message.type === 'PONG') {
-            this.latency = Date.now() - this.lastPingTime;
+            const clientTs = message.payload?.clientTimestamp ?? this.lastPingTime;
+            this.latency = clientTs ? Math.max(1, Date.now() - Number(clientTs)) : this.latency;
             this.emit('PONG', { latency: this.latency });
+            this.emit('STATUS_CHANGE', { connected: true, latency: this.latency });
             return;
           }
 
           if (message.type) {
             this.emit(message.type, message.payload);
           }
-        } catch (e) {
+        } catch {
           // Non-JSON message
         }
       };
 
       this.ws.onclose = () => {
         this.stopHeartbeat();
-        this.emit('STATUS_CHANGE', { connected: false });
+        this.emit('STATUS_CHANGE', { connected: false, latency: 0 });
         if (!this.isExplicitlyClosed) {
           this.scheduleReconnect();
         }
       };
 
-      this.ws.onerror = (err) => {
-        console.warn('[WebSocket] Connection warning:', err);
+      this.ws.onerror = () => {
+        // Handled cleanly by onclose reconnect cycle
       };
-    } catch (err) {
+    } catch {
       this.scheduleReconnect();
     }
   }
@@ -106,19 +117,44 @@ class WebSocketService {
     this.send('IDENTIFY', { userId: user.id, role: user.role });
   }
 
+  public resetIdentity() {
+    this.currentUser = null;
+    this.send('IDENTIFY', { userId: null, role: 'GUEST' });
+  }
+
+  public sendTyping(
+    conversationId: string,
+    isTyping: boolean,
+    senderName?: string,
+    recipientId?: string
+  ) {
+    this.send('TYPING', {
+      conversationId,
+      isTyping,
+      senderName,
+      recipientId,
+      userId: this.currentUser?.id,
+      role: this.currentUser?.role,
+    });
+  }
+
   public send(type: string, payload: any) {
     if (this.ws && this.ws.readyState === WebSocket.OPEN) {
       this.ws.send(JSON.stringify({ type, payload }));
     }
   }
 
+  public sendPing() {
+    if (this.ws && this.ws.readyState === WebSocket.OPEN) {
+      this.lastPingTime = Date.now();
+      this.ws.send(JSON.stringify({ type: 'PING', payload: { clientTimestamp: this.lastPingTime } }));
+    }
+  }
+
   private startHeartbeat() {
     this.stopHeartbeat();
     this.pingInterval = setInterval(() => {
-      if (this.ws && this.ws.readyState === WebSocket.OPEN) {
-        this.lastPingTime = Date.now();
-        this.ws.send(JSON.stringify({ type: 'PING' }));
-      }
+      this.sendPing();
     }, 25000);
   }
 
@@ -132,7 +168,6 @@ class WebSocketService {
   private scheduleReconnect() {
     if (this.reconnectTimeout) return;
     if (this.reconnectAttempts >= this.maxReconnectAttempts) {
-      console.warn('[WebSocket] Maximum reconnect attempts reached.');
       return;
     }
 
@@ -168,13 +203,12 @@ class WebSocketService {
       });
     }
 
-    // Also trigger wildcard listeners
     const wildcardHandlers = this.listeners.get('*');
     if (wildcardHandlers) {
       wildcardHandlers.forEach((handler) => {
         try {
           handler({ type: eventType, payload });
-        } catch (e) {}
+        } catch {}
       });
     }
   }

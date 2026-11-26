@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import {
   Home,
   ChevronRight,
@@ -32,6 +32,7 @@ import { Footer } from '../components/layout/Footer';
 import { Modal } from '../components/common/Modal';
 import { Button } from '../components/common/Button';
 import { projectService } from '../services/projectService';
+import { websocketService } from '../services/websocketService';
 import { Project } from '../types';
 import { CatalogFilterSidebar } from '../components/projects/CatalogFilterSidebar';
 import { useAuth } from '../context/AuthContext';
@@ -53,15 +54,17 @@ interface CatalogProject {
   rating?: number;
   likesCount?: number;
   features?: string[];
+  createdAt?: string;
 }
 
 export const ProjectsPage: React.FC = () => {
   const { user } = useAuth();
-  // Clean showcase portfolio (dynamically fetched from database)
+  const [searchParams] = useSearchParams();
+  const initialQuery = searchParams.get('q') || '';
   const initialProjects: CatalogProject[] = [];
 
   // State Management
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState(initialQuery);
   const [selectedCategory, setSelectedCategory] = useState<string>('All Projects');
   const [selectedTechs, setSelectedTechs] = useState<string[]>([]);
   const [selectedTypes, setSelectedTypes] = useState<string[]>([]);
@@ -71,6 +74,13 @@ export const ProjectsPage: React.FC = () => {
   const [selectedProject, setSelectedProject] = useState<CatalogProject | null>(null);
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
+  const pageSize = 9;
+
+  useEffect(() => {
+    const q = searchParams.get('q') || '';
+    setSearchQuery(q);
+    setCurrentPage(1);
+  }, [searchParams]);
 
   // Live dynamic projects synchronization
   const [liveProjects, setLiveProjects] = useState<CatalogProject[]>([]);
@@ -124,9 +134,17 @@ export const ProjectsPage: React.FC = () => {
     const handleSync = () => fetchLiveCatalog();
     window.addEventListener('devcraft_projects_updated', handleSync);
     window.addEventListener('storage', handleSync);
+
+    const unsubs = [
+      websocketService.subscribe('PROJECT_CREATED', handleSync),
+      websocketService.subscribe('PROJECT_UPDATED', handleSync),
+      websocketService.subscribe('PROJECT_DELETED', handleSync),
+    ];
+
     return () => {
       window.removeEventListener('devcraft_projects_updated', handleSync);
       window.removeEventListener('storage', handleSync);
+      unsubs.forEach((unsub) => unsub());
     };
   }, []);
 
@@ -199,7 +217,7 @@ export const ProjectsPage: React.FC = () => {
 
   // Filtered & Sorted Projects
   const filteredProjects = useMemo(() => {
-    return currentCatalog.filter((p) => {
+    const filtered = currentCatalog.filter((p) => {
       // Category filter
       if (selectedCategory !== 'All Projects') {
         const matchesCat =
@@ -236,7 +254,28 @@ export const ProjectsPage: React.FC = () => {
 
       return true;
     });
-  }, [currentCatalog, selectedCategory, selectedTechs, selectedTypes, searchQuery]);
+
+    const sorted = [...filtered];
+    if (sortBy === 'oldest') {
+      sorted.reverse();
+    } else if (sortBy === 'popular') {
+      sorted.sort((a, b) => (b.likesCount || 0) - (a.likesCount || 0));
+    } else if (sortBy === 'rating') {
+      sorted.sort((a, b) => (b.rating || 5) - (a.rating || 5));
+    }
+    return sorted;
+  }, [currentCatalog, selectedCategory, selectedTechs, selectedTypes, searchQuery, sortBy]);
+
+  const totalPages = Math.max(1, Math.ceil(filteredProjects.length / pageSize));
+  const safeCurrentPage = Math.min(currentPage, totalPages);
+  const paginatedProjects = useMemo(() => {
+    const start = (safeCurrentPage - 1) * pageSize;
+    return filteredProjects.slice(start, start + pageSize);
+  }, [filteredProjects, safeCurrentPage, pageSize]);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [selectedCategory, selectedTechs, selectedTypes, searchQuery, sortBy]);
 
   return (
     <div className="min-h-screen bg-[#0B0F19] text-[#F8FAFC]">
@@ -353,7 +392,7 @@ export const ProjectsPage: React.FC = () => {
                 </div>
 
                 {/* Smartphone Mockup */}
-                <div className="absolute -right-2 bottom-2 z-20 w-16 h-32 rounded-xl bg-[#0A0E17] border-2 border-slate-600 p-1 shadow-2xl animate-float-slow">
+                <div className="absolute right-0 sm:-right-2 bottom-2 z-20 w-16 h-32 rounded-xl bg-[#0A0E17] border-2 border-slate-600 p-1 shadow-2xl animate-float-slow">
                   <div className="w-full h-full rounded-lg bg-[#0B0F19] p-1 flex flex-col justify-between">
                     <div className="w-5 h-1 rounded-full bg-slate-800 mx-auto" />
                     <div className="space-y-1">
@@ -385,7 +424,7 @@ export const ProjectsPage: React.FC = () => {
                 <Filter className="w-3.5 h-3.5" />
                 <span>Filters</span>
                 {activeFiltersCount > 0 && (
-                  <span className="px-1.5 py-0.2 rounded-full bg-white/20 text-white text-[10px] font-mono font-bold animate-pulse">
+                  <span className="px-1.5 py-0.5 rounded-full bg-white/20 text-white text-[10px] font-mono font-bold animate-pulse">
                     {activeFiltersCount}
                   </span>
                 )}
@@ -429,7 +468,7 @@ export const ProjectsPage: React.FC = () => {
                     <Icon className="w-3.5 h-3.5 shrink-0" />
                     <span>{cat.label}</span>
                     <span
-                      className={`text-[10px] font-mono px-1.5 py-0.2 rounded-full ${
+                      className={`text-[10px] font-mono px-1.5 py-0.5 rounded-full ${
                         isSelected ? 'bg-white/20 text-white' : 'bg-white/5 text-gray-400'
                       }`}
                     >
@@ -518,7 +557,7 @@ export const ProjectsPage: React.FC = () => {
                     onClick={() => setViewMode('grid')}
                     className={`p-1.5 rounded-lg transition-colors ${
                       viewMode === 'grid'
-                        ? 'bg-devcraft-primary text-white shadow-sm'
+                        ? 'bg-[#EEEEEE] text-[#121212] shadow-sm'
                         : 'text-gray-400 hover:text-white'
                     }`}
                     title="Grid View"
@@ -530,7 +569,7 @@ export const ProjectsPage: React.FC = () => {
                     onClick={() => setViewMode('list')}
                     className={`p-1.5 rounded-lg transition-colors ${
                       viewMode === 'list'
-                        ? 'bg-devcraft-primary text-white shadow-sm'
+                        ? 'bg-[#EEEEEE] text-[#121212] shadow-sm'
                         : 'text-gray-400 hover:text-white'
                     }`}
                     title="List View"
@@ -690,7 +729,7 @@ export const ProjectsPage: React.FC = () => {
               /* RESPONSIVE GRID VIEW (3 Columns Desktop, 2 Tablet, 1 Mobile) */
               /* ========================================================= */
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                {filteredProjects.map((project) => {
+                {paginatedProjects.map((project) => {
                   const isInterested = Boolean(interestedMap[project.id]);
                   return (
                     <div
@@ -797,7 +836,7 @@ export const ProjectsPage: React.FC = () => {
               /* LIST VIEW MODE                                            */
               /* ========================================================= */
               <div className="space-y-4">
-                {filteredProjects.map((project) => {
+                {paginatedProjects.map((project) => {
                   const isInterested = Boolean(interestedMap[project.id]);
                   return (
                     <div
@@ -865,41 +904,43 @@ export const ProjectsPage: React.FC = () => {
               </div>
             )}
 
-            {/* Pagination Controls matching reference image */}
-            <div className="flex items-center justify-center gap-1.5 pt-8">
-              <button
-                type="button"
-                onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white flex items-center justify-center text-xs transition-colors"
-                disabled={currentPage === 1}
-              >
-                <ChevronLeft className="w-3.5 h-3.5" />
-              </button>
-
-              {[1, 2, 3, 4, 5].map((pageNum) => (
+            {/* Pagination Controls */}
+            {totalPages > 1 && (
+              <div className="flex flex-wrap items-center justify-center gap-1.5 pt-8">
                 <button
-                  key={pageNum}
                   type="button"
-                  onClick={() => setCurrentPage(pageNum)}
-                  className={`w-8 h-8 rounded-full text-xs font-bold transition-all ${
-                    currentPage === pageNum
-                      ? 'bg-indigo-600 text-white shadow-glow-primary'
-                      : 'bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white'
-                  }`}
+                  onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                  className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white flex items-center justify-center text-xs transition-colors disabled:opacity-40"
+                  disabled={safeCurrentPage === 1}
                 >
-                  {pageNum}
+                  <ChevronLeft className="w-3.5 h-3.5" />
                 </button>
-              ))}
 
-              <button
-                type="button"
-                onClick={() => setCurrentPage((p) => Math.min(5, p + 1))}
-                className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white flex items-center justify-center text-xs transition-colors"
-                disabled={currentPage === 5}
-              >
-                <ChevronRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
+                {Array.from({ length: totalPages }, (_, idx) => idx + 1).map((pageNum) => (
+                  <button
+                    key={pageNum}
+                    type="button"
+                    onClick={() => setCurrentPage(pageNum)}
+                    className={`w-8 h-8 rounded-full text-xs font-bold transition-all ${
+                      safeCurrentPage === pageNum
+                        ? 'bg-[#EEEEEE] text-[#121212] shadow-glow-primary'
+                        : 'bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white'
+                    }`}
+                  >
+                    {pageNum}
+                  </button>
+                ))}
+
+                <button
+                  type="button"
+                  onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+                  className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white flex items-center justify-center text-xs transition-colors disabled:opacity-40"
+                  disabled={safeCurrentPage === totalPages}
+                >
+                  <ChevronRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            )}
 
           </div>
         </div>
@@ -1020,7 +1061,7 @@ export const ProjectsPage: React.FC = () => {
                         Filters
                       </h3>
                       {activeFiltersCount > 0 && (
-                        <span className="px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-indigo-500/25 text-indigo-300 border border-indigo-500/30">
+                        <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/25 text-indigo-300 border border-indigo-500/30">
                           {activeFiltersCount}
                         </span>
                       )}

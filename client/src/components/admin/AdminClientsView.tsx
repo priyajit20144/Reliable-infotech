@@ -370,7 +370,7 @@ export const AdminClientsView: React.FC<AdminClientsViewProps> = ({ users }) => 
       {createModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div className="fixed inset-0 bg-black/80 backdrop-blur-sm" onClick={() => setCreateModal(false)} />
-          <div className="relative w-full max-w-md rounded-3xl bg-[#0F172A] border border-slate-700 shadow-2xl p-6 z-10 animate-in zoom-in-95">
+          <div className="relative w-full max-w-md max-h-[90vh] overflow-y-auto rounded-3xl bg-[#0F172A] border border-slate-700 shadow-2xl p-6 z-10 animate-in zoom-in-95">
             <div className="flex items-center justify-between pb-3 border-b border-slate-800 mb-4">
               <h3 className="font-bold text-base text-white">Onboard New Corporate Client</h3>
               <button onClick={() => setCreateModal(false)} className="text-slate-400 hover:text-white">

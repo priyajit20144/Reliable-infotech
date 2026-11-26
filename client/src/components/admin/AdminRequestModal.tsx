@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { X, Check, Clock, User, Mail, Globe, DollarSign, Calendar, ShieldCheck } from 'lucide-react';
 import { CustomRequest, CustomRequestStatus } from '../../types';
 import { RequestRowItem } from './AdminRecentRequestsTable';
@@ -16,11 +16,8 @@ export const AdminRequestModal: React.FC<AdminRequestModalProps> = ({
   request,
   onSaveStatus,
 }) => {
-  if (!isOpen || !request) return null;
-
-  const original = request.originalRequest;
-  const initialStatus = original?.status || 'UNDER_REVIEW';
-  const [status, setStatus] = useState<string>(initialStatus);
+  const original = request?.originalRequest;
+  const [status, setStatus] = useState<string>(original?.status || 'UNDER_REVIEW');
   const [assignedTo, setAssignedTo] = useState<string>(
     original?.assignedTo || 'Priyajit Das (Lead Architect)'
   );
@@ -50,11 +47,21 @@ export const AdminRequestModal: React.FC<AdminRequestModalProps> = ({
           );
         }
       }
-    } catch (e) {}
+    } catch {}
     return [];
   });
   const [note, setNote] = useState<string>('');
   const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    if (request) {
+      setStatus(request.originalRequest?.status || 'UNDER_REVIEW');
+      setAssignedTo(request.originalRequest?.assignedTo || 'Priyajit Das (Lead Architect)');
+      setNote('');
+    }
+  }, [request]);
+
+  if (!isOpen || !request) return null;
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -179,6 +186,7 @@ export const AdminRequestModal: React.FC<AdminRequestModalProps> = ({
                   <option value="IN_DEVELOPMENT">IN DEVELOPMENT</option>
                   <option value="TESTING">TESTING</option>
                   <option value="COMPLETED">COMPLETED</option>
+                  <option value="DELIVERED">DELIVERED</option>
                   <option value="CANCELLED">CANCELLED</option>
                 </select>
               </div>

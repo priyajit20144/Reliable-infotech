@@ -21,6 +21,7 @@ import { ContactPage } from './pages/ContactPage';
 import { LoginPage } from './pages/LoginPage';
 import { RegisterPage } from './pages/RegisterPage';
 import { ForgotPasswordPage } from './pages/ForgotPasswordPage';
+import { LegalPage } from './pages/LegalPage';
 
 // Client Dashboard Workspace Pages
 import { DashboardPage } from './pages/DashboardPage';
@@ -52,6 +53,8 @@ export const App: React.FC = () => {
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
             <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+            <Route path="/privacy" element={<LegalPage type="privacy" />} />
+            <Route path="/terms" element={<LegalPage type="terms" />} />
 
             {/* Client Portal (Protected AppShell) */}
             <Route

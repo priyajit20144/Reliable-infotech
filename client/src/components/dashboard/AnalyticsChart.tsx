@@ -1,9 +1,23 @@
 import React, { useState } from 'react';
-import { TrendingUp, Calendar } from 'lucide-react';
+import { TrendingUp } from 'lucide-react';
 import { Card } from '../common/Card';
+import { CustomRequest } from '../../types';
 
-export const AnalyticsChart: React.FC = () => {
+interface AnalyticsChartProps {
+  requests?: CustomRequest[];
+}
+
+export const AnalyticsChart: React.FC<AnalyticsChartProps> = ({ requests = [] }) => {
   const [timeRange, setTimeRange] = useState<'month' | 'last_month' | 'quarter' | 'year'>('month');
+
+  const completedCount = requests.filter((r) => ['COMPLETED', 'DELIVERED'].includes(r.status)).length;
+  const activeCount = requests.filter((r) =>
+    ['APPROVED', 'IN_DEVELOPMENT', 'TESTING'].includes(r.status)
+  ).length;
+  const pendingCount = requests.filter((r) =>
+    ['NEW', 'UNDER_REVIEW', 'REQUIREMENTS', 'QUOTATION'].includes(r.status)
+  ).length;
+  const totalCount = requests.length;
 
   // SVG Area Chart points (normalized 800 x 200 coordinate space)
   const datasets = {
@@ -72,7 +86,7 @@ export const AnalyticsChart: React.FC = () => {
         </div>
 
         {/* Timeframe Selector Pill */}
-        <div className="inline-flex rounded-xl bg-white/5 p-1 border border-white/10 shrink-0 text-xs">
+        <div className="inline-flex flex-wrap rounded-xl bg-white/5 p-1 border border-white/10 shrink-0 text-xs">
           {[
             { key: 'month', label: 'This Month' },
             { key: 'last_month', label: 'Last Month' },
@@ -84,7 +98,7 @@ export const AnalyticsChart: React.FC = () => {
               onClick={() => setTimeRange(t.key as any)}
               className={`px-3 py-1.5 rounded-lg font-medium transition-all ${
                 timeRange === t.key
-                  ? 'bg-devcraft-primary text-white shadow-sm'
+                  ? 'bg-[#EEEEEE] text-[#121212] font-semibold shadow-sm'
                   : 'text-gray-400 hover:text-white'
               }`}
             >
@@ -95,13 +109,14 @@ export const AnalyticsChart: React.FC = () => {
       </div>
 
       {/* Metrics Summary Row */}
-      <div className="grid grid-cols-3 gap-4 mb-6">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-6">
         <div className="p-3 rounded-xl bg-white/[0.02] border border-white/5">
           <p className="text-[11px] text-gray-400">Completed Requests</p>
           <div className="flex items-center gap-2 mt-1">
-            <span className="text-lg font-bold text-white">1</span>
+            <span className="text-lg font-bold text-white">{completedCount}</span>
             <span className="text-[10px] font-semibold text-emerald-400 flex items-center">
-              <TrendingUp className="w-2.5 h-2.5 mr-0.5" /> 100%
+              <TrendingUp className="w-2.5 h-2.5 mr-0.5" />
+              {totalCount > 0 ? `${Math.round((completedCount / totalCount) * 100)}%` : '0%'}
             </span>
           </div>
         </div>
@@ -109,19 +124,21 @@ export const AnalyticsChart: React.FC = () => {
         <div className="p-3 rounded-xl bg-white/[0.02] border border-white/5">
           <p className="text-[11px] text-gray-400">Active Builds</p>
           <div className="flex items-center gap-2 mt-1">
-            <span className="text-lg font-bold text-white">2</span>
+            <span className="text-lg font-bold text-white">{activeCount}</span>
             <span className="text-[10px] font-semibold text-emerald-400 flex items-center">
-              <TrendingUp className="w-2.5 h-2.5 mr-0.5" /> 100%
+              <TrendingUp className="w-2.5 h-2.5 mr-0.5" />
+              {totalCount > 0 ? `${Math.round((activeCount / totalCount) * 100)}%` : '0%'}
             </span>
           </div>
         </div>
 
         <div className="p-3 rounded-xl bg-white/[0.02] border border-white/5">
-          <p className="text-[11px] text-gray-400">Team Messages</p>
+          <p className="text-[11px] text-gray-400">Pending Review</p>
           <div className="flex items-center gap-2 mt-1">
-            <span className="text-lg font-bold text-white">8</span>
+            <span className="text-lg font-bold text-white">{pendingCount}</span>
             <span className="text-[10px] font-semibold text-indigo-400 flex items-center">
-              <TrendingUp className="w-2.5 h-2.5 mr-0.5" /> 33%
+              <TrendingUp className="w-2.5 h-2.5 mr-0.5" />
+              {totalCount} total
             </span>
           </div>
         </div>

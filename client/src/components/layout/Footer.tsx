@@ -216,28 +216,18 @@ export const Footer: React.FC = () => {
               {[
                 { to: '/', label: 'Home' },
                 { to: '/projects', label: 'Projects' },
-                { href: '#services', label: 'Services' },
-                { href: '#process', label: 'About' },
+                { to: '/services', label: 'Services' },
+                { to: '/about', label: 'About' },
                 { to: '/contact', label: 'Contact' },
               ].map((item, idx) => (
                 <li key={idx}>
-                  {item.to ? (
-                    <Link
-                      to={item.to}
-                      className="group flex items-center gap-1.5 hover:text-white transition-all duration-200 hover:translate-x-1"
-                    >
-                      <span className="w-1 h-1 rounded-full bg-transparent group-hover:bg-cyan-400 transition-colors" />
-                      <span>{item.label}</span>
-                    </Link>
-                  ) : (
-                    <a
-                      href={item.href}
-                      className="group flex items-center gap-1.5 hover:text-white transition-all duration-200 hover:translate-x-1"
-                    >
-                      <span className="w-1 h-1 rounded-full bg-transparent group-hover:bg-cyan-400 transition-colors" />
-                      <span>{item.label}</span>
-                    </a>
-                  )}
+                  <Link
+                    to={item.to}
+                    className="group flex items-center gap-1.5 hover:text-white transition-all duration-200 hover:translate-x-1"
+                  >
+                    <span className="w-1 h-1 rounded-full bg-transparent group-hover:bg-cyan-400 transition-colors" />
+                    <span>{item.label}</span>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -258,13 +248,13 @@ export const Footer: React.FC = () => {
                 'Cloud & Maintenance',
               ].map((service, idx) => (
                 <li key={idx}>
-                  <a
-                    href="#services"
+                  <Link
+                    to="/services"
                     className="group flex items-center gap-1.5 hover:text-white transition-all duration-200 hover:translate-x-1"
                   >
                     <span className="w-1 h-1 rounded-full bg-transparent group-hover:bg-indigo-400 transition-colors" />
                     <span>{service}</span>
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -329,7 +319,7 @@ export const Footer: React.FC = () => {
           </div>
 
           {/* Column 5: Right Banner "Have a project in mind?" (col-span-3) */}
-          <div className="lg:col-span-3">
+          <div className="md:col-span-2 lg:col-span-3">
             <div className="rounded-2xl bg-gradient-to-br from-indigo-950/90 via-[#151D42] to-blue-950/90 border border-indigo-500/40 p-5 space-y-3 text-left shadow-glow-primary relative overflow-hidden group hover:border-indigo-400 transition-all duration-300">
               {/* Background ambient shine */}
               <div className="absolute -right-10 -bottom-10 w-28 h-28 bg-indigo-500/20 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-500 pointer-events-none" />
@@ -347,7 +337,7 @@ export const Footer: React.FC = () => {
               </div>
               <Link
                 to="/request"
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-white bg-gradient-to-r from-devcraft-primary to-devcraft-secondary hover:from-devcraft-primaryHover hover:to-[#7C3AED] shadow-md hover:shadow-glow-secondary transition-all hover:scale-105 active:scale-95 group/btn"
+                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-[#121212] bg-[#EEEEEE] hover:bg-white shadow-md hover:shadow-glow-secondary transition-all hover:scale-105 active:scale-95 group/btn"
               >
                 <span>Get Started</span>
                 <ArrowRight className="w-3 h-3 group-hover/btn:translate-x-1 transition-transform" />
@@ -414,7 +404,7 @@ export const Footer: React.FC = () => {
                     {/* Top Row: Avatar & Status + Micro Badge */}
                     <div className="flex items-center justify-between gap-2">
                       <div className="relative">
-                        <div className={`w-10 h-10 rounded-xl overflow-hidden ring-1.5 ${creator.accent.ring} bg-slate-800 shadow-sm group-hover:scale-105 transition-transform duration-300`}>
+                        <div className={`w-10 h-10 rounded-xl overflow-hidden ring-2 ${creator.accent.ring} bg-slate-800 shadow-sm group-hover:scale-105 transition-transform duration-300`}>
                           <img
                             src={creator.avatar}
                             alt={creator.name}
@@ -550,12 +540,12 @@ export const Footer: React.FC = () => {
           </p>
 
           {/* Animated Trio Credit Chip */}
-          <div className="order-1 md:order-2 flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.03] border border-white/8 hover:border-cyan-500/30 transition-all shadow-inner group">
+          <div className="order-1 md:order-2 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 px-4 py-1.5 rounded-2xl sm:rounded-full bg-white/[0.03] border border-white/8 hover:border-cyan-500/30 transition-all shadow-inner group max-w-full">
             <Sparkles className="w-3.5 h-3.5 text-cyan-400 animate-spin-slow shrink-0" />
             <span className="text-gray-400 text-[11px]">Crafted with</span>
             <Heart className="w-3.5 h-3.5 text-rose-500 fill-rose-500 animate-pulse shrink-0" />
             <span className="text-gray-400 text-[11px]">by</span>
-            <div className="flex items-center gap-1.5 font-semibold text-white text-[11px]">
+            <div className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5 font-semibold text-white text-[11px]">
               <span
                 onClick={() => setSelectedCreator(CREATORS[0])}
                 className="hover:text-cyan-300 cursor-pointer transition-colors"
@@ -583,9 +573,9 @@ export const Footer: React.FC = () => {
           </div>
 
           {/* Legal Links & Status */}
-          <div className="order-3 flex items-center gap-5 text-center">
-            <a href="#privacy" className="hover:text-white transition-colors">Privacy Policy</a>
-            <a href="#terms" className="hover:text-white transition-colors">Terms of Service</a>
+          <div className="order-3 flex flex-wrap items-center justify-center gap-4 sm:gap-5 text-center">
+            <Link to="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
+            <Link to="/terms" className="hover:text-white transition-colors">Terms of Service</Link>
             <div className="flex items-center gap-1.5 text-[11px] text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
               <span>99.9% Uptime</span>
@@ -600,7 +590,7 @@ export const Footer: React.FC = () => {
       <button
         type="button"
         onClick={scrollToTop}
-        className="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-gradient-to-tr from-devcraft-primary to-devcraft-secondary text-white shadow-glow-primary hover:scale-110 active:scale-95 transition-all duration-200 flex items-center justify-center group"
+        className="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-[#EEEEEE] hover:bg-white text-[#121212] shadow-glow-primary hover:scale-110 active:scale-95 transition-all duration-200 flex items-center justify-center group"
         title="Back to Top"
         aria-label="Back to top"
       >
@@ -697,7 +687,7 @@ export const Footer: React.FC = () => {
             <div className="pt-4 border-t border-white/8 flex items-center justify-between gap-3">
               <a
                 href={`mailto:${selectedCreator.email}`}
-                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-devcraft-primary to-devcraft-secondary hover:brightness-110 shadow-glow-primary transition-all active:scale-95"
+                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-[#121212] bg-[#EEEEEE] hover:bg-white shadow-glow-primary transition-all active:scale-95"
               >
                 <Send className="w-3.5 h-3.5" />
                 <span>Connect via Email</span>

@@ -55,11 +55,12 @@ export const PublicNavbar: React.FC = () => {
     }
   };
 
-  const isHome = location.pathname === '/';
+  const isHome = location.pathname === '/' || location.pathname === '/home';
+  const isPrivileged = user?.role === 'ADMIN' || user?.role === 'TEAM_MEMBER';
 
   const navLinks = [
     { label: 'Home', path: '/', active: isHome },
-    ...(user?.role === 'ADMIN'
+    ...(isPrivileged
       ? [{ label: 'Admin Console', path: '/admin', active: location.pathname.startsWith('/admin'), isAdmin: true }]
       : [{ label: 'Dashboard', path: '/dashboard', active: location.pathname.startsWith('/dashboard'), isDashboard: true }]),
     { label: 'Projects', path: '/projects', active: location.pathname === '/projects' },
@@ -238,7 +239,7 @@ export const PublicNavbar: React.FC = () => {
                     </div>
                     <div className="pt-3 border-t border-[#262626] mt-3 text-center">
                       <Link
-                        to="/dashboard/notifications"
+                        to={isPrivileged ? '/admin?tab=notifications' : '/dashboard/notifications'}
                         onClick={() => setNotificationsOpen(false)}
                         className="text-xs text-[#C9C9C9] hover:text-[#EEEEEE] font-medium inline-flex items-center gap-1 font-mono"
                       >
@@ -289,7 +290,7 @@ export const PublicNavbar: React.FC = () => {
                         <p className="text-xs font-semibold text-[#EEEEEE] truncate">{user.name}</p>
                         <p className="text-[10px] text-[#8D8D8D] truncate font-mono">{user.email}</p>
                       </div>
-                      {user.role === 'ADMIN' ? (
+                      {isPrivileged ? (
                         <>
                           <Link
                             to="/admin"
@@ -429,15 +430,59 @@ export const PublicNavbar: React.FC = () => {
                 ))}
               </nav>
 
+              <form
+                onSubmit={(e) => {
+                  handleSearchSubmit(e);
+                  setMobileMenuOpen(false);
+                }}
+                className="relative"
+              >
+                <Search className="w-3.5 h-3.5 text-[#8D8D8D] absolute left-3 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search templates & projects..."
+                  className="w-full bg-[#181818] border border-[#262626] rounded pl-9 pr-3 py-2 text-xs text-[#EEEEEE] placeholder-[#71717A] focus:outline-none focus:border-[#EEEEEE]"
+                />
+              </form>
+
               <div className="pt-3 border-t border-[#262626] flex flex-col gap-2">
                 {user ? (
-                  <Link
-                    to={user.role === 'ADMIN' ? '/admin' : '/dashboard'}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="w-full py-2.5 text-center text-xs font-semibold text-[#EEEEEE] bg-[#181818] border border-[#363636] rounded"
-                  >
-                    {user.role === 'ADMIN' ? 'Go to Admin Console' : 'Go to Dashboard'}
-                  </Link>
+                  <>
+                    <Link
+                      to={isPrivileged ? '/admin' : '/dashboard'}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="w-full py-2.5 text-center text-xs font-semibold text-[#EEEEEE] bg-[#181818] border border-[#363636] rounded"
+                    >
+                      {isPrivileged ? 'Go to Admin Console' : 'Go to Dashboard'}
+                    </Link>
+                    <Link
+                      to={isPrivileged ? '/admin?tab=notifications' : '/dashboard/notifications'}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="w-full py-2 px-3 flex items-center justify-between text-xs font-medium text-[#C9C9C9] bg-[#181818] border border-[#262626] rounded"
+                    >
+                      <span className="flex items-center gap-2">
+                        <Bell className="w-3.5 h-3.5" />
+                        Notifications
+                      </span>
+                      {unreadCount > 0 && (
+                        <span className="px-1.5 py-0.5 rounded bg-[#EEEEEE] text-[#121212] text-[10px] font-bold">
+                          {unreadCount}
+                        </span>
+                      )}
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMobileMenuOpen(false);
+                        logout();
+                      }}
+                      className="w-full py-2 text-center text-xs font-medium text-red-400 bg-red-500/10 border border-red-500/20 rounded"
+                    >
+                      Sign Out
+                    </button>
+                  </>
                 ) : (
                   <Link
                     to="/login"

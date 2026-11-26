@@ -51,13 +51,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
   activeTab,
   onSelectTab,
   onCloseMobile,
-  counts = {
-    requests: 12,
-    inquiries: 8,
-    messages: 5,
-    contactMessages: 3,
-    notifications: 5,
-  },
+  counts = {},
 }) => {
   const navItems = [
     { id: 'dashboard' as AdminNavTab, label: 'Dashboard', icon: LayoutDashboard },
@@ -68,19 +62,19 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
       id: 'requests' as AdminNavTab,
       label: 'Custom Requests',
       icon: FileText,
-      badge: counts.requests ?? 12,
+      badge: counts.requests ?? 0,
     },
     {
       id: 'inquiries' as AdminNavTab,
       label: 'Project Inquiries',
       icon: HelpCircle,
-      badge: counts.inquiries ?? 8,
+      badge: counts.inquiries ?? 0,
     },
     {
       id: 'messages' as AdminNavTab,
       label: 'Messages',
       icon: Mail,
-      badge: counts.messages ?? 5,
+      badge: counts.messages ?? 0,
     },
     { id: 'team' as AdminNavTab, label: 'Team', icon: Users2 },
     { id: 'testimonials' as AdminNavTab, label: 'Testimonials', icon: Star },
@@ -88,9 +82,14 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
       id: 'contact_messages' as AdminNavTab,
       label: 'Contact Messages',
       icon: Send,
-      badge: counts.contactMessages ?? 3,
+      badge: counts.contactMessages ?? 0,
     },
-    { id: 'notifications' as AdminNavTab, label: 'Notifications', icon: Bell },
+    {
+      id: 'notifications' as AdminNavTab,
+      label: 'Notifications',
+      icon: Bell,
+      badge: counts.notifications ?? 0,
+    },
     { id: 'settings' as AdminNavTab, label: 'Settings', icon: Settings },
   ];
 

@@ -30,9 +30,12 @@ export const MessagesPage: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [sending, setSending] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
+  const [wsConnected, setWsConnected] = useState(() => websocketService.isConnected());
+  const [peerTyping, setPeerTyping] = useState(false);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const typingTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Auto-scroll to bottom of conversation
   const scrollToBottom = (smooth = true) => {
@@ -95,36 +98,93 @@ export const MessagesPage: React.FC = () => {
     }
   }, [activeConvId]);
 
-  // Real-time WebSocket listener + fallback 4s polling
+  // Real-time WebSocket listener + fallback 15s sync polling
   useEffect(() => {
     if (!activeConvId) return;
 
-    const unsubscribe = websocketService.subscribe('NEW_MESSAGE', (incoming: any) => {
-      if (incoming && (incoming.conversationId === activeConvId || !incoming.conversationId)) {
-        setMessages((prev) => {
-          const exists = prev.some((m) => m._id === incoming._id || m.id === incoming.id);
-          if (exists) return prev;
-          return [
-            ...prev,
-            {
-              ...incoming,
-              isMe: incoming.senderId === user?.id,
-              time: incoming.time || new Date(incoming.createdAt || Date.now()).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true }),
-            },
-          ];
+    const unsubMsg = websocketService.subscribe('NEW_MESSAGE', (incoming: any) => {
+      if (!incoming || (!incoming._id && !incoming.id)) return;
+      if (incoming.conversationId && incoming.conversationId !== activeConvId) return;
+
+      const msgId = incoming._id || incoming.id;
+      const contentText = incoming.text || incoming.message || '';
+      const formattedTime =
+        incoming.time ||
+        new Date(incoming.createdAt || Date.now()).toLocaleTimeString('en-US', {
+          hour: 'numeric',
+          minute: '2-digit',
+          hour12: true,
         });
+
+      const normalized: Message = {
+        ...incoming,
+        _id: msgId,
+        id: msgId,
+        message: contentText,
+        text: contentText,
+        isMe: incoming.senderId === user?.id,
+        time: formattedTime,
+      };
+
+      setMessages((prev) => {
+        if (prev.some((m) => m._id === msgId || m.id === msgId)) return prev;
+        if (incoming.senderId === user?.id) {
+          const tempMatch = prev.find(
+            (m) => String(m._id).startsWith('temp_') && (m.message === contentText || m.text === contentText)
+          );
+          if (tempMatch) {
+            return prev.map((m) => (m._id === tempMatch._id ? normalized : m));
+          }
+        }
+        return [...prev, normalized];
+      });
+
+      setConversations((prev) =>
+        prev.map((c) =>
+          (c._id || c.id) === activeConvId
+            ? { ...c, lastMessage: contentText, time: 'Just now' }
+            : c
+        )
+      );
+
+      if (incoming.senderId !== user?.id) {
+        setPeerTyping(false);
+        messageService.markAsRead(activeConvId).catch(() => {});
       }
+    });
+
+    const unsubRead = websocketService.subscribe('CONVERSATION_READ', (payload: any) => {
+      if (payload?.conversationId === activeConvId && payload.readerRole !== 'USER') {
+        setMessages((prev) => prev.map((m) => (m.isMe ? { ...m, isRead: true } : m)));
+      }
+    });
+
+    const unsubTyping = websocketService.subscribe('TYPING', (payload: any) => {
+      if (
+        payload &&
+        payload.conversationId === activeConvId &&
+        payload.senderId !== user?.id
+      ) {
+        setPeerTyping(Boolean(payload.isTyping));
+      }
+    });
+
+    const unsubStatus = websocketService.subscribe('STATUS_CHANGE', (status: any) => {
+      setWsConnected(Boolean(status?.connected));
     });
 
     const interval = setInterval(() => {
       fetchMessages(activeConvId, true);
-    }, 4000);
+    }, 15000);
 
     return () => {
       clearInterval(interval);
-      unsubscribe();
+      unsubMsg();
+      unsubRead();
+      unsubTyping();
+      unsubStatus();
     };
-  }, [activeConvId, user]);
+  }, [activeConvId, user?.id]);
 
   // Handle Send Message
   const handleSend = async (e?: React.FormEvent) => {
@@ -237,11 +297,11 @@ export const MessagesPage: React.FC = () => {
       </div>
 
       {/* Main 2-Column Chat Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 min-h-[620px] h-[calc(100vh-210px)] max-h-[850px]">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:min-h-[620px] lg:h-[calc(100vh-210px)] lg:max-h-[850px]">
         {/* ========================================================= */}
         {/* LEFT COLUMN: Active Channel & Direct Support Info (4 cols) */}
         {/* ========================================================= */}
-        <div className="lg:col-span-4 flex flex-col gap-4 h-full">
+        <div className="lg:col-span-4 order-2 lg:order-1 flex flex-col gap-4 lg:h-full">
           {/* Active Conversation Card */}
           <Card className="p-4 bg-[#0B0F1D] border-slate-800/80 flex flex-col">
             <div className="flex items-center justify-between mb-3">
@@ -355,7 +415,7 @@ export const MessagesPage: React.FC = () => {
         {/* ========================================================= */}
         {/* RIGHT COLUMN: 1-on-1 Interactive Chat Box (8 cols)        */}
         {/* ========================================================= */}
-        <Card className="lg:col-span-8 p-0 bg-[#0A1024] border-slate-800 flex flex-col h-full overflow-hidden shadow-2xl">
+        <Card className="lg:col-span-8 order-1 lg:order-2 p-0 bg-[#0A1024] border-slate-800 flex flex-col h-[540px] sm:h-[600px] lg:h-full overflow-hidden shadow-2xl">
           {/* Chat Window Header */}
           <div className="p-4 sm:p-5 border-b border-slate-800/80 bg-[#080E20]/90 backdrop-blur-md flex items-center justify-between gap-3 shrink-0">
             <div className="flex items-center gap-3.5 min-w-0">
@@ -379,16 +439,16 @@ export const MessagesPage: React.FC = () => {
                   </span>
                 </div>
                 <p className="text-[11px] text-cyan-400 font-medium truncate mt-0.5">
-                  Direct Architecture Consultation & Milestone Support
+                  {peerTyping ? 'Typing a response...' : 'Direct Architecture Consultation & Milestone Support'}
                 </p>
               </div>
             </div>
 
             {/* Status Indicator */}
             <div className="hidden sm:flex items-center gap-2 shrink-0">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                <Circle className="w-1.5 h-1.5 fill-emerald-400" />
-                <span>Online & Available</span>
+              <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold border ${wsConnected ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' : 'bg-slate-800/80 text-slate-300 border-slate-700'}`}>
+                <Circle className={`w-1.5 h-1.5 ${wsConnected ? 'fill-emerald-400' : 'fill-slate-400'}`} />
+                <span>{wsConnected ? 'Real-Time Connected' : 'Synced Mode'}</span>
               </span>
             </div>
           </div>
@@ -453,23 +513,23 @@ export const MessagesPage: React.FC = () => {
                       <span className="font-bold text-slate-300 flex items-center gap-1">
                         {isMe ? 'You' : m.senderName || 'Priyajit Das'}
                         {!isMe && (
-                          <span className="text-[10px] font-semibold text-blue-400 px-1.5 py-0.2 rounded bg-blue-500/15">
+                          <span className="text-[10px] font-semibold text-blue-400 px-1.5 py-0.5 rounded bg-blue-500/15">
                             ADMIN
                           </span>
                         )}
                       </span>
                       <span className="text-slate-500 text-[10px] flex items-center gap-1">
                         {m.time || '10:00 AM'}
-                        {isMe && <CheckCheck className="w-3 h-3 text-blue-400" />}
+                        {isMe && <CheckCheck className={`w-3 h-3 ${m.isRead ? 'text-blue-400' : 'text-slate-500'}`} />}
                       </span>
                     </div>
 
                     {/* Message Bubble Card */}
                     <div
-                      className={`max-w-[85%] sm:max-w-[72%] p-4 rounded-2xl text-xs sm:text-sm leading-relaxed transition-all ${
+                      className={`max-w-[85%] sm:max-w-[72%] p-3.5 sm:p-4 rounded-2xl text-xs sm:text-sm leading-relaxed break-words transition-all ${
                         isMe
-                          ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-tr-xs shadow-lg shadow-blue-500/20 border border-blue-400/20 font-normal'
-                          : 'bg-[#111A2E] text-slate-100 rounded-tl-xs border border-slate-800/80 font-normal shadow-md'
+                          ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-tr-sm shadow-lg shadow-blue-500/20 border border-blue-400/20 font-normal'
+                          : 'bg-[#111A2E] text-slate-100 rounded-tl-sm border border-slate-800/80 font-normal shadow-md'
                       }`}
                     >
                       {m.message || m.text}
@@ -508,7 +568,16 @@ export const MessagesPage: React.FC = () => {
               ref={inputRef}
               type="text"
               value={newMsg}
-              onChange={(e) => setNewMsg(e.target.value)}
+              onChange={(e) => {
+                setNewMsg(e.target.value);
+                if (activeConvId) {
+                  websocketService.sendTyping(activeConvId, e.target.value.length > 0, user?.name);
+                  if (typingTimeoutRef.current) clearTimeout(typingTimeoutRef.current);
+                  typingTimeoutRef.current = setTimeout(() => {
+                    websocketService.sendTyping(activeConvId, false, user?.name);
+                  }, 1500);
+                }
+              }}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' && !e.shiftKey) {
                   e.preventDefault();
@@ -516,7 +585,7 @@ export const MessagesPage: React.FC = () => {
                 }
               }}
               placeholder={`Type message to Priyajit Das (Reliable Info Tech Administrator)...`}
-              className="flex-1 bg-[#0F172A] text-xs sm:text-sm text-white placeholder-slate-500 rounded-xl px-4 py-3 border border-slate-800 focus:outline-none focus:border-blue-500 transition-colors"
+              className="flex-1 min-w-0 bg-[#0F172A] text-xs sm:text-sm text-white placeholder-slate-500 rounded-xl px-4 py-3 border border-slate-800 focus:outline-none focus:border-blue-500 transition-colors"
             />
 
             <Button

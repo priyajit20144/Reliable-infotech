@@ -12,6 +12,7 @@ import {
 import { Modal } from '../common/Modal';
 import { Button } from '../common/Button';
 import { projectService } from '../../services/projectService';
+import { websocketService } from '../../services/websocketService';
 import { Project } from '../../types';
 
 interface FeaturedItem {
@@ -90,8 +91,8 @@ const DEFAULT_SHOWCASE_PROJECTS: FeaturedItem[] = [
 ];
 
 export const FeaturedProjectsSection: React.FC = () => {
-  const [projectsData, setProjectsData] = useState<FeaturedItem[]>(DEFAULT_SHOWCASE_PROJECTS);
-  const [loading, setLoading] = useState(false);
+  const [projectsData, setProjectsData] = useState<FeaturedItem[]>([]);
+  const [loading, setLoading] = useState(true);
   const [likedMap, setLikedMap] = useState<Record<string, boolean>>({});
   const [selectedProject, setSelectedProject] = useState<FeaturedItem | null>(null);
 
@@ -99,10 +100,10 @@ export const FeaturedProjectsSection: React.FC = () => {
     try {
       setLoading(true);
       const res = await projectService.getProjects();
-      if (res.success && Array.isArray(res.data) && res.data.length > 0) {
+      if (res.success && Array.isArray(res.data)) {
         setProjectsData(res.data.map(mapProjectToFeaturedItem));
       } else {
-        setProjectsData(DEFAULT_SHOWCASE_PROJECTS);
+        setProjectsData([]);
       }
     } catch (err) {
       console.error('Failed to load featured projects:', err);
@@ -118,9 +119,17 @@ export const FeaturedProjectsSection: React.FC = () => {
     const handleSync = () => fetchFeaturedProjects();
     window.addEventListener('devcraft_projects_updated', handleSync);
     window.addEventListener('storage', handleSync);
+
+    const unsubs = [
+      websocketService.subscribe('PROJECT_CREATED', handleSync),
+      websocketService.subscribe('PROJECT_UPDATED', handleSync),
+      websocketService.subscribe('PROJECT_DELETED', handleSync),
+    ];
+
     return () => {
       window.removeEventListener('devcraft_projects_updated', handleSync);
       window.removeEventListener('storage', handleSync);
+      unsubs.forEach((unsub) => unsub());
     };
   }, []);
 
@@ -205,7 +214,7 @@ export const FeaturedProjectsSection: React.FC = () => {
 
         {/* Projects Grid with Framer Motion & Corner Brackets */}
         {!loading && projectsData.length > 0 && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
             {projectsData.map((project, idx) => {
               const isLiked = Boolean(likedMap[project.id]);
               return (

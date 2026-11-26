@@ -7,6 +7,12 @@ import { ProjectInquiryModel } from '../models/ProjectInquiry.js';
 import { NotificationModel } from '../models/Notification.js';
 import { ContactMessageModel } from '../models/ContactMessage.js';
 import { isConnectedToMongo } from '../config/db.js';
+import {
+  notifyRequestUpdated,
+  notifyRequestDeleted,
+  notifyContactUpdated,
+} from '../services/websocketService.js';
+import { dispatchUserNotification } from '../utils/adminNotifications.js';
 
 export const getDashboardStats = async (_req: Request, res: Response) => {
   try {
@@ -138,6 +144,10 @@ export const deleteCustomRequest = async (req: Request, res: Response) => {
       if (!deleted) {
         return res.status(404).json({ success: false, message: 'Request not found.' });
       }
+      notifyRequestDeleted({
+        _id: String(id),
+        userId: deleted.userId ? String(deleted.userId) : undefined,
+      });
       return res.json({ success: true, message: 'Request deleted successfully.' });
     }
 
@@ -145,7 +155,12 @@ export const deleteCustomRequest = async (req: Request, res: Response) => {
     if (idx === -1) {
       return res.status(404).json({ success: false, message: 'Request not found.' });
     }
+    const removed = store.customRequests[idx];
     store.customRequests.splice(idx, 1);
+    notifyRequestDeleted({
+      _id: String(id),
+      userId: removed?.userId ? String(removed.userId) : undefined,
+    });
     return res.json({ success: true, message: 'Request deleted successfully.' });
   } catch (error: any) {
     return res.status(500).json({ success: false, message: error.message });
@@ -170,13 +185,14 @@ export const updateRequestStatus = async (req: Request, res: Response) => {
       );
       if (!reqItem) return res.status(404).json({ success: false, message: 'Request not found.' });
 
-      await NotificationModel.create({
-        userId: reqItem.userId,
+      const plain = reqItem.toObject ? reqItem.toObject() : reqItem;
+      await dispatchUserNotification(String(plain.userId), {
         title: `Request Status Updated: ${status}`,
-        message: note || `Your custom request "${reqItem.businessName || reqItem.websiteType}" has been updated to ${status}.`,
+        message: note || `Your custom request "${plain.businessName || plain.websiteType}" has been updated to ${status}.`,
         type: 'REQUEST_STATUS',
-        referenceId: id,
+        referenceId: String(id),
       });
+      notifyRequestUpdated(plain);
 
       return res.json({ success: true, data: reqItem });
     }
@@ -187,16 +203,13 @@ export const updateRequestStatus = async (req: Request, res: Response) => {
     reqItem.status = status;
     reqItem.updatedAt = new Date();
 
-    store.notifications.unshift({
-      _id: `notif_${Date.now()}`,
-      userId: reqItem.userId,
+    await dispatchUserNotification(String(reqItem.userId), {
       title: `Request Status Updated: ${status}`,
       message: note || `Your custom request "${reqItem.businessName || reqItem.websiteType}" has been updated to ${status}.`,
       type: 'REQUEST_STATUS',
-      referenceId: id,
-      isRead: false,
-      createdAt: new Date(),
+      referenceId: String(id),
     });
+    notifyRequestUpdated(reqItem);
 
     return res.json({ success: true, data: reqItem });
   } catch (error: any) {
@@ -222,13 +235,14 @@ export const assignRequestTeam = async (req: Request, res: Response) => {
       );
       if (!reqItem) return res.status(404).json({ success: false, message: 'Request not found.' });
 
-      await NotificationModel.create({
-        userId: reqItem.userId,
+      const plain = reqItem.toObject ? reqItem.toObject() : reqItem;
+      await dispatchUserNotification(String(plain.userId), {
         title: 'Team Member Assigned',
         message: `${assignedTo} has been assigned to oversee your project.`,
         type: 'TEAM_ASSIGNED',
-        referenceId: id,
+        referenceId: String(id),
       });
+      notifyRequestUpdated(plain);
 
       return res.json({ success: true, data: reqItem });
     }
@@ -239,16 +253,13 @@ export const assignRequestTeam = async (req: Request, res: Response) => {
     reqItem.assignedTo = assignedTo;
     reqItem.updatedAt = new Date();
 
-    store.notifications.unshift({
-      _id: `notif_${Date.now()}`,
-      userId: reqItem.userId,
+    await dispatchUserNotification(String(reqItem.userId), {
       title: 'Team Member Assigned',
       message: `${assignedTo} has been assigned to oversee your project.`,
       type: 'TEAM_ASSIGNED',
-      referenceId: id,
-      isRead: false,
-      createdAt: new Date(),
+      referenceId: String(id),
     });
+    notifyRequestUpdated(reqItem);
 
     return res.json({ success: true, data: reqItem });
   } catch (error: any) {
@@ -263,6 +274,71 @@ export const getAllInquiries = async (_req: Request, res: Response) => {
       return res.json({ success: true, count: inqs.length, data: inqs });
     }
     return res.json({ success: true, count: store.projectInquiries.length, data: store.projectInquiries });
+  } catch (error: any) {
+    return res.status(500).json({ success: false, message: error.message });
+  }
+};
+
+export const getAllContacts = async (_req: Request, res: Response) => {
+  try {
+    if (isConnectedToMongo) {
+      const contacts = await ContactMessageModel.find().sort({ createdAt: -1 }).lean();
+      return res.json({ success: true, count: contacts.length, data: contacts });
+    }
+    const sorted = [...store.contactMessages].sort(
+      (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+    );
+    return res.json({ success: true, count: sorted.length, data: sorted });
+  } catch (error: any) {
+    return res.status(500).json({ success: false, message: error.message });
+  }
+};
+
+export const updateContactStatus = async (req: Request, res: Response) => {
+  try {
+    const { id } = req.params;
+    const { status } = req.body;
+    const validStatuses = ['UNREAD', 'READ', 'REPLIED', 'RESOLVED'];
+    if (!status || !validStatuses.includes(status)) {
+      return res.status(400).json({ success: false, message: 'Valid status is required.' });
+    }
+
+    if (isConnectedToMongo) {
+      const updated = await ContactMessageModel.findByIdAndUpdate(
+        id,
+        { status },
+        { new: true }
+      ).lean();
+      if (!updated) return res.status(404).json({ success: false, message: 'Contact message not found.' });
+      notifyContactUpdated({ action: 'updated', data: updated });
+      return res.json({ success: true, data: updated });
+    }
+
+    const msg = store.contactMessages.find((c) => c._id === id);
+    if (!msg) return res.status(404).json({ success: false, message: 'Contact message not found.' });
+    msg.status = status;
+    notifyContactUpdated({ action: 'updated', data: msg });
+    return res.json({ success: true, data: msg });
+  } catch (error: any) {
+    return res.status(500).json({ success: false, message: error.message });
+  }
+};
+
+export const deleteContact = async (req: Request, res: Response) => {
+  try {
+    const { id } = req.params;
+    if (isConnectedToMongo) {
+      const deleted = await ContactMessageModel.findByIdAndDelete(id);
+      if (!deleted) return res.status(404).json({ success: false, message: 'Contact message not found.' });
+      notifyContactUpdated({ action: 'deleted', _id: String(id) });
+      return res.json({ success: true, message: 'Contact message deleted.' });
+    }
+
+    const idx = store.contactMessages.findIndex((c) => c._id === id);
+    if (idx === -1) return res.status(404).json({ success: false, message: 'Contact message not found.' });
+    store.contactMessages.splice(idx, 1);
+    notifyContactUpdated({ action: 'deleted', _id: String(id) });
+    return res.json({ success: true, message: 'Contact message deleted.' });
   } catch (error: any) {
     return res.status(500).json({ success: false, message: error.message });
   }

@@ -789,7 +789,7 @@ export const AdminTeamView: React.FC = () => {
                           newMemberName || 'Team Member'
                         )}&background=2563eb&color=fff&bold=true`;
                       }}
-                      className="w-18 h-18 sm:w-20 sm:h-20 rounded-2xl object-cover ring-2 ring-blue-500/40 bg-slate-800 shadow-md transition-all group-hover:ring-blue-400"
+                      className="w-[72px] h-[72px] sm:w-20 sm:h-20 rounded-2xl object-cover ring-2 ring-blue-500/40 bg-slate-800 shadow-md transition-all group-hover:ring-blue-400"
                     />
                     {newMemberAvatar && (
                       <button

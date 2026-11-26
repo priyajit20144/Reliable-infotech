@@ -5,7 +5,8 @@ import { NotificationModel } from '../models/Notification.js';
 import { UserModel } from '../models/User.js';
 import { isConnectedToMongo } from '../config/db.js';
 import { sendCustomRequestConfirmation } from '../services/emailService.js';
-import { notifyNewRequest, notifyNewNotification } from '../services/websocketService.js';
+import { notifyNewRequest } from '../services/websocketService.js';
+import { dispatchAdminNotifications } from '../utils/adminNotifications.js';
 
 export const createCustomRequest = async (req: Request, res: Response) => {
 
@@ -75,46 +76,21 @@ export const createCustomRequest = async (req: Request, res: Response) => {
     let savedRequest: any;
     if (isConnectedToMongo) {
       savedRequest = await CustomRequestModel.create(newRequestData);
-      
-      // Notify all admin accounts
-      try {
-        const admins = await UserModel.find({ role: { $in: ['ADMIN', 'TEAM_MEMBER'] } });
-        for (const admin of admins) {
-          await NotificationModel.create({
-            userId: admin._id.toString(),
-            title: 'New Custom Request Submitted',
-            message: `${name} requested a new ${websiteType} project (${businessName || 'Direct'}).`,
-            type: 'REQUEST_STATUS',
-            referenceId: savedRequest._id.toString(),
-          });
-        }
-      } catch (notifErr) {
-        console.warn('Failed to dispatch notifications to admins:', notifErr);
-      }
+      savedRequest = savedRequest.toObject ? savedRequest.toObject() : savedRequest;
     } else {
       savedRequest = newRequestData;
       store.customRequests.unshift(savedRequest);
-      store.notifications.unshift({
-        _id: `notif_${Date.now()}`,
-        userId: 'usr_admin_1',
-        title: 'New Custom Request Submitted',
-        message: `${name} requested a new ${websiteType} project (${businessName || 'Direct'}).`,
-        type: 'REQUEST_STATUS',
-        referenceId: savedRequest._id,
-        isRead: false,
-        createdAt: new Date(),
-      });
     }
 
-    // Real-time WebSocket broadcasts
+    // Real-time WebSocket request broadcast + persistent notifications for all active admins
     notifyNewRequest(savedRequest);
-    notifyNewNotification({
-      userId: 'usr_admin_1',
-      title: 'New Custom Website Request',
-      message: `${name} requested a new ${websiteType} project.`,
+    dispatchAdminNotifications({
+      title: 'New Custom Request Submitted',
+      message: `${name} requested a new ${websiteType} project (${businessName || 'Direct'}).`,
       type: 'REQUEST_STATUS',
-      referenceId: savedRequest._id,
-      createdAt: new Date().toISOString(),
+      referenceId: String(savedRequest._id),
+    }).catch((err) => {
+      console.warn('Failed to dispatch notifications to admins:', err?.message);
     });
 
     // Dispatch custom website request confirmation email via Brevo asynchronously

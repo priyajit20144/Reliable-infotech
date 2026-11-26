@@ -12,6 +12,8 @@ import {
   sendPasswordResetOtpEmail,
   sendPasswordResetConfirmationEmail,
 } from '../services/emailService.js';
+import { notifyNewUser } from '../services/websocketService.js';
+import { dispatchAdminNotifications } from '../utils/adminNotifications.js';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const OTP_EXPIRY_MINUTES = 10;
@@ -130,8 +132,26 @@ export const register = async (req: Request, res: Response) => {
       console.warn('[Brevo Welcome Email Dispatch Error]:', err?.message);
     });
 
-    return res.status(201).json({
+    const userPayload = {
+      id: newUser._id.toString(),
+      _id: newUser._id.toString(),
+      name: newUser.name,
+      email: newUser.email,
+      role: newUser.role,
+      phone: newUser.phone,
+      avatar: newUser.avatar || '',
+      createdAt: newUser.createdAt,
+    };
 
+    notifyNewUser(userPayload);
+    dispatchAdminNotifications({
+      title: 'New Client Account Registered',
+      message: `${newUser.name} (${newUser.email}) created a new account.`,
+      type: 'SYSTEM',
+      referenceId: newUser._id.toString(),
+    }).catch(() => {});
+
+    return res.status(201).json({
       success: true,
       message: 'Account created successfully. Welcome to Reliable Info Tech!',
       token,

@@ -5,6 +5,7 @@ import { requestService } from '../services/requestService';
 import { adminService } from '../services/adminService';
 import { useAuth } from '../context/AuthContext';
 import { CustomRequest } from '../types';
+import { websocketService } from '../services/websocketService';
 import { WelcomeBanner } from '../components/dashboard/WelcomeBanner';
 import { KpiCards } from '../components/dashboard/KpiCards';
 import { RecentRequests } from '../components/dashboard/RecentRequests';
@@ -13,103 +14,11 @@ import { AnalyticsChart } from '../components/dashboard/AnalyticsChart';
 import { RecentNotifications } from '../components/dashboard/RecentNotifications';
 import { DashboardSkeleton } from '../components/common/Skeleton';
 
-const DEFAULT_CLIENT_REQUESTS: CustomRequest[] = [
-  {
-    _id: 'req_102',
-    userId: 'usr_client_1',
-    name: 'Rahul Sharma',
-    email: 'client@reliableinfotech.io',
-    phone: '+1 (555) 234-5678',
-    businessName: 'NextGen Mobility',
-    websiteType: 'E-Commerce Platform',
-    description: 'High-performance e-commerce website for luxury electric vehicle charging accessories with multi-currency checkout.',
-    requiredFeatures: ['Product Filters', 'Stripe Integration', 'Shipping Calculator', 'Customer Reviews'],
-    budgetMin: 2000,
-    budgetMax: 3500,
-    deadline: '2026-12-15',
-    referenceUrls: ['https://apple.com'],
-    attachments: [],
-    contactMethod: 'EMAIL',
-    status: 'UNDER_REVIEW',
-    priority: 'MEDIUM',
-    assignedTo: 'Reliable Info Tech Core Team',
-    createdAt: '2026-03-04T08:15:00.000Z',
-    updatedAt: '2026-03-04T08:15:00.000Z',
-  },
-  {
-    _id: 'req_101',
-    userId: 'usr_client_1',
-    name: 'Rahul Sharma',
-    email: 'client@reliableinfotech.io',
-    phone: '+1 (555) 234-5678',
-    businessName: 'Horizon Creative Studio',
-    websiteType: 'Custom SaaS Platform',
-    description: 'We need an interactive digital showcase platform for our creative design studio featuring real-time client revision tracking, custom proposal approval workflows, and interactive project galleries.',
-    requiredFeatures: ['Custom Portfolio Showcase', 'Client Dashboard', 'Invoicing & Milestone Payments', 'Dark Mode UI'],
-    budgetMin: 3000,
-    budgetMax: 5000,
-    deadline: '2026-11-30',
-    referenceUrls: ['https://linear.app', 'https://stripe.com'],
-    attachments: [],
-    contactMethod: 'EMAIL',
-    status: 'IN_DEVELOPMENT',
-    priority: 'HIGH',
-    assignedTo: 'Priyajit Das (Lead Architect)',
-    createdAt: '2026-03-01T10:00:00.000Z',
-    updatedAt: '2026-03-05T14:30:00.000Z',
-  },
-  {
-    _id: 'req_103',
-    userId: 'usr_client_1',
-    name: 'Client Member',
-    email: 'client@reliableinfotech.io',
-    phone: '+1 (555) 234-5678',
-    businessName: 'Custom Web Platform',
-    websiteType: 'Web Platform',
-    description: 'Custom tech platform with client dashboard and interactive features.',
-    requiredFeatures: ['Animated Hero', 'Responsive Layout', 'Contact Form', 'SEO Optimized'],
-    budgetMin: 1000,
-    budgetMax: 1800,
-    deadline: '2026-09-30',
-    referenceUrls: ['https://reliableinfotech.io'],
-    attachments: [],
-    contactMethod: 'EMAIL',
-    status: 'COMPLETED',
-    priority: 'LOW',
-    assignedTo: 'Priyajit Das (Lead Architect)',
-    createdAt: '2026-02-10T12:00:00.000Z',
-    updatedAt: '2026-03-01T16:00:00.000Z',
-  },
-];
-
 export const DashboardPage: React.FC = () => {
   const { isTeamMember, user } = useAuth();
-  const [requests, setRequests] = useState<CustomRequest[]>(DEFAULT_CLIENT_REQUESTS);
+  const [requests, setRequests] = useState<CustomRequest[]>([]);
   const [allClientRequests, setAllClientRequests] = useState<CustomRequest[]>([]);
   const [loading, setLoading] = useState(true);
-
-  const getUserDefaultRequests = (userName?: string, userEmail?: string): CustomRequest[] => {
-    const name = userName || 'Rahul Sharma';
-    const email = userEmail || 'client@reliableinfotech.io';
-    return [
-      {
-        ...DEFAULT_CLIENT_REQUESTS[0],
-        name,
-        email,
-      },
-      {
-        ...DEFAULT_CLIENT_REQUESTS[1],
-        name,
-        email,
-      },
-      {
-        ...DEFAULT_CLIENT_REQUESTS[2],
-        name,
-        email,
-        businessName: `${name} Portfolio`,
-      },
-    ];
-  };
 
   useEffect(() => {
     const fetchDashboardData = async () => {
@@ -140,6 +49,40 @@ export const DashboardPage: React.FC = () => {
     };
 
     fetchDashboardData();
+
+    const unsubNew = websocketService.subscribe('NEW_CUSTOM_REQUEST', (created: any) => {
+      if (!created?._id) return;
+      setRequests((prev) => (prev.some((r) => r._id === created._id) ? prev : [created, ...prev]));
+      if (isTeamMember) {
+        setAllClientRequests((prev) =>
+          prev.some((r) => r._id === created._id) ? prev : [created, ...prev]
+        );
+      }
+    });
+
+    const unsubUpd = websocketService.subscribe('REQUEST_UPDATED', (updated: any) => {
+      if (!updated?._id) return;
+      setRequests((prev) => prev.map((r) => (r._id === updated._id ? { ...r, ...updated } : r)));
+      if (isTeamMember) {
+        setAllClientRequests((prev) =>
+          prev.map((r) => (r._id === updated._id ? { ...r, ...updated } : r))
+        );
+      }
+    });
+
+    const unsubDel = websocketService.subscribe('REQUEST_DELETED', (payload: any) => {
+      if (!payload?._id) return;
+      setRequests((prev) => prev.filter((r) => r._id !== payload._id));
+      if (isTeamMember) {
+        setAllClientRequests((prev) => prev.filter((r) => r._id !== payload._id));
+      }
+    });
+
+    return () => {
+      unsubNew();
+      unsubUpd();
+      unsubDel();
+    };
   }, [isTeamMember, user?.name, user?.email]);
 
   if (loading) {
@@ -236,7 +179,7 @@ export const DashboardPage: React.FC = () => {
       {/* 4. Bottom Grid: Velocity Area Chart (2 cols desktop) + Recent Notifications (1 col) */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 min-w-0">
-          <AnalyticsChart />
+          <AnalyticsChart requests={sourceRequests} />
         </div>
         <div className="min-w-0">
           <RecentNotifications />

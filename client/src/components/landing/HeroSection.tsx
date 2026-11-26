@@ -138,7 +138,7 @@ export const HeroSection: React.FC = () => {
             </div>
 
             {/* Right Column: Full Interactive 3D Generative Ink Sculpture Canvas */}
-            <div className="lg:col-span-6 relative min-h-[420px] sm:min-h-[500px] lg:min-h-full flex flex-col justify-center bg-[#0E0E0E]">
+            <div className="lg:col-span-6 relative h-[340px] sm:h-[440px] lg:h-full lg:min-h-[660px] flex flex-col justify-center bg-[#0E0E0E]">
               <InkSculpture3D height="100%" interactive={true} initialSeed={4211} />
             </div>
 

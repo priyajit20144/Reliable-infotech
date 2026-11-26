@@ -272,7 +272,7 @@ export const IntroAnimationPage: React.FC<IntroAnimationPageProps> = ({ onComple
         </div>
 
         {/* Mobile / Tablet Responsive 2x2 Capabilities Grid */}
-        <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5 mt-6 w-full max-w-lg lg:hidden">
+        <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5 mt-6 w-full max-w-lg xl:hidden">
           {capabilities.map((item, idx) => {
             const Icon = item.icon;
             return (
@@ -300,8 +300,8 @@ export const IntroAnimationPage: React.FC<IntroAnimationPageProps> = ({ onComple
         </div>
       </main>
 
-      {/* 4. RIGHT-SIDE FLOATING HUD (Visible on Desktop) */}
-      <aside className="hidden lg:flex fixed right-6 sm:right-10 xl:right-14 top-1/2 -translate-y-1/2 flex-col gap-3 z-20 w-64 select-none">
+      {/* 4. RIGHT-SIDE FLOATING HUD (Visible on Large Desktop) */}
+      <aside className="hidden xl:flex fixed right-6 xl:right-10 2xl:right-14 top-1/2 -translate-y-1/2 flex-col gap-3 z-20 w-64 select-none">
         <div className="text-[10px] font-mono uppercase tracking-widest text-[#777777] px-1 mb-1">
           Core Capabilities
         </div>

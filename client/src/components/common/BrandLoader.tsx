@@ -20,8 +20,8 @@ export const BrandLoader: React.FC<BrandLoaderProps> = ({
     >
       {/* Brand Icon with glowing ring */}
       <div className="relative mb-6">
-        <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-devcraft-primary to-devcraft-secondary flex items-center justify-center shadow-glow-primary animate-pulse">
-          <Code2 className="w-8 h-8 text-white" />
+        <div className="w-16 h-16 rounded-2xl bg-[#181818] border border-[#363636] flex items-center justify-center shadow-glow-primary animate-pulse">
+          <Code2 className="w-8 h-8 text-[#EEEEEE]" />
         </div>
         <div className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-cyan-400 flex items-center justify-center animate-bounce">
           <Sparkles className="w-3 h-3 text-[#0B0F19]" />
@@ -41,7 +41,7 @@ export const BrandLoader: React.FC<BrandLoaderProps> = ({
 
       {/* Animated Progress Bar */}
       <div className="w-48 h-1 bg-white/10 rounded-full mt-6 overflow-hidden relative">
-        <div className="absolute inset-0 bg-gradient-to-r from-devcraft-primary via-purple-500 to-cyan-400 w-1/2 rounded-full animate-[progress_1.5s_ease-in-out_infinite]" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#EEEEEE] via-indigo-400 to-cyan-400 w-1/2 rounded-full animate-[progress_1.5s_ease-in-out_infinite]" />
       </div>
 
       {/* Status Message */}

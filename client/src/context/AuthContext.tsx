@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { User } from '../types';
 import { authService } from '../services/authService';
+import { websocketService } from '../services/websocketService';
 
 interface AuthContextType {
   user: User | null;
@@ -32,15 +33,18 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         const res = await authService.getMe();
         if (res.success && res.user) {
           setUser(res.user);
+          websocketService.connect({ id: res.user.id, role: res.user.role });
         } else {
           localStorage.removeItem('devcraft_token');
           setToken(null);
           setUser(null);
+          websocketService.resetIdentity();
         }
       } catch (_err) {
         localStorage.removeItem('devcraft_token');
         setToken(null);
         setUser(null);
+        websocketService.resetIdentity();
       } finally {
         setLoading(false);
       }
@@ -73,6 +77,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setToken(res.token);
       setUser(res.user);
       saveAccountProfile(res.user);
+      websocketService.connect({ id: res.user.id, role: res.user.role });
       return res.user;
     }
     throw new Error(res.message || 'Login failed. Please check your credentials.');
@@ -90,6 +95,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setToken(res.token);
       setUser(res.user);
       saveAccountProfile(res.user);
+      websocketService.connect({ id: res.user.id, role: res.user.role });
       return res.user;
     }
     throw new Error(res.message || 'Registration failed.');
@@ -104,12 +110,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       localStorage.removeItem('devcraft_token');
       setToken(null);
       setUser(null);
+      websocketService.resetIdentity();
     }
   };
 
   const updateUser = (updatedUser: User) => {
     setUser(updatedUser);
     saveAccountProfile(updatedUser);
+    websocketService.identify({ id: updatedUser.id, role: updatedUser.role });
   };
 
   const isAdmin = user?.role === 'ADMIN';

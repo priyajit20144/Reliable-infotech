@@ -233,7 +233,7 @@ export const LoginPage: React.FC = () => {
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, delay: 0.1, ease: 'easeOut' }}
-                className="grid grid-cols-4 gap-2.5 sm:gap-4 mt-8 sm:mt-10 max-w-lg"
+                className="grid grid-cols-2 xs:grid-cols-4 gap-3 sm:gap-4 mt-8 sm:mt-10 max-w-lg"
               >
                 {/* 1. Web Development */}
                 <div className="flex flex-col items-center text-center group cursor-default">
@@ -309,8 +309,9 @@ export const LoginPage: React.FC = () => {
               initial={{ opacity: 0, scale: 0.96, y: 16 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{ duration: 0.5, ease: 'easeOut' }}
+              className="w-full max-w-[460px]"
             >
-              <div className="nf-frame relative w-full max-w-[460px]">
+              <div className="nf-frame relative w-full">
               <span className="nf-c nf-c-tl" />
               <span className="nf-c nf-c-tr" />
               <span className="nf-c nf-c-bl" />

@@ -11,6 +11,7 @@ export interface SeedDataStore {
   messages: any[];
   notifications: any[];
   contactMessages: any[];
+  testimonials: any[];
   passwordResets: any[];
   deletedProjectIds: string[];
 }
@@ -198,6 +199,47 @@ export const store: SeedDataStore = {
     },
   ],
   contactMessages: [],
+  testimonials: [
+    {
+      _id: 't_1',
+      id: 't_1',
+      clientName: 'Sarah Johnson',
+      role: 'CEO',
+      company: 'TechSolutions',
+      avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80',
+      content:
+        'Reliable InfoTech delivered an exceptional digital architecture for our SaaS operations. The team executed with rare precision, speed, and proactive communication.',
+      rating: 5,
+      published: true,
+      date: 'March 12, 2026',
+    },
+    {
+      _id: 't_2',
+      id: 't_2',
+      clientName: 'Michael Chen',
+      role: 'Founder',
+      company: 'StartupHub',
+      avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80',
+      content:
+        'Their engineering rigor and attention to aesthetic details made our product launch remarkably seamless. The final platform exceeded our expectations.',
+      rating: 5,
+      published: true,
+      date: 'February 28, 2026',
+    },
+    {
+      _id: 't_3',
+      id: 't_3',
+      clientName: 'Emily Davis',
+      role: 'Head of Product',
+      company: 'RetailFlow',
+      avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80',
+      content:
+        'A world-class team. They engineered our enterprise portal and custom dashboard with zero downtime, robust security, and delightful micro-interactions.',
+      rating: 5,
+      published: true,
+      date: 'April 02, 2026',
+    },
+  ],
 };
 
 // =========================================================================

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import {
   UploadCloud,
   CheckCircle2,
@@ -22,12 +22,31 @@ import { Footer } from '../components/layout/Footer';
 export const CustomRequestPage: React.FC = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+
+  const resolveServiceToWebsiteType = (param: string | null): string => {
+    const val = (param || '').toLowerCase().trim();
+    if (!val) return 'Custom SaaS Platform';
+    if (val.includes('ecommerce') || val.includes('commerce')) return 'E-Commerce Store';
+    if (val.includes('enterprise') || val.includes('portal') || val.includes('custom')) return 'Enterprise Portal';
+    if (val.includes('portfolio') || val.includes('redesign') || val.includes('design')) return 'Creative Agency Portfolio';
+    if (val.includes('fintech')) return 'FinTech Web Application';
+    if (val.includes('ai')) return 'AI & Knowledge Base Platform';
+    return 'Custom SaaS Platform';
+  };
 
   const [name, setName] = useState(user?.name || '');
   const [email, setEmail] = useState(user?.email || '');
   const [phone, setPhone] = useState(user?.phone || '');
   const [businessName, setBusinessName] = useState('');
-  const [websiteType, setWebsiteType] = useState('Custom SaaS Platform');
+  const [websiteType, setWebsiteType] = useState(() => resolveServiceToWebsiteType(searchParams.get('service')));
+
+  useEffect(() => {
+    const param = searchParams.get('service');
+    if (param) {
+      setWebsiteType(resolveServiceToWebsiteType(param));
+    }
+  }, [searchParams]);
   const [description, setDescription] = useState('');
   const [budgetMin, setBudgetMin] = useState(1500);
   const [budgetMax, setBudgetMax] = useState(4000);
@@ -112,6 +131,9 @@ export const CustomRequestPage: React.FC = () => {
       return;
     }
 
+    const safeMin = Math.min(Number(budgetMin) || 500, Number(budgetMax) || 2500);
+    const safeMax = Math.max(Number(budgetMin) || 500, Number(budgetMax) || 2500);
+
     try {
       setSubmitting(true);
       const res = await requestService.createCustomRequest({
@@ -122,8 +144,8 @@ export const CustomRequestPage: React.FC = () => {
         websiteType,
         description,
         requiredFeatures: features,
-        budgetMin,
-        budgetMax,
+        budgetMin: safeMin,
+        budgetMax: safeMax,
         deadline,
         referenceUrls: refUrls,
         attachments,
@@ -258,7 +280,7 @@ export const CustomRequestPage: React.FC = () => {
                 <label className="block text-xs font-medium text-gray-300 mb-2">
                   Select Website Archetype *
                 </label>
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 gap-2.5">
                   {websiteTypes.map((type) => (
                     <button
                       type="button"
@@ -266,7 +288,7 @@ export const CustomRequestPage: React.FC = () => {
                       onClick={() => setWebsiteType(type)}
                       className={`p-3 rounded-xl text-xs font-semibold text-left transition-all border ${
                         websiteType === type
-                          ? 'bg-devcraft-primary text-white border-indigo-400 shadow-sm'
+                          ? 'bg-[#EEEEEE] text-[#121212] border-[#EEEEEE] shadow-sm'
                           : 'bg-white/[0.02] text-gray-400 hover:text-white border-white/8 hover:bg-white/[0.05]'
                       }`}
                     >

@@ -20,6 +20,7 @@ import uploadRoutes from './routes/uploadRoutes.js';
 import aiRoutes from './routes/aiRoutes.js';
 import supabaseRoutes from './routes/supabaseRoutes.js';
 import emailRoutes from './routes/emailRoutes.js';
+import testimonialRoutes from './routes/testimonialRoutes.js';
 
 dotenv.config();
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
@@ -92,6 +93,7 @@ registerRoute('/upload', uploadRoutes);
 registerRoute('/ai', aiRoutes);
 registerRoute('/supabase', supabaseRoutes);
 registerRoute('/email', emailRoutes);
+registerRoute('/testimonials', testimonialRoutes);
 
 import http from 'http';
 import { initWebSocketServer, getWebSocketStats } from './services/websocketService.js';
@@ -101,9 +103,12 @@ app.get(['/api', '/api/', '/api/health', '/health'], (_req, res) => {
   res.json({
     status: 'online',
     platform: 'Reliable Info Tech Platform API',
+    database: isConnectedToMongo ? 'MongoDB Atlas' : 'Fallback Store',
     mongoConnected: isConnectedToMongo,
     mongoDetails: getMongoConnectionStatus(),
     webSocket: getWebSocketStats(),
+    uptime: process.uptime(),
+    memory: process.memoryUsage(),
     timestamp: new Date().toISOString(),
   });
 });

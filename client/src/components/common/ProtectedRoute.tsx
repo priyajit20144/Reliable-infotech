@@ -36,6 +36,9 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
       if (location.pathname.includes('/messages')) {
         return <Navigate to="/admin?tab=messages" replace />;
       }
+      if (location.pathname.includes('/notifications')) {
+        return <Navigate to="/admin?tab=notifications" replace />;
+      }
       if (location.pathname.includes('/requests')) {
         return <Navigate to="/admin?tab=requests" replace />;
       }

@@ -1,5 +1,5 @@
-import React from 'react';
-import { NavLink, Link, useNavigate } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { NavLink, Link, useNavigate, useLocation } from 'react-router-dom';
 import {
   LayoutDashboard,
   FolderGit2,
@@ -14,6 +14,8 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useNotifications } from '../../context/NotificationContext';
+import { messageService } from '../../services/messageService';
+import { websocketService } from '../../services/websocketService';
 import { Avatar } from '../common/Avatar';
 
 interface SidebarProps {
@@ -24,6 +26,42 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
   const { user, logout, isTeamMember } = useAuth();
   const { unreadCount } = useNotifications();
   const navigate = useNavigate();
+  const location = useLocation();
+  const [unreadMessagesCount, setUnreadMessagesCount] = useState(0);
+
+  useEffect(() => {
+    if (!user) {
+      setUnreadMessagesCount(0);
+      return;
+    }
+
+    const loadUnread = async () => {
+      try {
+        const res = await messageService.getConversations();
+        if (res.success && Array.isArray(res.data)) {
+          const total = res.data.reduce((sum: number, c: any) => sum + (c.unreadCount || 0), 0);
+          setUnreadMessagesCount(total);
+        }
+      } catch {
+        // Ignore transient network errors
+      }
+    };
+
+    loadUnread();
+    const unsubMsg = websocketService.subscribe('NEW_MESSAGE', (incoming: any) => {
+      if (incoming && incoming.senderId !== user.id) {
+        setUnreadMessagesCount((c) => c + 1);
+      }
+    });
+    const unsubRead = websocketService.subscribe('CONVERSATION_READ', () => {
+      loadUnread();
+    });
+
+    return () => {
+      unsubMsg();
+      unsubRead();
+    };
+  }, [user]);
 
   const handleLogout = async () => {
     await logout();
@@ -33,10 +71,16 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
   const navItems = [
     { label: 'Dashboard', path: '/dashboard', icon: LayoutDashboard },
     { label: 'My Requests', path: '/dashboard/requests', icon: GitPullRequest },
-    { label: 'Messages', path: '/dashboard/messages', icon: MessageSquare, badge: 3 },
+    { label: 'Messages', path: '/dashboard/messages', icon: MessageSquare, badge: unreadMessagesCount },
     { label: 'Notifications', path: '/dashboard/notifications', icon: Bell, badge: unreadCount },
     { label: 'Profile', path: '/dashboard/profile', icon: User },
   ];
+
+  const isAdminTabActive = (tabName: string | null) => {
+    if (location.pathname !== '/admin') return false;
+    const currentTab = new URLSearchParams(location.search).get('tab');
+    return tabName === null ? !currentTab : currentTab === tabName;
+  };
 
   return (
     <aside className="h-full w-full bg-[#121212] border-r border-[#262626] flex flex-col justify-between overflow-y-auto select-none p-4">
@@ -87,7 +131,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
                   <span>{item.label}</span>
                 </div>
                 {item.badge !== undefined && item.badge > 0 ? (
-                  <span className="px-1.5 py-0.2 rounded text-[10px] font-mono text-[#EEEEEE] bg-[#262626] border border-[#363636]">
+                  <span className="px-1.5 py-0.5 rounded text-[10px] font-mono text-[#EEEEEE] bg-[#262626] border border-[#363636]">
                     {item.badge}
                   </span>
                 ) : null}
@@ -103,18 +147,17 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
                   <ShieldCheck className="w-3 h-3 text-[#22C55E]" />
                   <span>Admin Console</span>
                 </p>
-                <span className="px-1.5 py-0.2 rounded text-[9px] font-mono text-[#4ADE80] bg-[#142319] border border-[#1D3B26]">
+                <span className="px-1.5 py-0.5 rounded text-[9px] font-mono text-[#4ADE80] bg-[#142319] border border-[#1D3B26]">
                   ROOT
                 </span>
               </div>
 
               <NavLink
                 to="/admin"
-                end
                 onClick={onCloseMobile}
-                className={({ isActive }) =>
+                className={() =>
                   `flex items-center justify-between px-3 py-2 rounded text-xs font-mono transition-colors ${
-                    isActive
+                    isAdminTabActive(null)
                       ? 'bg-[#181818] text-[#EEEEEE] border border-[#262626] font-medium'
                       : 'text-[#8D8D8D] hover:text-[#EEEEEE] hover:bg-[#181818]/60 border border-transparent'
                   }`
@@ -129,9 +172,9 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
               <NavLink
                 to="/admin?tab=requests"
                 onClick={onCloseMobile}
-                className={({ isActive }) =>
+                className={() =>
                   `flex items-center justify-between px-3 py-2 rounded text-xs font-mono transition-colors ${
-                    isActive
+                    isAdminTabActive('requests')
                       ? 'bg-[#181818] text-[#EEEEEE] border border-[#262626] font-medium'
                       : 'text-[#8D8D8D] hover:text-[#EEEEEE] hover:bg-[#181818]/60 border border-transparent'
                   }`
@@ -146,9 +189,9 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
               <NavLink
                 to="/admin?tab=inquiries"
                 onClick={onCloseMobile}
-                className={({ isActive }) =>
+                className={() =>
                   `flex items-center justify-between px-3 py-2 rounded text-xs font-mono transition-colors ${
-                    isActive
+                    isAdminTabActive('inquiries')
                       ? 'bg-[#181818] text-[#EEEEEE] border border-[#262626] font-medium'
                       : 'text-[#8D8D8D] hover:text-[#EEEEEE] hover:bg-[#181818]/60 border border-transparent'
                   }`
@@ -163,9 +206,9 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
               <NavLink
                 to="/admin?tab=projects"
                 onClick={onCloseMobile}
-                className={({ isActive }) =>
+                className={() =>
                   `flex items-center justify-between px-3 py-2 rounded text-xs font-mono transition-colors ${
-                    isActive
+                    isAdminTabActive('projects')
                       ? 'bg-[#181818] text-[#EEEEEE] border border-[#262626] font-medium'
                       : 'text-[#8D8D8D] hover:text-[#EEEEEE] hover:bg-[#181818]/60 border border-transparent'
                   }`
@@ -180,9 +223,9 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
               <NavLink
                 to="/admin?tab=users"
                 onClick={onCloseMobile}
-                className={({ isActive }) =>
+                className={() =>
                   `flex items-center justify-between px-3 py-2 rounded text-xs font-mono transition-colors ${
-                    isActive
+                    isAdminTabActive('users')
                       ? 'bg-[#181818] text-[#EEEEEE] border border-[#262626] font-medium'
                       : 'text-[#8D8D8D] hover:text-[#EEEEEE] hover:bg-[#181818]/60 border border-transparent'
                   }`

@@ -5,7 +5,15 @@ import { MessageModel } from '../models/Message.js';
 import { UserModel } from '../models/User.js';
 import { NotificationModel } from '../models/Notification.js';
 import { isConnectedToMongo } from '../config/db.js';
-import { notifyNewMessage, notifyNewNotification } from '../services/websocketService.js';
+import {
+  notifyNewMessage,
+  notifyConversationRead,
+} from '../services/websocketService.js';
+import {
+  dispatchAdminNotifications,
+  dispatchUserNotification,
+  getAdminRecipientIds,
+} from '../utils/adminNotifications.js';
 
 // Format relative time helper
 const formatRelativeTime = (date: Date | string | number): string => {
@@ -224,6 +232,8 @@ export const getConversations = async (req: Request, res: Response) => {
               )}&background=2563eb&color=fff&bold=true`;
 
         const welcomeText = `Hello ${userName}! Welcome to Reliable Info Tech. Our team is here to assist you with custom website builds, milestones, and technical inquiries. How can we help you today?`;
+        const adminIds = await getAdminRecipientIds();
+        const primaryAdminId = adminIds[0] || 'usr_1791338343006';
 
         clientConv = {
           _id: userConvId,
@@ -231,7 +241,7 @@ export const getConversations = async (req: Request, res: Response) => {
           clientEmail: userEmail,
           clientAvatar: avatarUrl,
           projectSubject: 'Reliable Info Tech Support & Architecture Consultation',
-          participants: [userId, 'usr_admin_1'],
+          participants: [userId, ...adminIds],
           lastMessage: welcomeText,
           unreadCount: 1,
           online: true,
@@ -242,7 +252,7 @@ export const getConversations = async (req: Request, res: Response) => {
         const welcomeMsg = {
           _id: `msg_welcome_${userId}`,
           conversationId: userConvId,
-          senderId: 'usr_admin_1',
+          senderId: primaryAdminId,
           senderName: 'Priyajit Das (Administrator)',
           senderRole: 'ADMIN',
           message: welcomeText,
@@ -334,21 +344,50 @@ export const getMessages = async (req: Request, res: Response) => {
     }
 
     // Auto mark as read on retrieval
+    let didMarkRead = false;
     if (isConnectedToMongo) {
       try {
         if (isAdmin) {
-          await MessageModel.updateMany(
+          const upd = await MessageModel.updateMany(
             { conversationId: targetConvId, senderRole: 'USER', isRead: false },
             { $set: { isRead: true } }
           );
           await ConversationModel.findByIdAndUpdate(targetConvId, { unreadCount: 0 });
+          didMarkRead = (upd.modifiedCount || 0) > 0;
         } else {
-          await MessageModel.updateMany(
+          const upd = await MessageModel.updateMany(
             { conversationId: targetConvId, senderRole: { $ne: 'USER' }, isRead: false },
             { $set: { isRead: true } }
           );
+          didMarkRead = (upd.modifiedCount || 0) > 0;
         }
       } catch (e) {}
+    } else {
+      store.messages.forEach((m) => {
+        if (m.conversationId !== targetConvId || m.isRead) return;
+        if (isAdmin && m.senderRole === 'USER') {
+          m.isRead = true;
+          didMarkRead = true;
+        } else if (!isAdmin && m.senderRole !== 'USER') {
+          m.isRead = true;
+          didMarkRead = true;
+        }
+      });
+      if (isAdmin) {
+        const memConv = store.conversations.find((c) => c._id === targetConvId || c.id === targetConvId);
+        if (memConv && memConv.unreadCount) {
+          memConv.unreadCount = 0;
+          didMarkRead = true;
+        }
+      }
+    }
+
+    if (didMarkRead) {
+      notifyConversationRead({
+        conversationId: targetConvId,
+        readerRole: currentUserRole,
+        readerId: currentUserId,
+      });
     }
 
     let messages: any[] = [];
@@ -441,38 +480,38 @@ export const sendMessage = async (req: Request, res: Response) => {
       targetConvId = myConv ? myConv._id || myConv.id : `conv_${currentUserId}`;
     }
 
+    const createdAt = new Date();
+    const newMsgId = `msg_${Date.now()}`;
     const newMessageData = {
-      _id: `msg_${Date.now()}`,
-      id: `msg_${Date.now()}`,
+      _id: newMsgId,
+      id: newMsgId,
       conversationId: targetConvId,
       senderId: currentUserId,
       senderName: currentUserName,
       senderRole: currentUserRole,
+      text: content,
       message: content,
+      time: formatClockTime(createdAt),
       attachments: Array.isArray(attachments) ? attachments : [],
       isRead: false,
-      createdAt: new Date(),
+      createdAt,
     };
 
+    let convParticipants: string[] = [];
     if (isConnectedToMongo) {
       try {
         await MessageModel.create(newMessageData);
-        await ConversationModel.findByIdAndUpdate(targetConvId, {
-          lastMessage: content,
-          updatedAt: new Date(),
-          ...(isAdmin ? {} : { $inc: { unreadCount: 1 } }),
-        });
-
-        // Notify Admin if message from client
-        if (!isAdmin) {
-          await NotificationModel.create({
-            userId: 'usr_admin_1',
-            title: `New Message from ${currentUserName}`,
-            message: content.length > 80 ? `${content.substring(0, 80)}...` : content,
-            type: 'MESSAGE',
-            referenceId: targetConvId,
-            isRead: false,
-          });
+        const updatedConv = await ConversationModel.findByIdAndUpdate(
+          targetConvId,
+          {
+            lastMessage: content,
+            updatedAt: new Date(),
+            ...(isAdmin ? {} : { $inc: { unreadCount: 1 } }),
+          },
+          { new: true }
+        ).lean();
+        if (updatedConv && Array.isArray((updatedConv as any).participants)) {
+          convParticipants = (updatedConv as any).participants.map(String);
         }
       } catch (e) {
         console.warn('[MongoDB sendMessage error]:', e);
@@ -482,25 +521,43 @@ export const sendMessage = async (req: Request, res: Response) => {
     // In-memory store sync
     store.messages.push(newMessageData);
 
-    // Real-time WebSocket event dispatch
-    notifyNewMessage(newMessageData);
-    if (!isAdmin) {
-      notifyNewNotification({
-        userId: 'usr_admin_1',
-        title: `New Message from ${currentUserName}`,
-        message: content.length > 80 ? `${content.substring(0, 80)}...` : content,
-        type: 'MESSAGE',
-        referenceId: targetConvId,
-        createdAt: new Date().toISOString(),
-      });
-    }
-
     const conv = store.conversations.find((c) => c._id === targetConvId || c.id === targetConvId);
     if (conv) {
       conv.lastMessage = content;
       conv.updatedAt = new Date();
       if (!isAdmin) {
         conv.unreadCount = (conv.unreadCount || 0) + 1;
+      }
+      if (Array.isArray(conv.participants)) {
+        convParticipants = Array.from(new Set([...convParticipants, ...conv.participants.map(String)]));
+      }
+    }
+
+    if (targetConvId.startsWith('conv_') && !targetConvId.startsWith('conv_contact_')) {
+      convParticipants.push(targetConvId.replace(/^conv_/, ''));
+    }
+
+    // Real-time WebSocket event dispatch (scoped strictly to admins + conversation participants)
+    notifyNewMessage(newMessageData, convParticipants);
+
+    if (!isAdmin) {
+      dispatchAdminNotifications({
+        title: `New Message from ${currentUserName}`,
+        message: content.length > 80 ? `${content.substring(0, 80)}...` : content,
+        type: 'MESSAGE',
+        referenceId: targetConvId,
+      }).catch(() => {});
+    } else {
+      const clientTargetId = convParticipants.find(
+        (pid) => pid !== currentUserId && pid !== 'usr_admin_1' && !pid.startsWith('usr_1791338')
+      ) || (targetConvId.startsWith('conv_') && !targetConvId.startsWith('conv_contact_') ? targetConvId.replace(/^conv_/, '') : '');
+      if (clientTargetId) {
+        dispatchUserNotification(clientTargetId, {
+          title: `New Reply from ${currentUserName}`,
+          message: content.length > 80 ? `${content.substring(0, 80)}...` : content,
+          type: 'MESSAGE',
+          referenceId: targetConvId,
+        }).catch(() => {});
       }
     }
 
@@ -515,7 +572,7 @@ export const sendMessage = async (req: Request, res: Response) => {
         senderRole: currentUserRole,
         text: content,
         message: content,
-        time: formatClockTime(newMessageData.createdAt),
+        time: newMessageData.time,
         isMe: true,
         isRead: false,
         createdAt: newMessageData.createdAt,
@@ -529,22 +586,32 @@ export const sendMessage = async (req: Request, res: Response) => {
 export const markConversationRead = async (req: Request, res: Response) => {
   try {
     const { id } = req.params;
+    const isAdmin = req.user?.role === 'ADMIN' || req.user?.role === 'TEAM_MEMBER';
 
     if (isConnectedToMongo) {
-      await MessageModel.updateMany({ conversationId: id, senderRole: 'USER' }, { $set: { isRead: true } });
-      await ConversationModel.findByIdAndUpdate(id, { unreadCount: 0 });
+      if (isAdmin) {
+        await MessageModel.updateMany({ conversationId: id, senderRole: 'USER' }, { $set: { isRead: true } });
+        await ConversationModel.findByIdAndUpdate(id, { unreadCount: 0 });
+      } else {
+        await MessageModel.updateMany({ conversationId: id, senderRole: { $ne: 'USER' } }, { $set: { isRead: true } });
+      }
     }
 
     store.messages.forEach((m) => {
-      if (m.conversationId === id && m.senderRole === 'USER') {
-        m.isRead = true;
-      }
+      if (m.conversationId !== id) return;
+      if (isAdmin && m.senderRole === 'USER') m.isRead = true;
+      if (!isAdmin && m.senderRole !== 'USER') m.isRead = true;
     });
 
     const conv = store.conversations.find((c) => c._id === id || c.id === id);
-    if (conv) {
+    if (conv && isAdmin) {
       conv.unreadCount = 0;
     }
+
+    notifyConversationRead(
+      { conversationId: id, readerRole: req.user?.role, readerId: req.user?.id },
+      conv?.participants || []
+    );
 
     return res.json({ success: true, message: 'Conversation marked as read.' });
   } catch (error: any) {
@@ -560,6 +627,7 @@ export const createConversation = async (req: Request, res: Response) => {
 
     const newConvId = `conv_${Date.now()}`;
     const initialMessage = (message || 'Hello Reliable Info Tech Team!').trim();
+    const adminIds = await getAdminRecipientIds();
 
     const newConv = {
       _id: newConvId,
@@ -567,7 +635,7 @@ export const createConversation = async (req: Request, res: Response) => {
       clientEmail: clientEmail || req.user?.email || 'client@reliableinfotech.io',
       clientAvatar: DEFAULT_AVATAR,
       projectSubject: projectSubject || 'Reliable Info Tech Support & Architecture Consultation',
-      participants: [currentUserId, 'usr_admin_1'],
+      participants: [currentUserId, ...adminIds],
       lastMessage: initialMessage,
       time: 'Just now',
       unreadCount: 1,

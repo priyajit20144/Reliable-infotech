@@ -331,7 +331,7 @@ export const ProfilePage: React.FC = () => {
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
                   disabled={uploadingImage}
-                  className="absolute inset-0 rounded-full bg-black/60 backdrop-blur-xs flex flex-col items-center justify-center text-white opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity duration-200 cursor-pointer p-2 text-center"
+                  className="absolute inset-0 rounded-full bg-black/60 backdrop-blur-sm flex flex-col items-center justify-center text-white opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity duration-200 cursor-pointer p-2 text-center"
                   title="Click to upload custom avatar"
                 >
                   <Camera className="w-6 h-6 mb-1 text-indigo-300 drop-shadow" />
@@ -343,7 +343,7 @@ export const ProfilePage: React.FC = () => {
 
               {/* Uploading Spinner Overlay */}
               {uploadingImage && (
-                <div className="absolute inset-0 rounded-full bg-black/75 flex flex-col items-center justify-center text-white backdrop-blur-xs z-30 animate-in fade-in">
+                <div className="absolute inset-0 rounded-full bg-black/75 flex flex-col items-center justify-center text-white backdrop-blur-sm z-30 animate-in fade-in">
                   <RefreshCw className="w-6 h-6 text-indigo-400 animate-spin mb-1" />
                   <span className="text-[10px] font-semibold text-gray-200">Uploading...</span>
                 </div>
@@ -355,7 +355,7 @@ export const ProfilePage: React.FC = () => {
                 onClick={() => fileInputRef.current?.click()}
                 disabled={uploadingImage}
                 aria-label="Upload photo"
-                className="absolute -bottom-1 -right-1 p-2 sm:p-2.5 rounded-full bg-devcraft-primary hover:bg-devcraft-primaryHover text-white shadow-xl ring-2 ring-[#0B0F19] transition-all hover:scale-110 active:scale-95 z-20"
+                className="absolute -bottom-1 -right-1 p-2 sm:p-2.5 rounded-full bg-[#EEEEEE] hover:bg-white text-[#121212] shadow-xl ring-2 ring-[#0B0F19] transition-all hover:scale-110 active:scale-95 z-20"
                 title="Upload Photo"
               >
                 <Camera className="w-4 h-4" />

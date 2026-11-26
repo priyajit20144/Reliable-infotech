@@ -284,24 +284,24 @@ export const ServicesPage: React.FC = () => {
               <div className="relative w-full max-w-[420px] h-[300px] flex items-center justify-center">
 
                 {/* Floating Badge 1: React (Top Left) */}
-                <div className="absolute top-2 left-6 z-20 animate-float">
-                  <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#0F172A]/90 border border-cyan-500/40 text-cyan-400 text-xs font-bold shadow-lg backdrop-blur-md">
+                <div className="absolute top-2 left-1 sm:left-6 z-20 animate-float">
+                  <div className="flex items-center gap-2 px-2.5 sm:px-3 py-1.5 rounded-xl bg-[#0F172A]/90 border border-cyan-500/40 text-cyan-400 text-xs font-bold shadow-lg backdrop-blur-md">
                     <span>⚛️</span>
                     <span>React</span>
                   </div>
                 </div>
 
                 {/* Floating Badge 2: Node.js (Top Right) */}
-                <div className="absolute top-0 right-10 z-20 animate-float-delayed">
-                  <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#0F172A]/90 border border-emerald-500/40 text-emerald-400 text-xs font-bold shadow-lg backdrop-blur-md">
+                <div className="absolute top-0 right-2 sm:right-10 z-20 animate-float-delayed">
+                  <div className="flex items-center gap-2 px-2.5 sm:px-3 py-1.5 rounded-xl bg-[#0F172A]/90 border border-emerald-500/40 text-emerald-400 text-xs font-bold shadow-lg backdrop-blur-md">
                     <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                     <span>Node.js</span>
                   </div>
                 </div>
 
                 {/* Floating Badge 3: MongoDB (Right) */}
-                <div className="absolute top-20 -right-2 z-20 animate-float">
-                  <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0F172A]/90 border border-emerald-500/30 text-emerald-300 text-xs font-semibold shadow-lg backdrop-blur-md">
+                <div className="absolute top-16 sm:top-20 right-0 sm:-right-2 z-20 animate-float">
+                  <div className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-[#0F172A]/90 border border-emerald-500/30 text-emerald-300 text-xs font-semibold shadow-lg backdrop-blur-md">
                     <span>🍃</span>
                     <span>MongoDB</span>
                   </div>
@@ -316,7 +316,7 @@ export const ServicesPage: React.FC = () => {
                 </div>
 
                 {/* Central 3D Laptop Mockup */}
-                <div className="relative z-10 w-[270px] sm:w-[320px]">
+                <div className="relative z-10 w-[250px] sm:w-[320px] max-w-full">
                   <div className="rounded-t-xl bg-[#0A0E17] border-2 border-slate-700 p-2 shadow-2xl">
                     <div className="rounded-lg bg-[#070A12] p-2.5 font-mono text-[9px] text-gray-300 space-y-1 overflow-hidden">
                       <div className="flex items-center gap-1.5 pb-1 border-b border-white/10 text-gray-400 text-[8px]">
@@ -334,7 +334,7 @@ export const ServicesPage: React.FC = () => {
                 </div>
 
                 {/* Smartphone Mockup */}
-                <div className="absolute right-4 bottom-2 z-30 w-20 h-40 rounded-xl bg-[#0A0E17] border-2 border-slate-600 p-1 shadow-2xl animate-float-delayed">
+                <div className="absolute right-0 sm:right-4 bottom-2 z-30 w-16 h-32 sm:w-20 sm:h-40 rounded-xl bg-[#0A0E17] border-2 border-slate-600 p-1 shadow-2xl animate-float-delayed">
                   <div className="w-full h-full rounded-lg bg-[#0B0F19] p-1 flex flex-col justify-between">
                     <div className="w-6 h-1 rounded-full bg-slate-800 mx-auto" />
                     <div className="space-y-1 my-auto">
@@ -393,8 +393,8 @@ export const ServicesPage: React.FC = () => {
                         <Icon className="w-6 h-6" />
                       </div>
 
-                      {/* Service Illustration Preview Box matching reference image */}
-                      <div className="w-28 h-18 rounded-xl bg-slate-900/80 border border-white/5 p-1.5 flex flex-col justify-between overflow-hidden shadow-inner">
+                      {/* Service Illustration Preview Box */}
+                      <div className="w-28 h-[72px] rounded-xl bg-slate-900/80 border border-white/5 p-1.5 flex flex-col justify-between overflow-hidden shadow-inner">
                         {s.visualType === 'web' && (
                           <div className="w-full h-full rounded bg-[#090D16] p-1 flex flex-col justify-between">
                             <div className="flex items-center gap-1">
@@ -571,7 +571,7 @@ export const ServicesPage: React.FC = () => {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
             {/* Tech Badges Row (col-span-8) */}
-            <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-3">
+            <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-7 gap-3">
               {technologies.map((t, idx) => (
                 <div
                   key={idx}
@@ -638,7 +638,7 @@ export const ServicesPage: React.FC = () => {
                     &lt;Reliable Info Tech /&gt;
                   </div>
                 </div>
-                <div className="absolute -right-2 bottom-0 w-10 h-18 rounded-lg bg-[#0A0E17] border border-slate-600 p-0.5 shadow-md">
+                <div className="absolute -right-2 bottom-0 w-10 h-[72px] rounded-lg bg-[#0A0E17] border border-slate-600 p-0.5 shadow-md">
                   <div className="w-full h-full bg-[#0B0F19] rounded flex items-center justify-center text-[5px] text-indigo-300">
                     App
                   </div>

@@ -32,6 +32,7 @@ export const RequestTrackingPage: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [newMessage, setNewMessage] = useState('');
   const [sendingMsg, setSendingMsg] = useState(false);
+  const [wsConnected, setWsConnected] = useState(() => websocketService.isConnected());
 
   const timelineSteps: { key: CustomRequestStatus; label: string }[] = [
     { key: 'NEW', label: 'Submitted' },
@@ -69,22 +70,59 @@ export const RequestTrackingPage: React.FC = () => {
     fetchRequestDetails();
   }, [id, user?.id]);
 
-  // Real-time WebSocket listener for incoming messages on this request thread
+  // Real-time WebSocket listener for incoming messages & live milestone status updates
   useEffect(() => {
-    const unsubscribe = websocketService.subscribe('NEW_MESSAGE', (payload: any) => {
-      if (payload && payload.message) {
-        const msg = payload.message;
-        setMessages((prev) => {
-          if (prev.some((m) => m._id === msg._id)) return prev;
-          return [...prev, msg];
-        });
+    const expectedConvId = user?.id
+      ? `conv_${user.id}`
+      : request?.userId
+      ? `conv_${request.userId}`
+      : id
+      ? `conv_${id}`
+      : '';
+
+    const unsubMsg = websocketService.subscribe('NEW_MESSAGE', (incoming: any) => {
+      if (!incoming || (!incoming._id && !incoming.id)) return;
+      if (expectedConvId && incoming.conversationId && incoming.conversationId !== expectedConvId) {
+        return;
+      }
+      const normalizedMsg: Message = {
+        ...incoming,
+        _id: incoming._id || incoming.id,
+        message: incoming.message || incoming.text || '',
+        text: incoming.text || incoming.message || '',
+      };
+      setMessages((prev) => {
+        if (prev.some((m) => m._id === normalizedMsg._id)) return prev;
+        if (
+          normalizedMsg.senderId === user?.id &&
+          prev.some((m) => String(m._id).startsWith('temp_') && m.message === normalizedMsg.message)
+        ) {
+          return prev.map((m) =>
+            String(m._id).startsWith('temp_') && m.message === normalizedMsg.message
+              ? normalizedMsg
+              : m
+          );
+        }
+        return [...prev, normalizedMsg];
+      });
+    });
+
+    const unsubReqUpdate = websocketService.subscribe('REQUEST_UPDATED', (updated: any) => {
+      if (updated && updated._id === id) {
+        setRequest((prev) => (prev ? { ...prev, ...updated } : updated));
       }
     });
 
+    const unsubStatus = websocketService.subscribe('STATUS_CHANGE', (status: any) => {
+      setWsConnected(Boolean(status?.connected));
+    });
+
     return () => {
-      unsubscribe();
+      unsubMsg();
+      unsubReqUpdate();
+      unsubStatus();
     };
-  }, []);
+  }, [id, user?.id, request?.userId]);
 
   const handleSendMessage = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -152,7 +190,7 @@ export const RequestTrackingPage: React.FC = () => {
             </p>
           </div>
 
-          <div className="flex items-center gap-4 text-xs text-[#EEEEEE]">
+          <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-xs text-[#EEEEEE]">
             <div className="p-3 rounded bg-[#181818] border border-[#262626]">
               <span className="text-[10px] text-[#A1A1AA] font-mono block uppercase">Budget Scope</span>
               <span className="font-bold text-white font-mono">${request.budgetMin} – ${request.budgetMax}</span>
@@ -164,7 +202,7 @@ export const RequestTrackingPage: React.FC = () => {
           </div>
         </div>
 
-        {/* 10-Step Interactive Status Timeline */}
+        {/* Sprint Status Timeline */}
         <div className="pt-8">
           <h4 className="text-xs font-mono uppercase tracking-wider text-[#A1A1AA] mb-6">
             Sprint Milestone Progress
@@ -172,9 +210,9 @@ export const RequestTrackingPage: React.FC = () => {
 
           <div className="relative">
             {/* Timeline track line */}
-            <div className="hidden md:block absolute top-1/2 left-0 right-0 h-0.5 bg-[#262626] -translate-y-1/2" />
+            <div className="hidden lg:block absolute top-1/2 left-0 right-0 h-0.5 bg-[#262626] -translate-y-1/2" />
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-9 gap-4 relative z-10">
+            <div className="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-3 sm:gap-4 relative z-10">
               {timelineSteps.map((step, idx) => {
                 const isPassed = currentStepIndex >= idx;
                 const isCurrent = currentStepIndex === idx;
@@ -258,17 +296,17 @@ export const RequestTrackingPage: React.FC = () => {
 
         {/* Right 2 Columns: Messaging with Team */}
         <div className="lg:col-span-2">
-          <Card brackets={true} className="flex flex-col h-[520px] p-0 overflow-hidden">
-            <div className="p-4 border-b border-[#262626] flex items-center justify-between bg-[#121212]">
-              <div>
+          <Card brackets={true} className="flex flex-col h-[440px] sm:h-[520px] p-0 overflow-hidden">
+            <div className="p-4 border-b border-[#262626] flex items-center justify-between gap-3 bg-[#121212]">
+              <div className="min-w-0">
                 <h3 className="text-sm font-semibold text-white">Direct Team Communication</h3>
-                <p className="text-[11px] text-[#A1A1AA] font-mono">
-                  Sprint discussion with {request.assignedTo || 'Sarah Chen (Lead Architect)'}
+                <p className="text-[11px] text-[#A1A1AA] font-mono truncate">
+                  Sprint discussion with {request.assignedTo || 'Reliable Info Tech Core Team'}
                 </p>
               </div>
-              <div className="flex items-center gap-1.5 text-xs text-[#4ADE80] font-mono">
-                <span className="w-2 h-2 rounded-full bg-[#4ADE80] animate-pulse" />
-                <span>ONLINE</span>
+              <div className={`flex items-center gap-1.5 text-xs font-mono shrink-0 ${wsConnected ? 'text-[#4ADE80]' : 'text-[#A1A1AA]'}`}>
+                <span className={`w-2 h-2 rounded-full ${wsConnected ? 'bg-[#4ADE80] animate-pulse' : 'bg-[#71717A]'}`} />
+                <span>{wsConnected ? 'LIVE' : 'SYNCED'}</span>
               </div>
             </div>
 
@@ -287,7 +325,7 @@ export const RequestTrackingPage: React.FC = () => {
                       <span>{m.senderRole}</span>
                     </div>
                     <div
-                      className={`max-w-md p-3 rounded text-xs leading-relaxed ${
+                      className={`max-w-[85%] sm:max-w-md p-3 rounded text-xs leading-relaxed break-words ${
                         isMe
                           ? 'bg-[#EEEEEE] text-[#0B0B0B] font-medium shadow-sm'
                           : 'bg-[#181818] text-[#EEEEEE] border border-[#262626]'

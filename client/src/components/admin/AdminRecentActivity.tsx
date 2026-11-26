@@ -4,10 +4,11 @@ import {
   Mail,
   FileText,
   UserPlus,
-  RefreshCw,
   MessageSquare,
-  Rocket,
+  Bell,
 } from 'lucide-react';
+import { useNotifications } from '../../context/NotificationContext';
+import { CustomRequest, ProjectInquiry } from '../../types';
 
 interface ActivityItem {
   id: string;
@@ -15,71 +16,73 @@ interface ActivityItem {
   subtitle: string;
   time: string;
   icon: React.ElementType;
-  iconBg: string;
-  iconColor: string;
 }
 
 interface AdminRecentActivityProps {
   onViewAll?: () => void;
+  requests?: CustomRequest[];
+  inquiries?: ProjectInquiry[];
 }
 
-export const AdminRecentActivity: React.FC<AdminRecentActivityProps> = ({ onViewAll }) => {
-  const activities: ActivityItem[] = [
-    {
-      id: '1',
-      title: 'New project inquiry received',
-      subtitle: 'E-commerce Website',
-      time: '2 hours ago',
-      icon: Mail,
-      iconBg: 'bg-purple-600/20 border-purple-500/30',
-      iconColor: 'text-purple-400',
-    },
-    {
-      id: '2',
-      title: 'Custom request submitted',
-      subtitle: 'Business Website Development',
-      time: '3 hours ago',
-      icon: FileText,
-      iconBg: 'bg-blue-600/20 border-blue-500/30',
-      iconColor: 'text-blue-400',
-    },
-    {
-      id: '3',
-      title: 'User registered',
-      subtitle: 'rahul@example.com',
-      time: '4 hours ago',
-      icon: UserPlus,
-      iconBg: 'bg-cyan-600/20 border-cyan-500/30',
-      iconColor: 'text-cyan-400',
-    },
-    {
-      id: '4',
-      title: 'Request status updated',
-      subtitle: 'Moving to Development',
-      time: '5 hours ago',
-      icon: RefreshCw,
-      iconBg: 'bg-emerald-600/20 border-emerald-500/30',
-      iconColor: 'text-emerald-400',
-    },
-    {
-      id: '5',
-      title: 'New message received',
-      subtitle: 'Project #PRJ-003',
-      time: '6 hours ago',
-      icon: MessageSquare,
-      iconBg: 'bg-indigo-600/20 border-indigo-500/30',
-      iconColor: 'text-indigo-400',
-    },
-    {
-      id: '6',
-      title: 'Project published',
-      subtitle: 'Portfolio Website',
-      time: '7 hours ago',
-      icon: Rocket,
-      iconBg: 'bg-blue-600/20 border-blue-500/30',
-      iconColor: 'text-blue-400',
-    },
-  ];
+const formatRelative = (ts?: string) => {
+  if (!ts) return 'Just now';
+  const diff = Date.now() - new Date(ts).getTime();
+  const mins = Math.floor(diff / 60000);
+  if (mins < 1) return 'Just now';
+  if (mins < 60) return `${mins}m ago`;
+  const hrs = Math.floor(mins / 60);
+  if (hrs < 24) return `${hrs}h ago`;
+  return `${Math.floor(hrs / 24)}d ago`;
+};
+
+export const AdminRecentActivity: React.FC<AdminRecentActivityProps> = ({
+  onViewAll,
+  requests = [],
+  inquiries = [],
+}) => {
+  const { notifications } = useNotifications();
+
+  const notifActivities: Array<ActivityItem & { rawTime: number }> = notifications
+    .slice(0, 6)
+    .map((n) => ({
+      id: `notif_${n._id}`,
+      title: n.title,
+      subtitle: n.message,
+      time: formatRelative(n.createdAt),
+      rawTime: new Date(n.createdAt).getTime(),
+      icon:
+        n.type === 'MESSAGE'
+          ? MessageSquare
+          : n.type === 'INQUIRY'
+          ? Mail
+          : n.type === 'REQUEST_STATUS'
+          ? FileText
+          : n.type === 'SYSTEM'
+          ? UserPlus
+          : Bell,
+    }));
+
+  const reqActivities: Array<ActivityItem & { rawTime: number }> = requests.slice(0, 3).map((r) => ({
+    id: `req_${r._id}`,
+    title: `Request: ${r.websiteType}`,
+    subtitle: `${r.name} · ${r.status}`,
+    time: formatRelative(r.updatedAt || r.createdAt),
+    rawTime: new Date(r.updatedAt || r.createdAt).getTime(),
+    icon: FileText,
+  }));
+
+  const inqActivities: Array<ActivityItem & { rawTime: number }> = inquiries.slice(0, 2).map((i) => ({
+    id: `inq_${i._id}`,
+    title: 'Project inquiry received',
+    subtitle: `${i.name} (${i.email})`,
+    time: formatRelative(i.createdAt),
+    rawTime: new Date(i.createdAt).getTime(),
+    icon: Mail,
+  }));
+
+  const activities = [...notifActivities, ...reqActivities, ...inqActivities]
+    .sort((a, b) => b.rawTime - a.rawTime)
+    .slice(0, 6);
 
   return (
     <div className="nf-frame relative h-full">
@@ -110,7 +113,11 @@ export const AdminRecentActivity: React.FC<AdminRecentActivityProps> = ({ onView
 
         {/* Activity Timeline List */}
         <div className="space-y-3 pt-3 flex-1 overflow-y-auto">
-          {activities.map((item) => {
+          {activities.length === 0 ? (
+            <div className="py-10 text-center text-xs font-mono text-[#71717A]">
+              No live activity events yet.
+            </div>
+          ) : activities.map((item) => {
             const Icon = item.icon;
             return (
               <div

@@ -1,9 +1,9 @@
 import { Request, Response } from 'express';
 import { store } from '../seed/seedData.js';
 import { ProjectInquiryModel } from '../models/ProjectInquiry.js';
-import { NotificationModel } from '../models/Notification.js';
 import { isConnectedToMongo } from '../config/db.js';
-import { notifyNewInquiry, notifyNewNotification } from '../services/websocketService.js';
+import { notifyNewInquiry } from '../services/websocketService.js';
+import { dispatchAdminNotifications } from '../utils/adminNotifications.js';
 
 export const createInquiry = async (req: Request, res: Response) => {
   try {
@@ -26,36 +26,24 @@ export const createInquiry = async (req: Request, res: Response) => {
       updatedAt: new Date(),
     };
 
+    let savedInquiry: any;
     if (isConnectedToMongo) {
       const created = await ProjectInquiryModel.create(newInquiry);
-      const notif = await NotificationModel.create({
-        userId: 'usr_admin_1',
-        title: 'New Project Acquisition Inquiry',
-        message: `${name} (${email}) sent an inquiry for project ID ${projectId}.`,
-        type: 'INQUIRY',
-        referenceId: created._id.toString(),
-      });
-      notifyNewInquiry(created);
-      notifyNewNotification(notif);
-      return res.status(201).json({ success: true, message: 'Inquiry received. We will contact you shortly.', data: created });
+      savedInquiry = created.toObject ? created.toObject() : created;
+    } else {
+      store.projectInquiries.unshift(newInquiry);
+      savedInquiry = newInquiry;
     }
 
-    store.projectInquiries.unshift(newInquiry);
-    const mockNotif = {
-      _id: `notif_${Date.now()}`,
-      userId: 'usr_admin_1',
+    notifyNewInquiry(savedInquiry);
+    await dispatchAdminNotifications({
       title: 'New Project Acquisition Inquiry',
       message: `${name} (${email}) sent an inquiry for project ID ${projectId}.`,
       type: 'INQUIRY',
-      referenceId: newInquiry._id,
-      isRead: false,
-      createdAt: new Date(),
-    };
-    store.notifications.unshift(mockNotif);
-    notifyNewInquiry(newInquiry);
-    notifyNewNotification(mockNotif);
+      referenceId: String(savedInquiry._id),
+    });
 
-    return res.status(201).json({ success: true, message: 'Inquiry received. We will contact you shortly.', data: newInquiry });
+    return res.status(201).json({ success: true, message: 'Inquiry received. We will contact you shortly.', data: savedInquiry });
   } catch (error: any) {
     return res.status(500).json({ success: false, message: error.message });
   }

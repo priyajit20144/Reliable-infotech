@@ -511,7 +511,7 @@ export const ForgotPasswordPage: React.FC = () => {
                           value={digit}
                           onChange={(e) => handleOtpChange(idx, e.target.value)}
                           onKeyDown={(e) => handleOtpKeyDown(idx, e)}
-                          className="w-full aspect-square sm:aspect-auto sm:h-13 text-center text-xl sm:text-2xl font-bold font-mono bg-[#181818] text-white rounded border border-[#262626] focus:outline-none focus:border-[#EEEEEE] transition-colors select-none touch-manipulation"
+                          className="w-full aspect-square sm:aspect-auto sm:h-14 text-center text-xl sm:text-2xl font-bold font-mono bg-[#181818] text-white rounded border border-[#262626] focus:outline-none focus:border-[#EEEEEE] transition-colors select-none touch-manipulation"
                         />
                       ))}
                     </div>

@@ -111,7 +111,7 @@ export const CatalogFilterSidebar: React.FC<CatalogFilterSidebarProps> = ({
                 Filters
               </h3>
               {activeFiltersCount > 0 && (
-                <span className="px-1.5 py-0.2 rounded-full text-[9px] font-bold bg-indigo-500/25 text-indigo-300 border border-indigo-500/40 animate-pulse">
+                <span className="px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-indigo-500/25 text-indigo-300 border border-indigo-500/40 animate-pulse">
                   {activeFiltersCount} Active
                 </span>
               )}
@@ -149,7 +149,7 @@ export const CatalogFilterSidebar: React.FC<CatalogFilterSidebarProps> = ({
             </h4>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="text-[9px] text-indigo-300 font-semibold truncate max-w-[100px] px-1.5 py-0.2 rounded bg-indigo-500/15 border border-indigo-500/25">
+            <span className="text-[9px] text-indigo-300 font-semibold truncate max-w-[100px] px-1.5 py-0.5 rounded bg-indigo-500/15 border border-indigo-500/25">
               {selectedCategory}
             </span>
             <ChevronDown
@@ -196,7 +196,7 @@ export const CatalogFilterSidebar: React.FC<CatalogFilterSidebarProps> = ({
                       <span className="w-1 h-1 rounded-full bg-white shadow-[0_0_6px_white] animate-pulse" />
                     )}
                     <span
-                      className={`text-[9px] font-mono px-1.5 py-0.2 rounded-full transition-colors ${
+                      className={`text-[9px] font-mono px-1.5 py-0.5 rounded-full transition-colors ${
                         isSelected
                           ? 'bg-white/20 text-white border border-white/20'
                           : 'bg-white/5 text-gray-400 group-hover/cat:bg-white/10 group-hover/cat:text-gray-200'
@@ -228,7 +228,7 @@ export const CatalogFilterSidebar: React.FC<CatalogFilterSidebarProps> = ({
             </h4>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="text-[9px] text-cyan-300 font-semibold truncate max-w-[100px] px-1.5 py-0.2 rounded bg-cyan-500/15 border border-cyan-500/25">
+            <span className="text-[9px] text-cyan-300 font-semibold truncate max-w-[100px] px-1.5 py-0.5 rounded bg-cyan-500/15 border border-cyan-500/25">
               {selectedTechs.length > 0 ? selectedTechs[0] : 'All'}
             </span>
             <ChevronDown
@@ -268,8 +268,8 @@ export const CatalogFilterSidebar: React.FC<CatalogFilterSidebarProps> = ({
                   All Technologies
                 </span>
               </div>
-              <span className={`text-[9px] font-mono px-1.5 py-0.2 rounded-md ${selectedTechs.length === 0 ? 'bg-cyan-500/30 text-cyan-200 font-bold' : 'text-gray-500'}`}>
-                50
+              <span className={`text-[9px] font-mono px-1.5 py-0.5 rounded-md ${selectedTechs.length === 0 ? 'bg-cyan-500/30 text-cyan-200 font-bold' : 'text-gray-500'}`}>
+                {categoriesList[0]?.count ?? 0}
               </span>
             </div>
 
@@ -312,7 +312,7 @@ export const CatalogFilterSidebar: React.FC<CatalogFilterSidebarProps> = ({
                   </div>
 
                   <span
-                    className={`text-[9px] font-mono px-1.5 py-0.2 rounded-md transition-colors ${
+                    className={`text-[9px] font-mono px-1.5 py-0.5 rounded-md transition-colors ${
                       isChecked
                         ? 'bg-cyan-500/30 text-cyan-200 font-bold'
                         : 'text-gray-500 group-hover/tech:text-gray-300'
@@ -343,7 +343,7 @@ export const CatalogFilterSidebar: React.FC<CatalogFilterSidebarProps> = ({
             </h4>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="text-[9px] text-purple-300 font-semibold truncate max-w-[100px] px-1.5 py-0.2 rounded bg-purple-500/15 border border-purple-500/25">
+            <span className="text-[9px] text-purple-300 font-semibold truncate max-w-[100px] px-1.5 py-0.5 rounded bg-purple-500/15 border border-purple-500/25">
               {selectedTypes.length > 0 ? selectedTypes[0] : 'All'}
             </span>
             <ChevronDown
@@ -384,8 +384,8 @@ export const CatalogFilterSidebar: React.FC<CatalogFilterSidebarProps> = ({
                   All Types
                 </span>
               </div>
-              <span className={`text-[9px] font-mono px-1.5 py-0.2 rounded-md ${selectedTypes.length === 0 ? 'bg-purple-500/30 text-purple-200 font-bold' : 'text-gray-500'}`}>
-                50
+              <span className={`text-[9px] font-mono px-1.5 py-0.5 rounded-md ${selectedTypes.length === 0 ? 'bg-purple-500/30 text-purple-200 font-bold' : 'text-gray-500'}`}>
+                {categoriesList[0]?.count ?? 0}
               </span>
             </div>
 
@@ -435,7 +435,7 @@ export const CatalogFilterSidebar: React.FC<CatalogFilterSidebarProps> = ({
                   </div>
 
                   <span
-                    className={`text-[9px] font-mono px-1.5 py-0.2 rounded-md transition-colors ${
+                    className={`text-[9px] font-mono px-1.5 py-0.5 rounded-md transition-colors ${
                       isChecked
                         ? 'bg-purple-500/30 text-purple-200 font-bold'
                         : 'text-gray-500 group-hover/type:text-gray-300'

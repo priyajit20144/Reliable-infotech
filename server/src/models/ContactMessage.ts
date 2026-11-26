@@ -6,7 +6,7 @@ export interface IContactMessage extends Document<string> {
   phone?: string;
   subject?: string;
   message: string;
-  status: 'UNREAD' | 'READ' | 'REPLIED';
+  status: 'UNREAD' | 'READ' | 'REPLIED' | 'RESOLVED';
   createdAt: Date;
 }
 
@@ -18,7 +18,7 @@ const ContactMessageSchema = new Schema<IContactMessage>(
     phone: { type: String, default: '' },
     subject: { type: String, default: 'General Inquiry' },
     message: { type: String, required: true },
-    status: { type: String, enum: ['UNREAD', 'READ', 'REPLIED'], default: 'UNREAD', index: true },
+    status: { type: String, enum: ['UNREAD', 'READ', 'REPLIED', 'RESOLVED'], default: 'UNREAD', index: true },
   },
   { timestamps: { createdAt: true, updatedAt: false } }
 );

@@ -1,13 +1,11 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Plus,
   Users,
   FileText,
   Mail,
-  Activity,
-  CheckCircle2,
-  ExternalLink,
 } from 'lucide-react';
+import { websocketService } from '../../services/websocketService';
 
 interface AdminQuickActionsAndStatusProps {
   onAddNewProject: () => void;
@@ -24,11 +22,50 @@ export const AdminQuickActionsAndStatus: React.FC<AdminQuickActionsAndStatusProp
   onContactClients,
   onViewStatusDetails,
 }) => {
+  const [wsConnected, setWsConnected] = useState(() => websocketService.isConnected());
+  const [wsLatency, setWsLatency] = useState(() => websocketService.getLatency());
+  const [apiStatus, setApiStatus] = useState<'Online' | 'Degraded'>('Online');
+  const [dbMode, setDbMode] = useState('Checking...');
+  const [activeWsClients, setActiveWsClients] = useState<number>(1);
+
+  useEffect(() => {
+    fetch('/api/health')
+      .then((r) => r.json())
+      .then((d) => {
+        setApiStatus(d?.status === 'online' ? 'Online' : 'Degraded');
+        setDbMode(d?.mongoConnected ? 'MongoDB Atlas' : d?.database || 'Fallback Store');
+        if (d?.webSocket?.activeConnections !== undefined) {
+          setActiveWsClients(d.webSocket.activeConnections);
+        }
+      })
+      .catch(() => {
+        setApiStatus('Degraded');
+        setDbMode('Offline');
+      });
+
+    const unsubPong = websocketService.subscribe('PONG', (data: any) => {
+      setWsConnected(true);
+      if (data?.latency !== undefined) setWsLatency(data.latency);
+    });
+    const unsubStatus = websocketService.subscribe('STATUS_CHANGE', (data: any) => {
+      setWsConnected(Boolean(data?.connected));
+      if (data?.latency !== undefined) setWsLatency(data.latency);
+    });
+
+    return () => {
+      unsubPong();
+      unsubStatus();
+    };
+  }, []);
+
   const systemServices = [
-    { name: 'Database', status: 'Online', latency: '12ms' },
-    { name: 'Server (WebSocket)', status: 'Online', latency: 'Live' },
-    { name: 'Storage', status: 'Online', latency: '42% used' },
-    { name: 'API Core', status: 'Online', latency: '24ms' },
+    { name: 'Database', status: dbMode === 'Offline' ? 'Offline' : 'Online', latency: dbMode },
+    {
+      name: 'Server (WebSocket)',
+      status: wsConnected ? 'Online' : 'Syncing',
+      latency: wsConnected ? `${wsLatency > 0 ? `${wsLatency}ms` : 'Live'} (${activeWsClients})` : 'Reconnecting',
+    },
+    { name: 'API Core', status: apiStatus, latency: '/api/health' },
   ];
 
   return (

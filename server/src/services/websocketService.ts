@@ -70,14 +70,55 @@ export const initWebSocketServer = (httpServer: HTTPServer): WebSocketServer => 
         const message = JSON.parse(data.toString());
         if (message.type === 'PING') {
           client.isAlive = true;
-          ws.send(JSON.stringify({ type: 'PONG', timestamp: Date.now() }));
+          const clientTs = message.payload?.clientTimestamp ?? message.clientTimestamp ?? Date.now();
+          ws.send(
+            JSON.stringify({
+              type: 'PONG',
+              payload: { clientTimestamp: clientTs },
+              timestamp: Date.now(),
+            })
+          );
           return;
         }
 
         if (message.type === 'IDENTIFY') {
-          if (message.userId) client.userId = message.userId;
-          if (message.role) client.role = message.role;
-          console.log(`[WebSocket] Client identified as ${client.userId} (${client.role})`);
+          const payload =
+            message.payload && typeof message.payload === 'object' ? message.payload : message;
+          client.userId = payload.userId ? String(payload.userId) : undefined;
+          client.role = payload.role ? String(payload.role) : 'GUEST';
+          console.log(`[WebSocket] Client identified as ${client.userId || 'guest'} (${client.role})`);
+          try {
+            ws.send(
+              JSON.stringify({
+                type: 'IDENTIFIED',
+                payload: { userId: client.userId || null, role: client.role },
+                timestamp: new Date().toISOString(),
+              })
+            );
+          } catch {}
+          return;
+        }
+
+        if (message.type === 'TYPING') {
+          const payload =
+            message.payload && typeof message.payload === 'object' ? message.payload : message;
+          const recipientIds: string[] = [];
+          if (payload.recipientId) recipientIds.push(String(payload.recipientId));
+          const convId = payload.conversationId ? String(payload.conversationId) : '';
+          if (convId.startsWith('conv_') && !convId.startsWith('conv_contact_')) {
+            recipientIds.push(convId.replace(/^conv_/, ''));
+          }
+          sendToTargets(
+            'TYPING',
+            {
+              conversationId: convId,
+              senderId: client.userId || payload.userId || '',
+              senderName: payload.senderName || payload.name || 'User',
+              senderRole: client.role || payload.role || 'USER',
+              isTyping: Boolean(payload.isTyping),
+            },
+            { includeAdmins: true, userIds: recipientIds, excludeWs: ws }
+          );
         }
       } catch (err) {
         // Non-JSON or raw text
@@ -168,27 +209,128 @@ export const broadcastToRole = (role: string, type: string, payload: any) => {
   }
 };
 
+const sendToTargets = (
+  type: string,
+  payload: any,
+  options: { includeAdmins?: boolean; userIds?: string[]; excludeWs?: WebSocket }
+) => {
+  const targetUserSet = new Set((options.userIds || []).filter(Boolean).map(String));
+  const sockets = new Set<WebSocket>();
+
+  for (const client of clients) {
+    if (client.ws.readyState !== WebSocket.OPEN) continue;
+    if (options.excludeWs && client.ws === options.excludeWs) continue;
+    const isAdminClient = client.role === 'ADMIN' || client.role === 'TEAM_MEMBER';
+    const isTargetUser = client.userId ? targetUserSet.has(String(client.userId)) : false;
+    if ((options.includeAdmins && isAdminClient) || isTargetUser) {
+      sockets.add(client.ws);
+    }
+  }
+
+  if (sockets.size === 0) return;
+  const data = JSON.stringify({ type, payload, timestamp: new Date().toISOString() });
+  for (const sock of sockets) {
+    try {
+      sock.send(data);
+    } catch {}
+  }
+};
+
 // Event Notification Dispatches
-export const notifyNewMessage = (messageData: any) => {
-  // Broadcast to target conversation participants and admins
-  broadcast('NEW_MESSAGE', messageData);
+export const notifyNewMessage = (messageData: any, recipientUserIds: string[] = []) => {
+  const userIds = new Set<string>(recipientUserIds.filter(Boolean).map(String));
+  const convId = messageData?.conversationId ? String(messageData.conversationId) : '';
+  if (convId.startsWith('conv_') && !convId.startsWith('conv_contact_')) {
+    userIds.add(convId.replace(/^conv_/, ''));
+  }
+  if (messageData?.senderId && messageData.senderId !== 'usr_guest') {
+    userIds.add(String(messageData.senderId));
+  }
+  sendToTargets('NEW_MESSAGE', messageData, {
+    includeAdmins: true,
+    userIds: Array.from(userIds),
+  });
+};
+
+export const notifyConversationRead = (
+  readData: { conversationId: string; readerRole?: string; readerId?: string },
+  recipientUserIds: string[] = []
+) => {
+  const userIds = new Set<string>(recipientUserIds.filter(Boolean).map(String));
+  const convId = readData.conversationId ? String(readData.conversationId) : '';
+  if (convId.startsWith('conv_') && !convId.startsWith('conv_contact_')) {
+    userIds.add(convId.replace(/^conv_/, ''));
+  }
+  sendToTargets('CONVERSATION_READ', readData, {
+    includeAdmins: true,
+    userIds: Array.from(userIds),
+  });
 };
 
 export const notifyNewNotification = (notificationData: any) => {
-  if (notificationData.userId) {
-    broadcastToUser(notificationData.userId, 'NEW_NOTIFICATION', notificationData);
+  const normalized = {
+    ...notificationData,
+    _id: notificationData._id || `notif_${Date.now()}`,
+    isRead: notificationData.isRead ?? false,
+    createdAt: notificationData.createdAt || new Date().toISOString(),
+  };
+
+  if (
+    normalized.targetRole === 'ADMIN' ||
+    normalized.userId === 'ADMIN' ||
+    normalized.userId === 'usr_admin_1'
+  ) {
+    broadcastToRole('ADMIN', 'NEW_NOTIFICATION', normalized);
+  } else if (normalized.userId === 'all') {
+    broadcast('NEW_NOTIFICATION', normalized);
+  } else if (normalized.userId) {
+    broadcastToUser(String(normalized.userId), 'NEW_NOTIFICATION', normalized);
   } else {
-    broadcast('NEW_NOTIFICATION', notificationData);
+    broadcastToRole('ADMIN', 'NEW_NOTIFICATION', normalized);
   }
 };
 
 export const notifyNewRequest = (requestData: any) => {
-  broadcastToRole('ADMIN', 'NEW_CUSTOM_REQUEST', requestData);
-  broadcast('NEW_CUSTOM_REQUEST', requestData);
+  const userIds = requestData?.userId ? [String(requestData.userId)] : [];
+  sendToTargets('NEW_CUSTOM_REQUEST', requestData, { includeAdmins: true, userIds });
+};
+
+export const notifyRequestUpdated = (requestData: any) => {
+  const userIds = requestData?.userId ? [String(requestData.userId)] : [];
+  sendToTargets('REQUEST_UPDATED', requestData, { includeAdmins: true, userIds });
+};
+
+export const notifyRequestDeleted = (payload: { _id: string; userId?: string }) => {
+  const userIds = payload?.userId ? [String(payload.userId)] : [];
+  sendToTargets('REQUEST_DELETED', payload, { includeAdmins: true, userIds });
 };
 
 export const notifyNewInquiry = (inquiryData: any) => {
-  broadcastToRole('ADMIN', 'NEW_PROJECT_INQUIRY', inquiryData);
+  const userIds = inquiryData?.userId ? [String(inquiryData.userId)] : [];
+  sendToTargets('NEW_PROJECT_INQUIRY', inquiryData, { includeAdmins: true, userIds });
+};
+
+export const notifyProjectChanged = (
+  eventType: 'PROJECT_CREATED' | 'PROJECT_UPDATED' | 'PROJECT_DELETED',
+  projectData: any
+) => {
+  broadcast(eventType, projectData);
+};
+
+export const notifyNewContact = (contactData: any) => {
+  broadcastToRole('ADMIN', 'NEW_CONTACT_MESSAGE', contactData);
+};
+
+export const notifyContactUpdated = (contactData: any) => {
+  broadcastToRole('ADMIN', 'CONTACT_UPDATED', contactData);
+};
+
+export const notifyNewUser = (userData: any) => {
+  broadcastToRole('ADMIN', 'NEW_USER', userData);
+};
+
+export const notifyTestimonialsUpdated = (payload: any) => {
+  broadcast('TESTIMONIAL_UPDATED', payload);
 };
 
 export const getWebSocketStats = () => {

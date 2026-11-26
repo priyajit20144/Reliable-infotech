@@ -71,7 +71,7 @@ export const AdminTeamMembers: React.FC<AdminTeamMembersProps> = ({ onViewAll })
             <div>
               <h3 className="font-semibold text-sm sm:text-base text-white tracking-tight flex items-center gap-2 font-mono uppercase">
                 <span>Team Members</span>
-                <span className="px-2 py-0.2 rounded text-[10px] font-mono bg-[#181818] text-[#EEEEEE] border border-[#262626]">
+                <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-[#181818] text-[#EEEEEE] border border-[#262626]">
                   {members.length > 0 ? `${members.length} Active` : '0 Configured'}
                 </span>
               </h3>

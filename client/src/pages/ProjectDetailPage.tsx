@@ -14,6 +14,7 @@ import {
 import { useAuth } from '../context/AuthContext';
 import { adminService } from '../services/adminService';
 import { projectService } from '../services/projectService';
+import { websocketService } from '../services/websocketService';
 import { Project } from '../types';
 import { Button } from '../components/common/Button';
 import { Badge } from '../components/common/Badge';
@@ -62,7 +63,25 @@ export const ProjectDetailPage: React.FC = () => {
     };
 
     fetchProject();
-  }, [id]);
+
+    const unsubUpd = websocketService.subscribe('PROJECT_UPDATED', (updated: any) => {
+      if (updated && (updated._id === id || updated.slug === id)) {
+        setProject((prev) => (prev ? { ...prev, ...updated } : updated));
+      }
+    });
+
+    const unsubDel = websocketService.subscribe('PROJECT_DELETED', (payload: any) => {
+      const tombstones = new Set([payload?._id, payload?.deletedId, ...(payload?.tombstones || [])]);
+      if (id && tombstones.has(id)) {
+        navigate('/projects');
+      }
+    });
+
+    return () => {
+      unsubUpd();
+      unsubDel();
+    };
+  }, [id, navigate]);
 
   const handleSubmitInquiry = async (e: React.FormEvent) => {
     e.preventDefault();

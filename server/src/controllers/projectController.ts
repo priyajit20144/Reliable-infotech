@@ -4,6 +4,7 @@ import { store, persistStoreState } from '../seed/seedData.js';
 import { ProjectModel } from '../models/Project.js';
 import { SystemMetaModel } from '../models/SystemMeta.js';
 import { isConnectedToMongo } from '../config/db.js';
+import { notifyProjectChanged } from '../services/websocketService.js';
 
 export const getProjects = async (req: Request, res: Response) => {
   try {
@@ -177,6 +178,8 @@ export const createProject = async (req: Request, res: Response) => {
         (id) => id !== finalSlug && id !== created._id
       );
       persistStoreState();
+      const plainCreated = created.toObject ? created.toObject() : created;
+      notifyProjectChanged('PROJECT_CREATED', plainCreated);
       return res.status(201).json({ success: true, data: created });
     }
 
@@ -185,6 +188,7 @@ export const createProject = async (req: Request, res: Response) => {
     );
     store.projects.unshift(newProjectData);
     persistStoreState();
+    notifyProjectChanged('PROJECT_CREATED', newProjectData);
     return res.status(201).json({ success: true, data: newProjectData });
   } catch (error: any) {
     return res.status(500).json({ success: false, message: error.message });
@@ -199,6 +203,8 @@ export const updateProject = async (req: Request, res: Response) => {
       const updated = await ProjectModel.findByIdAndUpdate(id, req.body, { new: true });
       if (!updated) return res.status(404).json({ success: false, message: 'Project not found.' });
       persistStoreState();
+      const plainUpdated = updated.toObject ? updated.toObject() : updated;
+      notifyProjectChanged('PROJECT_UPDATED', plainUpdated);
       return res.json({ success: true, data: updated });
     }
 
@@ -209,6 +215,7 @@ export const updateProject = async (req: Request, res: Response) => {
 
     store.projects[idx] = { ...store.projects[idx], ...req.body, updatedAt: new Date() };
     persistStoreState();
+    notifyProjectChanged('PROJECT_UPDATED', store.projects[idx]);
     return res.json({ success: true, data: store.projects[idx] });
   } catch (error: any) {
     return res.status(500).json({ success: false, message: error.message });
@@ -270,6 +277,12 @@ export const deleteProject = async (req: Request, res: Response) => {
 
     // Persist changes to disk storage immediately
     persistStoreState();
+
+    notifyProjectChanged('PROJECT_DELETED', {
+      _id: targetId,
+      deletedId: targetId,
+      tombstones: idList,
+    });
 
     return res.json({
       success: true,

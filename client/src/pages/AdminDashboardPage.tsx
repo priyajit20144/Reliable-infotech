@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { useSearchParams, Link } from 'react-router-dom';
+import { useSearchParams, useOutletContext, Link } from 'react-router-dom';
 import {
   ShieldCheck,
   Users,
@@ -34,6 +34,7 @@ import {
 } from 'lucide-react';
 import { adminService } from '../services/adminService';
 import { projectService } from '../services/projectService';
+import { websocketService } from '../services/websocketService';
 import { CustomRequest, User, ProjectInquiry, Project, CustomRequestStatus } from '../types';
 import { Card } from '../components/common/Card';
 import { Badge } from '../components/common/Badge';
@@ -69,6 +70,8 @@ import { AdminSettingsView } from '../components/admin/AdminSettingsView';
 
 export const AdminDashboardPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
+  const outletContext = useOutletContext<{ searchQuery?: string } | null>();
+  const globalSearchQuery = outletContext?.searchQuery ?? '';
   const initialTab = (searchParams.get('tab') as any) || 'dashboard';
 
   const [activeTab, setActiveTab] = useState<string>(
@@ -149,6 +152,12 @@ export const AdminDashboardPage: React.FC = () => {
     setActiveTab(tabFromUrl);
   }, [searchParams]);
 
+  // Sync top navbar global search into active admin views
+  useEffect(() => {
+    setSearchQuery(globalSearchQuery);
+    setProjectSearchQuery(globalSearchQuery);
+  }, [globalSearchQuery]);
+
   const handleTabChange = (tab: string) => {
     setActiveTab(tab);
     if (tab === 'dashboard') {
@@ -219,18 +228,114 @@ export const AdminDashboardPage: React.FC = () => {
     }
   };
 
+  const recomputeStatsFromRequests = (reqs: CustomRequest[], prevStats: any, overrides?: Record<string, number>) => ({
+    ...(prevStats || {}),
+    ...(overrides || {}),
+    newRequests: reqs.filter((r) => r.status === 'NEW').length,
+    activeProjects: reqs.filter((r) => ['APPROVED', 'IN_DEVELOPMENT', 'TESTING'].includes(r.status)).length,
+    completedProjects: reqs.filter((r) => ['COMPLETED', 'DELIVERED'].includes(r.status)).length,
+  });
+
   useEffect(() => {
     fetchAdminData();
 
-    // Listen to real-time showcase project updates across tabs and components
     const handleSync = () => fetchAdminData(true);
     window.addEventListener('devcraft_projects_updated', handleSync);
     window.addEventListener('storage', handleSync);
+
+    const unsubs = [
+      websocketService.subscribe('NEW_CUSTOM_REQUEST', (created: CustomRequest) => {
+        if (!created?._id) return;
+        setRequests((prev) => {
+          if (prev.some((r) => r._id === created._id)) return prev;
+          const next = [created, ...prev];
+          setStats((s: any) => recomputeStatsFromRequests(next, s));
+          return next;
+        });
+      }),
+      websocketService.subscribe('REQUEST_UPDATED', (updated: CustomRequest) => {
+        if (!updated?._id) return;
+        setRequests((prev) => {
+          const next = prev.map((r) => (r._id === updated._id ? { ...r, ...updated } : r));
+          setStats((s: any) => recomputeStatsFromRequests(next, s));
+          return next;
+        });
+      }),
+      websocketService.subscribe('REQUEST_DELETED', (payload: { _id: string }) => {
+        if (!payload?._id) return;
+        setRequests((prev) => {
+          const next = prev.filter((r) => r._id !== payload._id);
+          setStats((s: any) => recomputeStatsFromRequests(next, s));
+          return next;
+        });
+      }),
+      websocketService.subscribe('NEW_PROJECT_INQUIRY', (created: ProjectInquiry) => {
+        if (!created?._id) return;
+        setInquiries((prev) => (prev.some((i) => i._id === created._id) ? prev : [created, ...prev]));
+      }),
+      websocketService.subscribe('PROJECT_CREATED', (created: Project) => {
+        if (!created?._id) return;
+        setProjects((prev) => {
+          if (prev.some((p) => p._id === created._id)) return prev;
+          const next = [created, ...prev];
+          setStats((s: any) => ({ ...(s || {}), totalProjects: next.length }));
+          return next;
+        });
+      }),
+      websocketService.subscribe('PROJECT_UPDATED', (updated: Project) => {
+        if (!updated?._id) return;
+        setProjects((prev) => prev.map((p) => (p._id === updated._id ? { ...p, ...updated } : p)));
+      }),
+      websocketService.subscribe('PROJECT_DELETED', (payload: { _id?: string; deletedId?: string; tombstones?: string[] }) => {
+        const deletedIds = new Set([payload?._id, payload?.deletedId, ...(payload?.tombstones || [])].filter(Boolean));
+        if (deletedIds.size === 0) return;
+        setProjects((prev) => {
+          const next = prev.filter((p) => !deletedIds.has(p._id) && !deletedIds.has(p.slug));
+          setStats((s: any) => ({ ...(s || {}), totalProjects: next.length }));
+          return next;
+        });
+      }),
+      websocketService.subscribe('NEW_USER', (created: User) => {
+        if (!created?.id && !(created as any)?._id) return;
+        const uid = created.id || (created as any)._id;
+        setUsers((prev) => {
+          if (prev.some((u) => u.id === uid || (u as any)._id === uid)) return prev;
+          const next = [{ ...created, id: uid }, ...prev];
+          setStats((s: any) => ({ ...(s || {}), totalUsers: next.length }));
+          return next;
+        });
+      }),
+    ];
+
     return () => {
       window.removeEventListener('devcraft_projects_updated', handleSync);
       window.removeEventListener('storage', handleSync);
+      unsubs.forEach((unsub) => unsub());
     };
   }, []);
+
+  const filteredInquiries = useMemo(() => {
+    const q = searchQuery.toLowerCase().trim();
+    if (!q) return inquiries;
+    return inquiries.filter(
+      (i) =>
+        i.name?.toLowerCase().includes(q) ||
+        i.email?.toLowerCase().includes(q) ||
+        i.projectId?.toLowerCase().includes(q) ||
+        i.message?.toLowerCase().includes(q)
+    );
+  }, [inquiries, searchQuery]);
+
+  const filteredUsers = useMemo(() => {
+    const q = searchQuery.toLowerCase().trim();
+    if (!q) return users;
+    return users.filter(
+      (u) =>
+        u.name?.toLowerCase().includes(q) ||
+        u.email?.toLowerCase().includes(q) ||
+        u.role?.toLowerCase().includes(q)
+    );
+  }, [users, searchQuery]);
 
   // Filter requests
   const filteredRequests = useMemo(() => {
@@ -491,10 +596,14 @@ export const AdminDashboardPage: React.FC = () => {
               <AdminProjectAnalyticsChart />
             </div>
             <div className="col-span-1 md:col-span-1 xl:col-span-4">
-              <AdminRequestTypesDonut />
+              <AdminRequestTypesDonut requests={requests} inquiriesCount={inquiries.length} />
             </div>
             <div className="col-span-1 md:col-span-2 xl:col-span-3">
-              <AdminRecentActivity onViewAll={() => handleTabChange('notifications')} />
+              <AdminRecentActivity
+                onViewAll={() => handleTabChange('notifications')}
+                requests={requests}
+                inquiries={inquiries}
+              />
             </div>
           </div>
 
@@ -993,19 +1102,19 @@ export const AdminDashboardPage: React.FC = () => {
                 Questions and purchase requests submitted by visitors on showcase catalog items
               </p>
             </div>
-            <span className="text-xs font-mono text-indigo-400">Total: {inquiries.length}</span>
+              <span className="text-xs font-mono text-indigo-400">Total: {filteredInquiries.length}</span>
           </div>
 
-          {inquiries.length === 0 ? (
+          {filteredInquiries.length === 0 ? (
             <div className="text-center py-12 px-4">
               <MessageSquare className="w-8 h-8 text-gray-400 mx-auto mb-2" />
-              <p className="text-xs text-gray-400">No showcase inquiries yet.</p>
+              <p className="text-xs text-gray-400">No showcase inquiries match your filter.</p>
             </div>
           ) : (
             <>
               {/* Mobile Card List (sm:hidden) */}
               <div className="p-3.5 space-y-3 sm:hidden divide-y divide-white/5">
-                {inquiries.map((inq) => (
+                {filteredInquiries.map((inq) => (
                   <div key={inq._id} className="pt-3 first:pt-0 space-y-2">
                     <div className="flex items-center justify-between gap-2">
                       <p className="font-bold text-xs text-white truncate">{inq.name}</p>
@@ -1044,7 +1153,7 @@ export const AdminDashboardPage: React.FC = () => {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-white/5">
-                    {inquiries.map((inq) => (
+                    {filteredInquiries.map((inq) => (
                       <tr key={inq._id} className="hover:bg-white/[0.02]">
                         <td className="p-4 pl-5 font-bold text-white">{inq.name}</td>
                         <td className="p-4">
@@ -1304,12 +1413,12 @@ export const AdminDashboardPage: React.FC = () => {
                 All registered client profiles, team accounts, and system administrators
               </p>
             </div>
-            <span className="text-xs font-mono text-indigo-400">Total: {users.length}</span>
+            <span className="text-xs font-mono text-indigo-400">Total: {filteredUsers.length}</span>
           </div>
 
           {/* Mobile User Card List (sm:hidden) */}
           <div className="p-3.5 space-y-3 sm:hidden divide-y divide-white/5">
-            {users.map((u) => (
+            {filteredUsers.map((u) => (
               <div key={u.id} className="pt-3 first:pt-0 space-y-2">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5 min-w-0">
@@ -1351,7 +1460,7 @@ export const AdminDashboardPage: React.FC = () => {
                 </tr>
               </thead>
               <tbody className="divide-y divide-white/5">
-                {users.map((u) => (
+                {filteredUsers.map((u) => (
                   <tr key={u.id} className="hover:bg-white/[0.02]">
                     <td className="p-4 pl-5">
                       <div className="flex items-center gap-2.5">

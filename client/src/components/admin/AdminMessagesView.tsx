@@ -55,9 +55,11 @@ export const AdminMessagesView: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [messagesLoading, setMessagesLoading] = useState(false);
   const [sending, setSending] = useState(false);
+  const [peerTypingConvId, setPeerTypingConvId] = useState<string | null>(null);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const typingTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Auto-scroll to bottom of thread
   const scrollToBottom = (behavior: ScrollBehavior = 'smooth') => {
@@ -163,12 +165,87 @@ export const AdminMessagesView: React.FC = () => {
     }
   }, [selectedConvId]);
 
-  // Real-time WebSocket listener + fallback 4s polling
+  // Real-time WebSocket listener + 15s background resync
   useEffect(() => {
-    const unsubscribe = websocketService.subscribe('NEW_MESSAGE', (incoming: any) => {
-      fetchConversations(true);
-      if (selectedConvId && (incoming.conversationId === selectedConvId || !incoming.conversationId)) {
-        fetchMessages(selectedConvId, true);
+    const unsubMsg = websocketService.subscribe('NEW_MESSAGE', (incoming: any) => {
+      if (!incoming) return;
+      const incomingId = incoming.id || incoming._id;
+      const contentText = incoming.text || incoming.message || '';
+      const convId = incoming.conversationId;
+
+      setConversations((prev) =>
+        prev.map((c) => {
+          if (c.id !== convId) return c;
+          const isIncomingFromClient =
+            incoming.senderRole !== 'ADMIN' && incoming.senderRole !== 'TEAM_MEMBER';
+          const shouldIncrementUnread = isIncomingFromClient && convId !== selectedConvId;
+          return {
+            ...c,
+            lastMessage: contentText || c.lastMessage,
+            time: 'Just now',
+            unreadCount: shouldIncrementUnread ? (c.unreadCount || 0) + 1 : c.unreadCount,
+          };
+        })
+      );
+
+      if (convId && !conversations.some((c) => c.id === convId)) {
+        fetchConversations(true);
+      }
+
+      if (selectedConvId && (convId === selectedConvId || !convId) && incomingId) {
+        const isMeMsg = Boolean(
+          incoming.senderRole === 'ADMIN' ||
+            incoming.senderRole === 'TEAM_MEMBER' ||
+            incoming.senderId === user?.id
+        );
+        const normalized: MessageItem = {
+          id: incomingId,
+          _id: incomingId,
+          senderId: incoming.senderId || '',
+          senderName:
+            incoming.senderRole === 'ADMIN' || incoming.senderRole === 'TEAM_MEMBER'
+              ? incoming.senderName || 'Priyajit Das (Administrator)'
+              : incoming.senderName || 'Client',
+          senderRole: incoming.senderRole || 'USER',
+          text: contentText,
+          message: contentText,
+          time:
+            incoming.time ||
+            new Date(incoming.createdAt || Date.now()).toLocaleTimeString('en-US', {
+              hour: 'numeric',
+              minute: '2-digit',
+              hour12: true,
+            }),
+          isMe: isMeMsg,
+          createdAt: incoming.createdAt,
+        };
+
+        setMessages((prev) => {
+          if (prev.some((m) => m.id === incomingId || m._id === incomingId)) return prev;
+          if (isMeMsg) {
+            const tempMatch = prev.find(
+              (m) => String(m.id).startsWith('temp_') && m.text === contentText
+            );
+            if (tempMatch) {
+              return prev.map((m) => (m.id === tempMatch.id ? normalized : m));
+            }
+          }
+          return [...prev, normalized];
+        });
+
+        if (!isMeMsg) {
+          setPeerTypingConvId(null);
+          messageService.markAsRead(selectedConvId).catch(() => {});
+        }
+      }
+    });
+
+    const unsubTyping = websocketService.subscribe('TYPING', (payload: any) => {
+      if (!payload?.conversationId || payload.senderId === user?.id) return;
+      if (payload.isTyping) {
+        setPeerTypingConvId(payload.conversationId);
+      } else if (peerTypingConvId === payload.conversationId) {
+        setPeerTypingConvId(null);
       }
     });
 
@@ -177,13 +254,14 @@ export const AdminMessagesView: React.FC = () => {
       if (selectedConvId) {
         fetchMessages(selectedConvId, true);
       }
-    }, 4000);
+    }, 15000);
 
     return () => {
       clearInterval(timer);
-      unsubscribe();
+      unsubMsg();
+      unsubTyping();
     };
-  }, [selectedConvId]);
+  }, [selectedConvId, user?.id, conversations.length, peerTypingConvId]);
 
   // Selected conversation object
   const selectedConv = conversations.find((c) => c.id === selectedConvId) || null;
@@ -526,9 +604,26 @@ export const AdminMessagesView: React.FC = () => {
                   ref={inputRef}
                   type="text"
                   value={inputText}
-                  onChange={(e) => setInputText(e.target.value)}
+                  onChange={(e) => {
+                    setInputText(e.target.value);
+                    if (selectedConvId) {
+                      websocketService.sendTyping(
+                        selectedConvId,
+                        e.target.value.length > 0,
+                        user?.name || 'Priyajit Das'
+                      );
+                      if (typingTimeoutRef.current) clearTimeout(typingTimeoutRef.current);
+                      typingTimeoutRef.current = setTimeout(() => {
+                        websocketService.sendTyping(
+                          selectedConvId,
+                          false,
+                          user?.name || 'Priyajit Das'
+                        );
+                      }, 1500);
+                    }
+                  }}
                   placeholder={`Reply to ${selectedConv.clientName}...`}
-                  className="flex-1 bg-[#0F172A] text-xs sm:text-sm text-white placeholder-slate-500 rounded-xl px-4 py-3 border border-slate-800 focus:outline-none focus:border-blue-500 transition-colors"
+                  className="flex-1 min-w-0 bg-[#0F172A] text-xs sm:text-sm text-white placeholder-slate-500 rounded-xl px-4 py-3 border border-slate-800 focus:outline-none focus:border-blue-500 transition-colors"
                 />
 
                 <button
