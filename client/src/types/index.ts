@@ -7,6 +7,9 @@ export interface User {
   role: UserRole;
   phone?: string;
   avatar?: string;
+  authProvider?: 'local' | 'google' | 'hybrid';
+  emailVerified?: boolean;
+  hasPassword?: boolean;
   createdAt?: string;
 }
 

@@ -640,13 +640,25 @@ export const ProfilePage: React.FC = () => {
               SECTION 3: SECURITY & PASSWORD AUTHENTICATION
           ========================================================= */}
           <div className="pt-6 border-t border-[#262626] space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
-              <h3 className="text-sm font-semibold text-white flex items-center gap-2">
-                <Lock className="w-4 h-4 text-[#EEEEEE]" />
-                <span>Authentication & Password</span>
-              </h3>
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <div className="flex items-center gap-2.5 flex-wrap">
+                <h3 className="text-sm font-semibold text-white flex items-center gap-2">
+                  <Lock className="w-4 h-4 text-[#EEEEEE]" />
+                  <span>Authentication & Password</span>
+                </h3>
+                {(user?.authProvider === 'google' || user?.authProvider === 'hybrid') && (
+                  <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#181818] border border-[#363636] text-[10px] font-mono text-[#EEEEEE]">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#4ADE80]" />
+                    {user.authProvider === 'hybrid'
+                      ? 'Google SSO + Password Linked'
+                      : 'Signed in via Google SSO'}
+                  </span>
+                )}
+              </div>
               <span className="text-[11px] font-mono text-[#71717A]">
-                Leave password blank if you do not want to change it
+                {user?.authProvider === 'google' && !user?.hasPassword
+                  ? 'Optional: set a password to also enable email/password sign-in'
+                  : 'Leave password blank if you do not want to change it'}
               </span>
             </div>
 

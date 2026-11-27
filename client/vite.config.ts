@@ -17,6 +17,7 @@ export default defineConfig({
       '/api': {
         target: 'http://localhost:5000',
         changeOrigin: true,
+        xfwd: true,
         configure: (proxy) => {
           proxy.on('error', (err, _req, res) => {
             if ((err as any)?.code === 'ECONNREFUSED' && res && !res.headersSent && 'writeHead' in res) {

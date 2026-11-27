@@ -24,6 +24,39 @@ export const authService = {
     return apiRequest<{ success: boolean; user: User }>('/auth/me');
   },
 
+  async getSession() {
+    return apiRequest<{ success: boolean; token: string; user: User }>('/auth/session');
+  },
+
+  async getGoogleConfig() {
+    return apiRequest<{
+      success: boolean;
+      data: {
+        configured: boolean;
+        oauthRedirectReady: boolean;
+        gisReady: boolean;
+        clientId: string;
+      };
+    }>('/auth/google/config');
+  },
+
+  async loginWithGoogleToken(data: {
+    credential?: string;
+    accessToken?: string;
+    supabaseAccessToken?: string;
+  }) {
+    return apiRequest<{
+      success: boolean;
+      token: string;
+      user: User;
+      message: string;
+      isNewUser?: boolean;
+    }>('/auth/google', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    });
+  },
+
   async updateProfile(data: { name?: string; phone?: string; avatar?: string; password?: string }) {
     return apiRequest<{ success: boolean; user: User; message: string }>('/auth/profile', {
       method: 'PATCH',

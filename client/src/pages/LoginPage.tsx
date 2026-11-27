@@ -19,6 +19,9 @@ import {
 import { useAuth } from '../context/AuthContext';
 import { Avatar } from '../components/common/Avatar';
 import { Badge } from '../components/common/Badge';
+import { GoogleSignInButton } from '../components/auth/GoogleSignInButton';
+import { prepareGoogleAuth, triggerGoogleAuthentication } from '../utils/googleAuthClient';
+import { User } from '../types';
 
 interface SavedAccount {
   id?: string;
@@ -29,7 +32,7 @@ interface SavedAccount {
 }
 
 export const LoginPage: React.FC = () => {
-  const { login, user } = useAuth();
+  const { login, loginWithGoogleToken, user } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -49,8 +52,9 @@ export const LoginPage: React.FC = () => {
     );
   });
   const [loading, setLoading] = useState(false);
+  const [googleLoading, setGoogleLoading] = useState(false);
   const [error, setError] = useState('');
-  const [googleNotice, setGoogleNotice] = useState(false);
+  const [googleNotice, setGoogleNotice] = useState<string | null>(null);
 
   // Saved Account State for instant 1-click continuation
   const [savedAccount, setSavedAccount] = useState<SavedAccount | null>(() => {
@@ -62,6 +66,55 @@ export const LoginPage: React.FC = () => {
   });
   const [useDifferentAccount, setUseDifferentAccount] = useState(false);
 
+  const navigateAfterAuth = React.useCallback(
+    (authedUser: User) => {
+      const fromPath = (location.state as any)?.from?.pathname;
+      const fromSearch = (location.state as any)?.from?.search || '';
+
+      if (authedUser.role === 'ADMIN' || authedUser.role === 'TEAM_MEMBER') {
+        if (fromPath && fromPath.startsWith('/admin')) {
+          navigate(`${fromPath}${fromSearch}`, { replace: true });
+        } else {
+          navigate('/admin', { replace: true });
+        }
+        return;
+      }
+
+      if (fromPath && fromPath !== '/login' && !fromPath.startsWith('/admin')) {
+        navigate(`${fromPath}${fromSearch}`, { replace: true });
+      } else {
+        navigate('/dashboard', { replace: true });
+      }
+    },
+    [location.state, navigate]
+  );
+
+  // Surface OAuth callback error codes cleanly if redirected back from Google
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const authError = params.get('authError');
+    if (!authError) return;
+
+    const messages: Record<string, string> = {
+      google_cancelled: 'Google Sign-In was cancelled before completion.',
+      google_not_configured:
+        'Google OAuth is not configured on this server yet. Add GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET in your server .env file to activate.',
+      google_state_expired: 'Your Google sign-in session expired. Please try again.',
+      google_state_invalid: 'Security validation failed for this Google sign-in attempt. Please try again.',
+      account_inactive:
+        'Your account is currently inactive. Please contact Reliable Info Tech support.',
+      google_account_conflict:
+        'This email address is already linked to a different Google account.',
+      google_failed: 'Google authentication could not be completed. Please try again.',
+    };
+
+    if (authError === 'google_not_configured') {
+      setGoogleNotice(messages[authError]);
+    } else {
+      setError(messages[authError] || messages.google_failed);
+    }
+  }, [location.search]);
+
   // Auto-fill from savedAccount if available
   useEffect(() => {
     if (savedAccount && !useDifferentAccount) {
@@ -69,32 +122,22 @@ export const LoginPage: React.FC = () => {
     }
   }, [savedAccount, useDifferentAccount]);
 
+  // Preload Google Identity Services SDK & runtime OAuth capabilities
+  useEffect(() => {
+    void prepareGoogleAuth();
+  }, []);
+
   // If already authenticated, redirect
   useEffect(() => {
     if (user) {
-      if (user.role === 'ADMIN' || user.role === 'TEAM_MEMBER') {
-        const fromPath = (location.state as any)?.from?.pathname;
-        if (fromPath && fromPath.startsWith('/admin')) {
-          const fromSearch = (location.state as any)?.from?.search || '';
-          navigate(`${fromPath}${fromSearch}`, { replace: true });
-        } else {
-          navigate('/admin', { replace: true });
-        }
-        return;
-      }
-      const fromPath = (location.state as any)?.from?.pathname;
-      if (fromPath && fromPath !== '/login' && !fromPath.startsWith('/admin')) {
-        const fromSearch = (location.state as any)?.from?.search || '';
-        navigate(`${fromPath}${fromSearch}`, { replace: true });
-      } else {
-        navigate('/dashboard', { replace: true });
-      }
+      navigateAfterAuth(user);
     }
-  }, [user, navigate, location.state]);
+  }, [user, navigateAfterAuth]);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
+    setGoogleNotice(null);
 
     if (!email.trim() || !password) {
       setError('Please provide both your email address and password.');
@@ -113,23 +156,7 @@ export const LoginPage: React.FC = () => {
         localStorage.removeItem('devcraft_remembered_email');
       }
 
-      if (loggedUser.role === 'ADMIN' || loggedUser.role === 'TEAM_MEMBER') {
-        const fromPath = (location.state as any)?.from?.pathname;
-        if (fromPath && fromPath.startsWith('/admin')) {
-          const fromSearch = (location.state as any)?.from?.search || '';
-          navigate(`${fromPath}${fromSearch}`, { replace: true });
-        } else {
-          navigate('/admin', { replace: true });
-        }
-      } else {
-        const fromPath = (location.state as any)?.from?.pathname;
-        if (fromPath && fromPath !== '/login' && !fromPath.startsWith('/admin')) {
-          const fromSearch = (location.state as any)?.from?.search || '';
-          navigate(`${fromPath}${fromSearch}`, { replace: true });
-        } else {
-          navigate('/dashboard', { replace: true });
-        }
-      }
+      navigateAfterAuth(loggedUser);
     } catch (err: any) {
       setError(err.message || 'Invalid email or password. Please verify your credentials and try again.');
     } finally {
@@ -137,10 +164,37 @@ export const LoginPage: React.FC = () => {
     }
   };
 
+  const handleGoogleSignIn = async () => {
+    setError('');
+    setGoogleNotice(null);
 
-  const handleGoogleSignIn = () => {
-    setGoogleNotice(true);
-    setTimeout(() => setGoogleNotice(false), 5000);
+    const fromPath = (location.state as any)?.from?.pathname;
+    const fromSearch = (location.state as any)?.from?.search || '';
+    const nextPath =
+      fromPath && fromPath !== '/login' && fromPath.startsWith('/')
+        ? `${fromPath}${fromSearch}`
+        : '';
+
+    try {
+      setGoogleLoading(true);
+      await triggerGoogleAuthentication({
+        nextPath,
+        loginWithGoogleToken,
+        onAuthenticated: (authedUser) => {
+          navigateAfterAuth(authedUser);
+        },
+        onUnavailable: (msg) => {
+          setGoogleNotice(msg);
+        },
+        onError: (msg) => {
+          setError(msg);
+        },
+      });
+    } catch (err: any) {
+      setError(err?.message || 'Unable to start Google Sign-In.');
+    } finally {
+      setGoogleLoading(false);
+    }
   };
 
   return (
@@ -368,9 +422,7 @@ export const LoginPage: React.FC = () => {
                       className="rounded bg-[#181818] border border-[#363636] p-3 flex items-start gap-2.5 text-[#EEEEEE] text-xs"
                     >
                       <Info className="w-4 h-4 shrink-0 text-[#A1A1AA] mt-0.5" />
-                      <span className="leading-relaxed">
-                        Google SSO is ready for enterprise deployment. Please sign in with your email and password.
-                      </span>
+                      <span className="leading-relaxed">{googleNotice}</span>
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -550,34 +602,11 @@ export const LoginPage: React.FC = () => {
                 </div>
 
                 {/* Continue with Google Button */}
-                <button
-                  type="button"
+                <GoogleSignInButton
                   onClick={handleGoogleSignIn}
-                  className="w-full py-3 px-4 rounded bg-[#181818] hover:bg-[#1E1E1E] active:scale-[0.99] border border-[#262626] hover:border-[#363636] text-[#EEEEEE] text-sm font-medium flex items-center justify-center gap-3 transition-all duration-200 cursor-pointer group"
-                >
-                  {/* Official Google 'G' SVG Logo */}
-                  <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
-                    <path
-                      fill="#4285F4"
-                      d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.8-2.4 3.66v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.15z"
-                    />
-                    <path
-                      fill="#34A853"
-                      d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.94H1.26v3.15C3.27 21.36 7.35 24 12 24z"
-                    />
-                    <path
-                      fill="#FBBC05"
-                      d="M5.28 14.26c-.25-.72-.38-1.49-.38-2.26s.13-1.54.38-2.26V6.59H1.26C.46 8.18 0 10.03 0 12c0 1.97.46 3.82 1.26 5.41l4.02-3.15z"
-                    />
-                    <path
-                      fill="#EA4335"
-                      d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.35 0 3.27 2.64 1.26 6.59l4.02 3.15c.95-2.84 3.6-4.99 6.72-4.99z"
-                    />
-                  </svg>
-                  <span className="group-hover:text-white text-[#EEEEEE] transition-colors">
-                    Continue with Google
-                  </span>
-                </button>
+                  loading={googleLoading}
+                  disabled={loading || googleLoading}
+                />
 
                 {/* "Don't have an account? Create one" */}
                 <div className="text-center text-xs text-[#8D8D8D] mt-5">

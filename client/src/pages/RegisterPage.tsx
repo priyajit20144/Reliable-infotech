@@ -14,12 +14,15 @@ import {
   CheckCircle2,
   ChevronLeft,
   ShieldCheck,
+  Info,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { AuthVisualPanel } from '../components/auth/AuthVisualPanel';
+import { GoogleSignInButton } from '../components/auth/GoogleSignInButton';
+import { prepareGoogleAuth, triggerGoogleAuthentication } from '../utils/googleAuthClient';
 
 export const RegisterPage: React.FC = () => {
-  const { register, user } = useAuth();
+  const { register, loginWithGoogleToken, user } = useAuth();
   const navigate = useNavigate();
 
   const [name, setName] = useState('');
@@ -31,7 +34,9 @@ export const RegisterPage: React.FC = () => {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [agreeTerms, setAgreeTerms] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [googleLoading, setGoogleLoading] = useState(false);
   const [error, setError] = useState('');
+  const [googleNotice, setGoogleNotice] = useState<string | null>(null);
 
   // Form input unique IDs for accessibility
   const nameId = useId();
@@ -51,6 +56,11 @@ export const RegisterPage: React.FC = () => {
       }
     }
   }, [user, navigate]);
+
+  // Preload Google Identity Services SDK & runtime OAuth capabilities
+  useEffect(() => {
+    void prepareGoogleAuth();
+  }, []);
 
   // Real-time password strength calculation
   const getPasswordStrength = (pass: string) => {
@@ -122,6 +132,32 @@ export const RegisterPage: React.FC = () => {
       setError(err.message || 'Registration failed. Please check your details.');
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleGoogleSignUp = async () => {
+    setError('');
+    setGoogleNotice(null);
+    try {
+      setGoogleLoading(true);
+      await triggerGoogleAuthentication({
+        nextPath: '/dashboard',
+        loginWithGoogleToken,
+        onAuthenticated: (authedUser) => {
+          navigate(
+            authedUser.role === 'ADMIN' || authedUser.role === 'TEAM_MEMBER'
+              ? '/admin'
+              : '/dashboard',
+            { replace: true }
+          );
+        },
+        onUnavailable: (msg) => setGoogleNotice(msg),
+        onError: (msg) => setError(msg),
+      });
+    } catch (err: any) {
+      setError(err?.message || 'Unable to start Google Sign-Up.');
+    } finally {
+      setGoogleLoading(false);
     }
   };
 
@@ -210,6 +246,39 @@ export const RegisterPage: React.FC = () => {
                 </motion.div>
               )}
             </AnimatePresence>
+
+            {/* Google Notice */}
+            <AnimatePresence>
+              {googleNotice && (
+                <motion.div
+                  initial={{ opacity: 0, height: 0, marginBottom: 0 }}
+                  animate={{ opacity: 1, height: 'auto', marginBottom: 16 }}
+                  exit={{ opacity: 0, height: 0, marginBottom: 0 }}
+                  transition={{ duration: 0.25 }}
+                  className="rounded bg-[#181818] border border-[#363636] p-3.5 flex items-start gap-2.5 text-[#EEEEEE] text-xs"
+                >
+                  <Info className="w-4 h-4 shrink-0 text-[#A1A1AA] mt-0.5" />
+                  <span className="leading-relaxed">{googleNotice}</span>
+                </motion.div>
+              )}
+            </AnimatePresence>
+
+            {/* Quick Google Sign-Up Option */}
+            <div className="mb-5">
+              <GoogleSignInButton
+                onClick={handleGoogleSignUp}
+                loading={googleLoading}
+                disabled={loading || googleLoading}
+                label="Continue with Google"
+              />
+              <div className="flex items-center my-4">
+                <div className="flex-1 border-t border-[#262626]" />
+                <span className="px-3 text-[10px] font-mono font-semibold text-[#71717A] tracking-wider uppercase">
+                  OR REGISTER WITH EMAIL
+                </span>
+                <div className="flex-1 border-t border-[#262626]" />
+              </div>
+            </div>
 
             {/* Registration Form */}
             <form onSubmit={handleRegister} className="space-y-4" noValidate>

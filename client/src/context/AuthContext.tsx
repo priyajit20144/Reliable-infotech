@@ -9,6 +9,12 @@ interface AuthContextType {
   loading: boolean;
   login: (data: { email: string; password: string }) => Promise<User>;
   register: (data: { name: string; email: string; password: string; phone?: string }) => Promise<User>;
+  loginWithGoogleToken: (data: {
+    credential?: string;
+    accessToken?: string;
+    supabaseAccessToken?: string;
+  }) => Promise<User>;
+  completeOAuthSession: () => Promise<User>;
   logout: () => Promise<void>;
   updateUser: (updatedUser: User) => void;
   isAdmin: boolean;
@@ -70,15 +76,19 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     } catch {}
   };
 
+  const establishSession = (nextToken: string, nextUser: User) => {
+    localStorage.setItem('devcraft_token', nextToken);
+    setToken(nextToken);
+    setUser(nextUser);
+    saveAccountProfile(nextUser);
+    websocketService.connect({ id: nextUser.id, role: nextUser.role });
+    return nextUser;
+  };
+
   const login = async (data: { email: string; password: string }): Promise<User> => {
     const res = await authService.login(data);
     if (res.success && res.token && res.user) {
-      localStorage.setItem('devcraft_token', res.token);
-      setToken(res.token);
-      setUser(res.user);
-      saveAccountProfile(res.user);
-      websocketService.connect({ id: res.user.id, role: res.user.role });
-      return res.user;
+      return establishSession(res.token, res.user);
     }
     throw new Error(res.message || 'Login failed. Please check your credentials.');
   };
@@ -91,14 +101,29 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }): Promise<User> => {
     const res = await authService.register(data);
     if (res.success && res.token && res.user) {
-      localStorage.setItem('devcraft_token', res.token);
-      setToken(res.token);
-      setUser(res.user);
-      saveAccountProfile(res.user);
-      websocketService.connect({ id: res.user.id, role: res.user.role });
-      return res.user;
+      return establishSession(res.token, res.user);
     }
     throw new Error(res.message || 'Registration failed.');
+  };
+
+  const loginWithGoogleToken = async (data: {
+    credential?: string;
+    accessToken?: string;
+    supabaseAccessToken?: string;
+  }): Promise<User> => {
+    const res = await authService.loginWithGoogleToken(data);
+    if (res.success && res.token && res.user) {
+      return establishSession(res.token, res.user);
+    }
+    throw new Error(res.message || 'Google authentication failed.');
+  };
+
+  const completeOAuthSession = async (): Promise<User> => {
+    const res = await authService.getSession();
+    if (res.success && res.token && res.user) {
+      return establishSession(res.token, res.user);
+    }
+    throw new Error('Could not complete Google authentication session.');
   };
 
   const logout = async () => {
@@ -131,6 +156,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         loading,
         login,
         register,
+        loginWithGoogleToken,
+        completeOAuthSession,
         logout,
         updateUser,
         isAdmin,
