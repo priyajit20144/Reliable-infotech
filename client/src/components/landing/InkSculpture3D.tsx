@@ -6,6 +6,7 @@ interface InkSculpture3DProps {
   height?: string;
   spin?: number;
   interactive?: boolean;
+  framed?: boolean;
 }
 
 function clamp(val: number, min: number, max: number): number {
@@ -233,7 +234,7 @@ function generateSculpture(seed: number): GeometryData {
     const pt = [core[parentIdx * 4], core[parentIdx * 4 + 1], core[parentIdx * 4 + 2]];
     const rand = randomDir();
     const dir = normalize([pt[0] + rand[0] * 0.45, pt[1] + rand[1] * 0.45, pt[2] + rand[2] * 0.45]);
-    const length = 0.18 + rng() * 0.42;
+    const length = 0.14 + rng() * 0.28;
     spikes.set(
       [pt[0], pt[1], pt[2], pt[0] + dir[0] * length, pt[1] + dir[1] * length, pt[2] + dir[2] * length],
       i * 6
@@ -272,6 +273,7 @@ export const InkSculpture3D: React.FC<InkSculpture3DProps> = ({
   height = '100%',
   spin = 0.18,
   interactive = true,
+  framed = true,
 }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const headingRef = useRef<HTMLSpanElement | null>(null);
@@ -397,7 +399,12 @@ export const InkSculpture3D: React.FC<InkSculpture3DProps> = ({
 
       const cx = width / 2;
       const cy = heightPx / 2;
-      const scaleRadius = Math.min(width, heightPx) * 0.35;
+      // Reserve explicit vertical HUD bands and side margin so sculpture ribbons never collide with text or box edges
+      const topBottomPad = clamp(heightPx * 0.14, 34 * dpr, 56 * dpr);
+      const sidePad = clamp(width * 0.06, 16 * dpr, 36 * dpr);
+      const usableW = Math.max(80, width - sidePad * 2);
+      const usableH = Math.max(80, heightPx - topBottomPad * 2);
+      const scaleRadius = Math.min(usableW, usableH) * 0.305;
       const focal = 3.4;
       const morphProgress = cubicEase(s.morphT);
       const fromGeo = s.from;
@@ -408,7 +415,7 @@ export const InkSculpture3D: React.FC<InkSculpture3DProps> = ({
           : arrTarget[idx];
 
       // Subtle background grid crosshairs
-      const crossSize = scaleRadius * 1.35;
+      const crossSize = scaleRadius * 1.25;
       const gradH = ctx.createLinearGradient(cx - crossSize, cy, cx + crossSize, cy);
       gradH.addColorStop(0, lerpColor(colors.ink, colors.bg, 1));
       gradH.addColorStop(0.5, lerpColor(colors.ink, colors.bg, 0.45));
@@ -700,21 +707,27 @@ export const InkSculpture3D: React.FC<InkSculpture3DProps> = ({
 
   return (
     <div
-      className={`relative w-full overflow-hidden select-none nf-frame border border-[#262626] bg-[#121212] ${className}`}
+      className={`relative w-full h-full overflow-hidden select-none bg-[#0E0E0E] ${
+        framed ? 'nf-frame border border-[#262626] bg-[#121212]' : ''
+      } ${className}`}
       style={{ height }}
     >
-      {/* Corner bracket markers */}
-      <span className="nf-c nf-c-tl" />
-      <span className="nf-c nf-c-tr" />
-      <span className="nf-c nf-c-bl" />
-      <span className="nf-c nf-c-br" />
+      {/* Corner bracket markers when rendered standalone */}
+      {framed && (
+        <>
+          <span className="nf-c nf-c-tl" />
+          <span className="nf-c nf-c-tr" />
+          <span className="nf-c nf-c-bl" />
+          <span className="nf-c nf-c-br" />
+        </>
+      )}
 
       {/* Top Telemetry HUD */}
-      <div className="absolute top-3 left-4 right-4 z-10 flex justify-between items-center font-mono text-[11px] text-[#71717A] tracking-wider pointer-events-none tabular-nums">
-        <span ref={headingRef} className="text-[#A1A1AA]">
+      <div className="absolute top-2.5 sm:top-3 left-3 sm:left-4 right-3 sm:right-4 z-10 flex justify-between items-center gap-2 font-mono text-[10px] sm:text-[11px] text-[#71717A] tracking-wider pointer-events-none tabular-nums">
+        <span ref={headingRef} className="text-[#A1A1AA] shrink-0">
           N 000°
         </span>
-        <span className="border border-[#262626] px-2 py-0.5 rounded text-[10px] bg-[#181818]/60 backdrop-blur-sm text-[#E4E4E7]">
+        <span className="border border-[#262626] px-2 py-0.5 rounded text-[9px] sm:text-[10px] bg-[#181818]/75 backdrop-blur-sm text-[#E4E4E7] shrink-0">
           FORGE · 3D
         </span>
       </div>
@@ -731,15 +744,17 @@ export const InkSculpture3D: React.FC<InkSculpture3DProps> = ({
         onPointerCancel={handlePointerUp}
         onPointerLeave={handlePointerLeave}
         onKeyDown={handleKeyDown}
-        className="w-full h-full block cursor-grab active:cursor-grabbing outline-none"
+        className="w-full h-full block cursor-grab active:cursor-grabbing outline-none touch-pan-y"
       />
 
       {/* Bottom Telemetry HUD */}
-      <div className="absolute bottom-3 left-4 right-4 z-10 flex justify-between items-center font-mono text-[11px] text-[#71717A] tracking-wider pointer-events-none tabular-nums">
-        <span className="text-[#A1A1AA] text-[10px]">
-          Drag to rotate · Click to reforge
+      <div className="absolute bottom-2.5 sm:bottom-3 left-3 sm:left-4 right-3 sm:right-4 z-10 flex justify-between items-center gap-2 font-mono text-[9px] sm:text-[10px] text-[#71717A] tracking-wider pointer-events-none tabular-nums">
+        <span className="text-[#A1A1AA] truncate">
+          <span className="hidden xs:inline">Drag to rotate · </span>
+          <span className="xs:hidden">Drag · </span>
+          Click to reforge
         </span>
-        <span className="text-[#A1A1AA] text-[10px] bg-[#181818]/60 px-2 py-0.5 rounded border border-[#262626]">
+        <span className="text-[#A1A1AA] bg-[#181818]/75 px-2 py-0.5 rounded border border-[#262626] shrink-0">
           seed {String(seed).padStart(5, '0')}
         </span>
       </div>

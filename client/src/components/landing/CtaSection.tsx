@@ -14,12 +14,14 @@ export const CtaSection: React.FC = () => {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="nf-frame border border-[#363636] rounded p-8 sm:p-12 lg:p-16 relative overflow-hidden bg-[#181818]"
+          className="nf-frame relative"
         >
           <span className="nf-c nf-c-tl" />
           <span className="nf-c nf-c-tr" />
           <span className="nf-c nf-c-bl" />
           <span className="nf-c nf-c-br" />
+
+          <div className="border border-[#363636] rounded p-6 sm:p-12 lg:p-16 relative overflow-hidden bg-[#181818]">
 
           {/* Subtle Grid Hatch Texture Overlay */}
           <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:32px_32px] [mask-image:radial-gradient(ellipse_60%_70%_at_50%_50%,#000,transparent)] pointer-events-none" />
@@ -54,6 +56,7 @@ export const CtaSection: React.FC = () => {
                 <span>Contact Engineering Team</span>
               </Link>
             </div>
+          </div>
           </div>
         </motion.div>
 
