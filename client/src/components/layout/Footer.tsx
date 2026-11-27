@@ -237,13 +237,19 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* ========================================================================= */}
-        {/* 2. BOTTOM BAR: Copyright, Legal Links & Uptime Status                     */}
+        {/* 2. BOTTOM BAR: Copyright, Attribution, Legal Links & Uptime Status        */}
         {/* ========================================================================= */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
-          {/* Copyright */}
-          <p className="text-center sm:text-left">
-            © 2026 Reliable Info Tech. All rights reserved.
-          </p>
+        <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-[#8D8D8D]">
+          {/* Copyright & Maker Attribution */}
+          <div className="flex flex-col sm:flex-row items-center gap-1.5 sm:gap-3 text-center md:text-left">
+            <p>© 2026 Reliable Info Tech. All rights reserved.</p>
+            <span className="hidden sm:inline text-[#363636]" aria-hidden="true">
+              •
+            </span>
+            <p className="font-mono text-[11px] text-[#A1A1AA]">
+              Made by <span className="text-[#EEEEEE] font-semibold">Priyajit Das</span>
+            </p>
+          </div>
 
           {/* Legal Links & Status */}
           <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-5 text-center">

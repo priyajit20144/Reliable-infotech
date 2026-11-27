@@ -88,42 +88,42 @@ export const AdminSystemStatusModal: React.FC<AdminSystemStatusModalProps> = ({
   ];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
       <div className="fixed inset-0 bg-black/85 backdrop-blur-sm" onClick={onClose} />
 
-      <div className="nf-frame relative z-10 w-full max-w-lg">
+      <div className="nf-frame relative z-10 w-full max-w-lg my-auto">
         <span className="nf-c nf-c-tl" />
         <span className="nf-c nf-c-tr" />
         <span className="nf-c nf-c-bl" />
         <span className="nf-c nf-c-br" />
 
-        <div className="relative w-full max-h-[90vh] flex flex-col rounded bg-[#121212] border border-[#262626] shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200">
-          <div className="p-5 sm:p-6 border-b border-[#262626] flex items-center justify-between shrink-0 bg-[#161616]">
-            <div className="flex items-center gap-2.5">
+        <div className="relative w-full max-h-[92dvh] sm:max-h-[90vh] flex flex-col rounded bg-[#121212] border border-[#262626] shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200">
+          <div className="p-4 sm:p-6 border-b border-[#262626] flex items-center justify-between gap-2 shrink-0 bg-[#161616]">
+            <div className="flex items-center gap-2.5 min-w-0">
               <span
-                className={`w-2 h-2 rounded-full ${
+                className={`w-2 h-2 rounded-full shrink-0 ${
                   wsConnected ? 'bg-[#22C55E] animate-ping' : 'bg-amber-400'
                 }`}
               />
-              <h3 className="font-sans font-medium text-base sm:text-lg text-[#EEEEEE] tracking-tight">
+              <h3 className="font-sans font-medium text-base sm:text-lg text-[#EEEEEE] tracking-tight truncate">
                 System Infrastructure Status
               </h3>
             </div>
             <button
               onClick={onClose}
-              className="p-1 rounded text-[#8D8D8D] hover:text-white hover:bg-[#1E1E1E] transition-colors"
+              className="p-1.5 rounded text-[#8D8D8D] hover:text-white hover:bg-[#1E1E1E] transition-colors shrink-0"
             >
               <X className="w-5 h-5" />
             </button>
           </div>
 
-          <div className="p-5 sm:p-6 space-y-3 overflow-y-auto flex-1">
+          <div className="p-4 sm:p-6 space-y-3 overflow-y-auto flex-1">
             {metrics.map((m) => {
               const Icon = m.icon;
               return (
                 <div
                   key={m.title}
-                  className="p-3.5 rounded bg-[#181818] border border-[#262626] flex items-center justify-between gap-3"
+                  className="p-3 sm:p-3.5 rounded bg-[#181818] border border-[#262626] flex flex-col xs:flex-row xs:items-center justify-between gap-2.5 sm:gap-3"
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <div className="w-9 h-9 rounded bg-[#121212] border border-[#262626] flex items-center justify-center shrink-0 text-[#EEEEEE]">

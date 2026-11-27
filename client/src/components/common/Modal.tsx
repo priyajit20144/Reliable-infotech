@@ -43,7 +43,7 @@ export const Modal: React.FC<ModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
       {/* Backdrop */}
       <div
         className="fixed inset-0 bg-black/80 backdrop-blur-sm transition-opacity"
@@ -52,14 +52,14 @@ export const Modal: React.FC<ModalProps> = ({
       />
 
       {/* Modal Dialog with Corner Brackets */}
-      <div className="nf-frame relative z-10 w-full flex justify-center">
+      <div className={`nf-frame relative z-10 w-full ${maxStyles[maxWidth]} my-auto`}>
         <span className="nf-c nf-c-tl" />
         <span className="nf-c nf-c-tr" />
         <span className="nf-c nf-c-bl" />
         <span className="nf-c nf-c-br" />
 
         <div
-          className={`relative w-full ${maxStyles[maxWidth]} max-h-[90vh] flex flex-col bg-[#121212] border border-[#262626] rounded shadow-2xl p-4 sm:p-6 my-auto transition-all duration-300 animate-in fade-in zoom-in-95`}
+          className="relative w-full max-h-[92dvh] sm:max-h-[90vh] flex flex-col bg-[#121212] border border-[#262626] rounded shadow-2xl p-4 sm:p-6 transition-all duration-300 animate-in fade-in zoom-in-95"
           role="dialog"
           aria-modal="true"
         >

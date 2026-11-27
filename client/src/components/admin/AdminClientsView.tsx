@@ -368,9 +368,9 @@ export const AdminClientsView: React.FC<AdminClientsViewProps> = ({ users }) => 
 
       {/* Modal: Onboard Client */}
       {createModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
           <div className="fixed inset-0 bg-black/80 backdrop-blur-sm" onClick={() => setCreateModal(false)} />
-          <div className="relative w-full max-w-md max-h-[90vh] overflow-y-auto rounded-2xl bg-[#121212] border border-[#363636] shadow-2xl p-6 z-10 animate-in zoom-in-95">
+          <div className="relative w-full max-w-md max-h-[92dvh] sm:max-h-[90vh] overflow-y-auto rounded-2xl bg-[#121212] border border-[#363636] shadow-2xl p-4 sm:p-6 z-10 my-auto animate-in zoom-in-95">
             <div className="flex items-center justify-between pb-3 border-b border-[#262626] mb-4">
               <h3 className="font-bold text-base text-white">Onboard New Corporate Client</h3>
               <button onClick={() => setCreateModal(false)} className="text-[#A1A1AA] hover:text-white">
@@ -425,17 +425,17 @@ export const AdminClientsView: React.FC<AdminClientsViewProps> = ({ users }) => 
                 />
               </div>
 
-              <div className="pt-3 border-t border-[#262626] flex justify-end gap-2">
+              <div className="pt-3 border-t border-[#262626] flex flex-col-reverse sm:flex-row justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setCreateModal(false)}
-                  className="px-4 py-2 rounded-xl text-xs text-[#A1A1AA] hover:text-white"
+                  className="w-full sm:w-auto px-4 py-2.5 sm:py-2 rounded-xl text-xs text-[#A1A1AA] hover:text-white bg-[#181818] sm:bg-transparent hover:bg-[#1E1E1E] border border-[#262626] sm:border-transparent text-center"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl bg-[#EEEEEE] hover:bg-white text-[#121212] text-xs font-bold shadow-lg"
+                  className="w-full sm:w-auto px-5 py-2.5 sm:py-2 rounded-xl bg-[#EEEEEE] hover:bg-white text-[#121212] text-xs font-bold shadow-lg text-center"
                 >
                   Save Client
                 </button>

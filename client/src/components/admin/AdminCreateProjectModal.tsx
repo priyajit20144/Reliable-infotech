@@ -55,27 +55,27 @@ export const AdminCreateProjectModal: React.FC<AdminCreateProjectModalProps> = (
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
       <div className="fixed inset-0 bg-black/80 backdrop-blur-sm" onClick={onClose} />
-      <div className="relative w-full max-w-xl rounded-2xl bg-[#121212] border border-[#363636] shadow-2xl overflow-hidden z-10 animate-in zoom-in-95 duration-200">
-        <div className="p-5 sm:p-6 border-b border-[#262626] flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-[#181818] border border-[#262626] text-[#EEEEEE] flex items-center justify-center">
+      <div className="relative w-full max-w-xl max-h-[92dvh] sm:max-h-[90vh] flex flex-col rounded-2xl bg-[#121212] border border-[#363636] shadow-2xl overflow-hidden z-10 my-auto animate-in zoom-in-95 duration-200">
+        <div className="p-4 sm:p-6 border-b border-[#262626] flex items-center justify-between shrink-0">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-8 h-8 rounded-lg bg-[#181818] border border-[#262626] text-[#EEEEEE] flex items-center justify-center shrink-0">
               <Plus className="w-4 h-4" />
             </div>
-            <h3 className="font-extrabold text-base sm:text-lg text-white">
+            <h3 className="font-extrabold text-base sm:text-lg text-white truncate">
               Add Showcase Project
             </h3>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-[#A1A1AA] hover:text-white hover:bg-[#1E1E1E] transition-colors"
+            className="p-1.5 rounded-lg text-[#A1A1AA] hover:text-white hover:bg-[#1E1E1E] transition-colors shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-5 sm:p-6 space-y-4 max-h-[75vh] overflow-y-auto">
+        <form onSubmit={handleSubmit} className="p-4 sm:p-6 space-y-4 overflow-y-auto flex-1">
           <div>
             <label className="text-xs text-[#A1A1AA] font-medium block mb-1">Project Title</label>
             <input
@@ -84,11 +84,11 @@ export const AdminCreateProjectModal: React.FC<AdminCreateProjectModalProps> = (
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g. NexusCloud Analytics Platform"
-              className="w-full bg-[#181818] text-xs text-[#EEEEEE] rounded-xl px-3 py-2 border border-[#262626] placeholder:text-[#71717A] focus:outline-none focus:border-[#EEEEEE]"
+              className="w-full bg-[#181818] text-sm sm:text-xs text-[#EEEEEE] rounded-xl px-3 py-2 border border-[#262626] placeholder:text-[#71717A] focus:outline-none focus:border-[#EEEEEE]"
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="text-xs text-[#A1A1AA] font-medium block mb-1">Category</label>
               <select
@@ -141,7 +141,7 @@ export const AdminCreateProjectModal: React.FC<AdminCreateProjectModalProps> = (
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="text-xs text-[#A1A1AA] font-medium block mb-1">Live Demo URL</label>
               <input
@@ -164,18 +164,18 @@ export const AdminCreateProjectModal: React.FC<AdminCreateProjectModalProps> = (
             </div>
           </div>
 
-          <div className="pt-3 border-t border-[#262626] flex items-center justify-end gap-3">
+          <div className="pt-3 border-t border-[#262626] flex flex-col-reverse sm:flex-row sm:items-center justify-end gap-2 sm:gap-3">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-xl text-xs font-semibold text-[#A1A1AA] hover:text-white hover:bg-[#1E1E1E] transition-colors"
+              className="w-full sm:w-auto px-4 py-2.5 sm:py-2 rounded-xl text-xs font-semibold text-[#A1A1AA] hover:text-white bg-[#181818] sm:bg-transparent hover:bg-[#1E1E1E] border border-[#262626] sm:border-transparent transition-colors text-center"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="px-5 py-2 rounded-xl bg-[#EEEEEE] hover:bg-white text-[#121212] text-xs font-bold shadow-lg transition-all flex items-center gap-1.5"
+              className="w-full sm:w-auto px-5 py-2.5 sm:py-2 rounded-xl bg-[#EEEEEE] hover:bg-white text-[#121212] text-xs font-bold shadow-lg transition-all flex items-center justify-center gap-1.5"
             >
               <Check className="w-4 h-4" />
               <span>{saving ? 'Creating...' : 'Publish to Showcase'}</span>

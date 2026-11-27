@@ -34,6 +34,7 @@ export interface GoogleConfigState {
   oauthRedirectReady: boolean;
   gisReady: boolean;
   clientId: string;
+  brokerOrigin: string;
   supabaseReady: boolean;
 }
 
@@ -115,6 +116,7 @@ export const fetchGoogleAuthCapabilities = async (): Promise<GoogleConfigState> 
         oauthRedirectReady: Boolean(res.data.oauthRedirectReady),
         gisReady: Boolean(clientId),
         clientId,
+        brokerOrigin: res.data.brokerOrigin || '',
         supabaseReady,
       };
       cachedCapabilities = merged;
@@ -129,6 +131,7 @@ export const fetchGoogleAuthCapabilities = async (): Promise<GoogleConfigState> 
     oauthRedirectReady: false,
     gisReady: Boolean(envClientId),
     clientId: envClientId,
+    brokerOrigin: '',
     supabaseReady,
   };
   cachedCapabilities = fallback;
@@ -153,6 +156,78 @@ export const prepareGoogleAuth = async (): Promise<GoogleConfigState> => {
   return preparePromise;
 };
 
+const runBrokeredPopupFlow = (params: {
+  brokerOrigin: string;
+  loginWithGoogleToken: (payload: {
+    credential?: string;
+    accessToken?: string;
+    supabaseAccessToken?: string;
+  }) => Promise<User>;
+  onAuthenticated: (user: User) => void;
+  onError: (message: string) => void;
+}): Promise<void> => {
+  const brokerUrl = `${params.brokerOrigin}/auth/google-broker?targetOrigin=${encodeURIComponent(
+    window.location.origin
+  )}`;
+  const popup = window.open(
+    brokerUrl,
+    'ri_google_oauth_broker',
+    'width=500,height=640,menubar=no,toolbar=no,location=yes,status=no'
+  );
+
+  if (!popup) {
+    params.onError(
+      'Google sign-in popup was blocked by your browser. Please allow popups for this site and try again.'
+    );
+    return Promise.resolve();
+  }
+
+  return new Promise<void>((resolve) => {
+    let settled = false;
+
+    const cleanup = () => {
+      window.removeEventListener('message', onMessage);
+      window.clearInterval(closeCheck);
+    };
+
+    const onMessage = async (event: MessageEvent) => {
+      if (event.origin !== params.brokerOrigin) return;
+      const data = event.data;
+      if (!data || typeof data !== 'object') return;
+
+      if (data.type === 'ri_google_oauth_token' && typeof data.accessToken === 'string') {
+        settled = true;
+        cleanup();
+        try {
+          const authedUser = await params.loginWithGoogleToken({ accessToken: data.accessToken });
+          params.onAuthenticated(authedUser);
+        } catch (err: any) {
+          params.onError(err?.message || 'Google account verification failed.');
+        } finally {
+          resolve();
+        }
+      } else if (data.type === 'ri_google_oauth_error') {
+        settled = true;
+        cleanup();
+        if (data.error && data.error !== 'cancelled') {
+          params.onError(String(data.error));
+        }
+        resolve();
+      }
+    };
+
+    const closeCheck = window.setInterval(() => {
+      if (popup.closed && !settled) {
+        settled = true;
+        cleanup();
+        resolve();
+      }
+    }, 350);
+
+    window.addEventListener('message', onMessage);
+  });
+};
+
 const runGisPopupFlow = (params: {
   clientId: string;
   loginWithGoogleToken: (payload: {
@@ -161,6 +236,7 @@ const runGisPopupFlow = (params: {
     supabaseAccessToken?: string;
   }) => Promise<User>;
   onAuthenticated: (user: User) => void;
+  onUnavailable: (message: string) => void;
   onError: (message: string) => void;
 }): Promise<void> => {
   const oauth2 = window.google?.accounts?.oauth2;
@@ -196,6 +272,11 @@ const runGisPopupFlow = (params: {
       },
       error_callback: (err) => {
         if (err?.type === 'popup_closed') {
+          if (window.location.hostname.endsWith('.vercel.app')) {
+            params.onUnavailable(
+              `If Google showed "Error 400: origin_mismatch", register ${window.location.origin} (or your permanent Vercel production domain + GOOGLE_AUTH_BROKER_ORIGIN) under Authorized JavaScript origins in Google Cloud Console.`
+            );
+          }
           resolve();
           return;
         }
@@ -216,8 +297,9 @@ const runGisPopupFlow = (params: {
 /**
  * Launches the appropriate Google Sign-In flow:
  * 1. Server OAuth 2.0 Authorization Code + PKCE redirect (when GOOGLE_CLIENT_SECRET is set)
- * 2. Google Identity Services OAuth2 popup (synchronously when GIS SDK is warm)
- * 3. Supabase Google OAuth (when configured via Supabase)
+ * 2. Production Broker popup (when on a preview domain and GOOGLE_AUTH_BROKER_ORIGIN is configured)
+ * 3. Google Identity Services OAuth2 popup (synchronously when GIS SDK is warm)
+ * 4. Supabase Google OAuth (when configured via Supabase)
  */
 export const triggerGoogleAuthentication = async (params: {
   nextPath?: string;
@@ -230,10 +312,12 @@ export const triggerGoogleAuthentication = async (params: {
   onUnavailable: (message: string) => void;
   onError: (message: string) => void;
 }): Promise<void> => {
-  // Fast synchronous path: keeps browser click gesture intact for GIS popup
+  // Fast synchronous path when preloaded caps indicate direct GIS popup
   if (
     cachedCapabilities &&
     !cachedCapabilities.oauthRedirectReady &&
+    (!cachedCapabilities.brokerOrigin ||
+      cachedCapabilities.brokerOrigin === window.location.origin) &&
     cachedCapabilities.gisReady &&
     cachedCapabilities.clientId &&
     window.google?.accounts?.oauth2
@@ -242,6 +326,7 @@ export const triggerGoogleAuthentication = async (params: {
       clientId: cachedCapabilities.clientId,
       loginWithGoogleToken: params.loginWithGoogleToken,
       onAuthenticated: params.onAuthenticated,
+      onUnavailable: params.onUnavailable,
       onError: params.onError,
     });
   }
@@ -258,18 +343,29 @@ export const triggerGoogleAuthentication = async (params: {
     return;
   }
 
-  // 2. Client-side GIS Token Client Popup -> Verified Backend Token Exchange
-  if (capabilities.gisReady && capabilities.clientId) {
-    await loadGoogleIdentityScript();
-    return runGisPopupFlow({
-      clientId: capabilities.clientId,
+  // 2. Preview deployment -> Registered Production Broker Popup
+  if (capabilities.brokerOrigin && capabilities.brokerOrigin !== window.location.origin) {
+    return runBrokeredPopupFlow({
+      brokerOrigin: capabilities.brokerOrigin,
       loginWithGoogleToken: params.loginWithGoogleToken,
       onAuthenticated: params.onAuthenticated,
       onError: params.onError,
     });
   }
 
-  // 3. Supabase OAuth Google Flow (when Supabase project keys are configured)
+  // 3. Direct GIS Token Client Popup -> Verified Backend Token Exchange
+  if (capabilities.gisReady && capabilities.clientId) {
+    await loadGoogleIdentityScript();
+    return runGisPopupFlow({
+      clientId: capabilities.clientId,
+      loginWithGoogleToken: params.loginWithGoogleToken,
+      onAuthenticated: params.onAuthenticated,
+      onUnavailable: params.onUnavailable,
+      onError: params.onError,
+    });
+  }
+
+  // 4. Supabase OAuth Google Flow (when Supabase project keys are configured)
   if (capabilities.supabaseReady) {
     const nextQuery =
       params.nextPath && params.nextPath.startsWith('/') && !params.nextPath.startsWith('//')
@@ -292,7 +388,7 @@ export const triggerGoogleAuthentication = async (params: {
     return;
   }
 
-  // 4. Not configured
+  // 5. Not configured
   params.onUnavailable(
     'Google OAuth is not configured on this server yet. Add GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET in your server .env (or configure Google Auth in Supabase) to activate Google Sign-In.'
   );

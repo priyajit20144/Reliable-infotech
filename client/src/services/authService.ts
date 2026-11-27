@@ -36,6 +36,7 @@ export const authService = {
         oauthRedirectReady: boolean;
         gisReady: boolean;
         clientId: string;
+        brokerOrigin?: string;
       };
     }>('/auth/google/config');
   },

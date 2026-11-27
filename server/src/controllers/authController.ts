@@ -502,6 +502,23 @@ export const logout = async (req: Request, res: Response) => {
  */
 export const getGoogleConfig = async (_req: Request, res: Response) => {
   const cfg = getGoogleAuthConfig();
+  const rawBroker = (
+    process.env.GOOGLE_AUTH_BROKER_ORIGIN ||
+    process.env.PUBLIC_APP_URL ||
+    ''
+  ).trim();
+  let brokerOrigin = '';
+  if (rawBroker) {
+    try {
+      const parsed = new URL(rawBroker);
+      if (parsed.protocol === 'https:') {
+        brokerOrigin = parsed.origin;
+      }
+    } catch {
+      brokerOrigin = '';
+    }
+  }
+
   return res.json({
     success: true,
     data: {
@@ -509,6 +526,7 @@ export const getGoogleConfig = async (_req: Request, res: Response) => {
       oauthRedirectReady: cfg.oauthRedirectReady,
       gisReady: cfg.gisReady,
       clientId: cfg.clientId,
+      brokerOrigin,
     },
   });
 };
