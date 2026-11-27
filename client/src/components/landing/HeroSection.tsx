@@ -20,9 +20,9 @@ export const HeroSection: React.FC = () => {
           <span className="nf-c nf-c-br" />
 
           <div className="rounded border border-[#262626] bg-[#121212] overflow-hidden">
-            <div className="grid grid-cols-1 lg:grid-cols-12 lg:min-h-[620px]">
+            <div className="grid grid-cols-1 lg:grid-cols-12 lg:min-h-[540px] xl:min-h-[620px]">
               {/* Left Column: Hero Editorial Content */}
-              <div className="lg:col-span-6 min-w-0 flex flex-col justify-center p-5 sm:p-8 lg:p-12 xl:p-14 border-b lg:border-b-0 lg:border-r border-[#262626] z-10">
+              <div className="lg:col-span-6 min-w-0 flex flex-col justify-center p-5 sm:p-8 lg:p-9 xl:p-14 border-b lg:border-b-0 lg:border-r border-[#262626] z-10">
                 {/* Top Tag & Intro Badge */}
                 <motion.div
                   initial={{ opacity: 0, y: 12 }}
@@ -48,9 +48,9 @@ export const HeroSection: React.FC = () => {
                   initial={{ opacity: 0.9, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4 }}
-                  className="py-3.5 sm:py-4 px-5 -mx-5 sm:-mx-8 sm:px-8 lg:-mx-12 lg:px-12 xl:-mx-14 xl:px-14 mb-4 border-y border-[#262626] bg-gradient-to-r from-[#181818] via-[#141414] to-transparent"
+                  className="py-3 sm:py-4 px-5 -mx-5 sm:-mx-8 sm:px-8 lg:-mx-9 lg:px-9 xl:-mx-14 xl:px-14 mb-4 border-y border-[#262626] bg-gradient-to-r from-[#181818] via-[#141414] to-transparent"
                 >
-                  <h1 className="text-[2rem] xs:text-4xl sm:text-[2.75rem] lg:text-[3.25rem] xl:text-[3.5rem] tracking-tight leading-[1.08] font-normal text-white">
+                  <h1 className="text-[1.875rem] xs:text-[2.25rem] sm:text-[2.75rem] lg:text-[2.65rem] xl:text-[3.5rem] tracking-tight leading-[1.08] font-normal text-white">
                     <span className="block font-sans font-medium text-white">Turn Ideas Into</span>
                     <span className="block font-serif italic text-white/90 tracking-normal mt-0.5">
                       Digital Precision
@@ -133,7 +133,7 @@ export const HeroSection: React.FC = () => {
               </div>
 
               {/* Right Column: Full Interactive 3D Generative Ink Sculpture Canvas */}
-              <div className="lg:col-span-6 min-w-0 relative h-[280px] xs:h-[310px] sm:h-[370px] md:h-[420px] lg:h-full lg:min-h-[620px] flex flex-col justify-center bg-[#0E0E0E] overflow-hidden">
+              <div className="lg:col-span-6 min-w-0 relative h-[270px] xs:h-[300px] sm:h-[360px] md:h-[400px] lg:h-full lg:min-h-[540px] xl:min-h-[620px] flex flex-col justify-center bg-[#0E0E0E] overflow-hidden">
                 <InkSculpture3D
                   height="100%"
                   framed={false}

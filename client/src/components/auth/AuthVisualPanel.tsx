@@ -31,7 +31,7 @@ export const AuthVisualPanel: React.FC<AuthVisualPanelProps> = ({ mode = 'client
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded text-[11px] font-mono tracking-wider text-[#A1A1AA] bg-[#181818] border border-[#262626]">
           {isAdmin ? (
             <>
-              <ShieldCheck className="w-3.5 h-3.5 text-[#4ADE80]" />
+              <ShieldCheck className="w-3.5 h-3.5 text-[#EEEEEE]" />
               <span className="font-mono text-[#EEEEEE]">ADMIN COMMAND CONSOLE</span>
             </>
           ) : isRegister ? (
@@ -81,92 +81,92 @@ export const AuthVisualPanel: React.FC<AuthVisualPanelProps> = ({ mode = 'client
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className="rounded-2xl bg-[#090D16]/95 border border-white/10 shadow-2xl p-4 font-mono text-xs overflow-hidden"
+          className="rounded bg-[#0B0B0B] border border-[#262626] shadow-2xl p-4 font-mono text-xs overflow-hidden"
         >
           {/* Terminal Titlebar */}
-          <div className="flex items-center justify-between pb-3 mb-3 border-b border-white/8 text-gray-500 text-[11px]">
+          <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#262626] text-[#71717A] text-[11px]">
             <div className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80 inline-block" />
-              <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80 inline-block" />
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80 inline-block" />
-              <span className="ml-2 font-sans font-medium text-gray-400">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#363636] inline-block" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#5D5D5D] inline-block" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#8D8D8D] inline-block" />
+              <span className="ml-2 font-mono font-medium text-[#A1A1AA]">
                 reliable-infotech-cloud :: workspace.config.ts
               </span>
             </div>
-            <div className="flex items-center gap-1 text-[10px] text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-md border border-emerald-500/20 font-sans">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            <div className="flex items-center gap-1.5 text-[10px] text-[#EEEEEE] bg-[#181818] px-2 py-0.5 rounded border border-[#262626] font-mono">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#EEEEEE] animate-pulse" />
               <span>LIVE</span>
             </div>
           </div>
 
           {/* Code Body */}
           <div className="space-y-1.5 text-[11px] leading-relaxed select-none">
-            <p className="text-gray-500">
-              <span className="text-purple-400">import</span> &#123;{' '}
-              <span className="text-cyan-300">defineWorkspace</span> &#125;{' '}
-              <span className="text-purple-400">from</span>{' '}
-              <span className="text-emerald-300">'@reliable-infotech/core'</span>;
+            <p className="text-[#71717A]">
+              <span className="text-[#8D8D8D]">import</span> &#123;{' '}
+              <span className="text-white font-semibold">defineWorkspace</span> &#125;{' '}
+              <span className="text-[#8D8D8D]">from</span>{' '}
+              <span className="text-[#C9C9C9]">&apos;@reliable-infotech/core&apos;</span>;
             </p>
-            <p className="text-purple-400">
-              export default <span className="text-cyan-300">defineWorkspace</span>(&#123;
+            <p className="text-[#8D8D8D]">
+              export default <span className="text-white font-semibold">defineWorkspace</span>(&#123;
             </p>
-            <p className="pl-4 text-gray-400">
-              <span className="text-indigo-300">platform</span>:{' '}
-              <span className="text-emerald-300">'Reliable Info Tech SaaS Portal'</span>,
+            <p className="pl-4 text-[#71717A]">
+              <span className="text-[#A1A1AA]">platform</span>:{' '}
+              <span className="text-[#EEEEEE]">&apos;Reliable Info Tech SaaS Portal&apos;</span>,
             </p>
-            <p className="pl-4 text-gray-400">
-              <span className="text-indigo-300">database</span>:{' '}
-              <span className="text-emerald-300">'MongoDB Atlas'</span>,
+            <p className="pl-4 text-[#71717A]">
+              <span className="text-[#A1A1AA]">database</span>:{' '}
+              <span className="text-[#EEEEEE]">&apos;MongoDB Atlas&apos;</span>,
             </p>
-            <p className="pl-4 text-gray-400">
-              <span className="text-indigo-300">security</span>: &#123;
+            <p className="pl-4 text-[#71717A]">
+              <span className="text-[#A1A1AA]">security</span>: &#123;
             </p>
-            <p className="pl-8 text-gray-400">
-              <span className="text-cyan-300">tokens</span>:{' '}
-              <span className="text-emerald-300">'JWT (HS256 + ES256)'</span>,
+            <p className="pl-8 text-[#71717A]">
+              <span className="text-[#C9C9C9]">tokens</span>:{' '}
+              <span className="text-[#EEEEEE]">&apos;JWT (HS256 + ES256)&apos;</span>,
             </p>
-            <p className="pl-8 text-gray-400">
-              <span className="text-cyan-300">encryption</span>:{' '}
-              <span className="text-emerald-300">'Bcrypt + TLS 1.3'</span>,
+            <p className="pl-8 text-[#71717A]">
+              <span className="text-[#C9C9C9]">encryption</span>:{' '}
+              <span className="text-[#EEEEEE]">&apos;Bcrypt + TLS 1.3&apos;</span>,
             </p>
-            <p className="pl-8 text-gray-400">
-              <span className="text-cyan-300">sessionPolicy</span>:{' '}
-              <span className="text-emerald-300">'HTTP-Only Secure'</span>,
+            <p className="pl-8 text-[#71717A]">
+              <span className="text-[#C9C9C9]">sessionPolicy</span>:{' '}
+              <span className="text-[#EEEEEE]">&apos;HTTP-Only Secure&apos;</span>,
             </p>
-            <p className="pl-4 text-gray-400">&#125;,</p>
-            <p className="pl-4 text-gray-400">
-              <span className="text-indigo-300">status</span>:{' '}
-              <span className="text-emerald-300">'Operational • Verified'</span>,
+            <p className="pl-4 text-[#71717A]">&#125;,</p>
+            <p className="pl-4 text-[#71717A]">
+              <span className="text-[#A1A1AA]">status</span>:{' '}
+              <span className="text-white">&apos;Operational • Verified&apos;</span>,
             </p>
-            <p className="text-purple-400">&#125;);</p>
+            <p className="text-[#8D8D8D]">&#125;);</p>
           </div>
         </motion.div>
       </div>
 
       {/* Bottom Feature Badges & Trust Metrics */}
-      <div className="relative z-10 pt-4 border-t border-white/8 space-y-3">
+      <div className="relative z-10 pt-4 border-t border-[#262626] space-y-3">
         <div className="grid grid-cols-3 gap-2">
-          <div className="p-2.5 rounded-xl bg-white/[0.03] border border-white/5 text-center">
-            <span className="text-sm font-bold text-white block">99.98%</span>
-            <span className="text-[10px] text-gray-400">Platform SLA</span>
+          <div className="p-2.5 rounded bg-[#181818] border border-[#262626] text-center">
+            <span className="text-sm font-bold text-white block font-mono">99.98%</span>
+            <span className="text-[10px] text-[#8D8D8D]">Platform SLA</span>
           </div>
-          <div className="p-2.5 rounded-xl bg-white/[0.03] border border-white/5 text-center">
-            <span className="text-sm font-bold text-cyan-300 block">48 Hours</span>
-            <span className="text-[10px] text-gray-400">First Milestone</span>
+          <div className="p-2.5 rounded bg-[#181818] border border-[#262626] text-center">
+            <span className="text-sm font-bold text-[#EEEEEE] block font-mono">48 Hours</span>
+            <span className="text-[10px] text-[#8D8D8D]">First Milestone</span>
           </div>
-          <div className="p-2.5 rounded-xl bg-white/[0.03] border border-white/5 text-center">
-            <span className="text-sm font-bold text-indigo-300 block">256-Bit</span>
-            <span className="text-[10px] text-gray-400">JWT Encryption</span>
+          <div className="p-2.5 rounded bg-[#181818] border border-[#262626] text-center">
+            <span className="text-sm font-bold text-[#C9C9C9] block font-mono">256-Bit</span>
+            <span className="text-[10px] text-[#8D8D8D]">JWT Encryption</span>
           </div>
         </div>
 
-        <div className="flex items-center justify-between text-[11px] text-gray-400 pt-1">
+        <div className="flex items-center justify-between text-[11px] text-[#8D8D8D] pt-1 font-mono">
           <div className="flex items-center gap-1.5">
-            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+            <CheckCircle2 className="w-3.5 h-3.5 text-[#EEEEEE]" />
             <span>Multi-tenant role authorization</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <CheckCircle2 className="w-3.5 h-3.5 text-indigo-400" />
+            <CheckCircle2 className="w-3.5 h-3.5 text-[#A1A1AA]" />
             <span>MongoDB Atlas synchronized</span>
           </div>
         </div>

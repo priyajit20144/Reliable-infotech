@@ -31,10 +31,10 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({ isOpen, onClose }) =
       />
 
       {/* Drawer content */}
-      <div className="relative w-72 max-w-[85vw] h-full bg-[#0F172A] z-10 shadow-2xl flex flex-col animate-in slide-in-from-left duration-200">
+      <div className="relative w-72 max-w-[85vw] h-full bg-[#121212] z-10 shadow-2xl flex flex-col animate-in slide-in-from-left duration-200 border-r border-[#262626]">
         <button
           onClick={onClose}
-          className="absolute top-4 right-3 p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/10 transition-colors z-20"
+          className="absolute top-4 right-3 p-1.5 rounded text-[#8D8D8D] hover:text-white hover:bg-[#1E1E1E] transition-colors z-20"
           aria-label="Close navigation"
         >
           <X className="w-5 h-5" />

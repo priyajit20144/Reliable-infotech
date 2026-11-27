@@ -234,7 +234,7 @@ function generateSculpture(seed: number): GeometryData {
     const pt = [core[parentIdx * 4], core[parentIdx * 4 + 1], core[parentIdx * 4 + 2]];
     const rand = randomDir();
     const dir = normalize([pt[0] + rand[0] * 0.45, pt[1] + rand[1] * 0.45, pt[2] + rand[2] * 0.45]);
-    const length = 0.14 + rng() * 0.28;
+    const length = 0.1 + rng() * 0.2;
     spikes.set(
       [pt[0], pt[1], pt[2], pt[0] + dir[0] * length, pt[1] + dir[1] * length, pt[2] + dir[2] * length],
       i * 6
@@ -400,11 +400,11 @@ export const InkSculpture3D: React.FC<InkSculpture3DProps> = ({
       const cx = width / 2;
       const cy = heightPx / 2;
       // Reserve explicit vertical HUD bands and side margin so sculpture ribbons never collide with text or box edges
-      const topBottomPad = clamp(heightPx * 0.14, 34 * dpr, 56 * dpr);
-      const sidePad = clamp(width * 0.06, 16 * dpr, 36 * dpr);
+      const topBottomPad = clamp(heightPx * 0.15, 42 * dpr, 64 * dpr);
+      const sidePad = clamp(width * 0.07, 18 * dpr, 40 * dpr);
       const usableW = Math.max(80, width - sidePad * 2);
       const usableH = Math.max(80, heightPx - topBottomPad * 2);
-      const scaleRadius = Math.min(usableW, usableH) * 0.305;
+      const scaleRadius = Math.min(usableW, usableH) * 0.275;
       const focal = 3.4;
       const morphProgress = cubicEase(s.morphT);
       const fromGeo = s.from;
@@ -415,7 +415,7 @@ export const InkSculpture3D: React.FC<InkSculpture3DProps> = ({
           : arrTarget[idx];
 
       // Subtle background grid crosshairs
-      const crossSize = scaleRadius * 1.25;
+      const crossSize = scaleRadius * 1.2;
       const gradH = ctx.createLinearGradient(cx - crossSize, cy, cx + crossSize, cy);
       gradH.addColorStop(0, lerpColor(colors.ink, colors.bg, 1));
       gradH.addColorStop(0.5, lerpColor(colors.ink, colors.bg, 0.45));
@@ -445,7 +445,7 @@ export const InkSculpture3D: React.FC<InkSculpture3DProps> = ({
         ctx.strokeStyle = lerpColorAlpha(colors.ink, colors.bg, 0.2 + 0.7 * ringProgress, s.ring * 0.8);
         ctx.lineWidth = Math.max(1, dpr * (1 + 2 * s.ring));
         ctx.beginPath();
-        ctx.arc(cx, cy, scaleRadius * (0.32 + ringProgress * 1.25), 0, Math.PI * 2);
+        ctx.arc(cx, cy, scaleRadius * (0.3 + ringProgress * 1.15), 0, Math.PI * 2);
         ctx.stroke();
       }
 

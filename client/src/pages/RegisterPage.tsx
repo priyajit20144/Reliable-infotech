@@ -151,40 +151,45 @@ export const RegisterPage: React.FC = () => {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: 'easeOut' }}
-          className="nf-frame relative flex flex-col justify-between bg-[#121212] border border-[#262626] rounded p-6 sm:p-10 shadow-2xl overflow-hidden"
+          className="nf-frame relative flex flex-col justify-between"
         >
           <span className="nf-c nf-c-tl" />
           <span className="nf-c nf-c-tr" />
           <span className="nf-c nf-c-bl" />
           <span className="nf-c nf-c-br" />
+          <div className="bg-[#121212] border border-[#262626] rounded p-6 sm:p-10 shadow-2xl overflow-hidden flex flex-col justify-between h-full">
           <div>
             {/* Brand Logo Header */}
             <div className="flex items-center justify-between mb-5">
               <Link to="/" className="inline-flex items-center gap-2.5 group">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 via-indigo-600 to-purple-600 flex items-center justify-center text-white shadow-glow-primary group-hover:scale-105 transition-transform">
-                  <Code2 className="w-5 h-5" />
+                <div className="w-10 h-10 rounded border border-[#363636] bg-[#181818] p-1.5 flex items-center justify-center group-hover:scale-105 transition-transform">
+                  <img
+                    src="/reliable-symbol.png"
+                    alt="Reliable InfoTech Logo"
+                    className="w-full h-full object-contain"
+                  />
                 </div>
                 <div className="flex flex-col text-left">
-                  <span className="text-xl font-extrabold text-white tracking-tight leading-none">
-                    Reliable Info Tech
+                  <span className="text-lg font-semibold text-white tracking-tight leading-none">
+                    Reliable <span className="font-serif italic font-normal text-[#8D8D8D]">InfoTech</span>
                   </span>
-                  <span className="text-[10px] text-gray-400 font-medium tracking-wider uppercase mt-0.5">
+                  <span className="text-[10px] text-[#71717A] font-mono tracking-wider uppercase mt-1">
                     Client Onboarding
                   </span>
                 </div>
               </Link>
 
-              <span className="text-xs px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-300 border border-indigo-500/20 font-semibold">
+              <span className="text-[11px] font-mono px-3 py-1 rounded bg-[#181818] text-[#EEEEEE] border border-[#262626]">
                 Client Account
               </span>
             </div>
 
             {/* Header Title */}
             <div className="space-y-1.5 mb-6">
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              <h1 className="text-2xl sm:text-3xl font-medium text-white tracking-tight">
                 Create Your Client Workspace
               </h1>
-              <p className="text-xs sm:text-sm text-gray-400 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#8D8D8D] leading-relaxed">
                 Join Reliable Info Tech to commission custom software builds, track sprints, and communicate with lead developers.
               </p>
             </div>
@@ -197,7 +202,7 @@ export const RegisterPage: React.FC = () => {
                   animate={{ opacity: 1, height: 'auto', marginBottom: 20 }}
                   exit={{ opacity: 0, height: 0, marginBottom: 0 }}
                   transition={{ duration: 0.25 }}
-                  className="rounded-xl bg-red-500/10 border border-red-500/25 p-3.5 flex items-start gap-2.5 text-red-300 text-xs"
+                  className="rounded bg-red-500/10 border border-red-500/25 p-3.5 flex items-start gap-2.5 text-red-300 text-xs"
                   role="alert"
                 >
                   <AlertCircle className="w-4 h-4 shrink-0 text-red-400 mt-0.5" />
@@ -212,12 +217,12 @@ export const RegisterPage: React.FC = () => {
               <div className="space-y-1.5">
                 <label
                   htmlFor={nameId}
-                  className="block text-xs font-semibold text-gray-300"
+                  className="block text-xs font-mono text-[#A1A1AA] uppercase tracking-wider"
                 >
-                  Full Name <span className="text-indigo-400">*</span>
+                  Full Name <span className="text-[#EEEEEE]">*</span>
                 </label>
-                <div className="relative rounded-xl">
-                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
+                <div className="relative rounded">
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#71717A]">
                     <User className="w-4 h-4" />
                   </div>
                   <input
@@ -228,7 +233,7 @@ export const RegisterPage: React.FC = () => {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g. Rahul Sharma"
-                    className="w-full bg-[#0B0F19]/90 text-white placeholder-gray-500 text-sm rounded-xl border border-white/10 pl-10 pr-4 py-2.5 transition-all duration-200 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
+                    className="w-full bg-[#181818] text-white placeholder-[#71717A] text-sm rounded border border-[#262626] pl-10 pr-4 py-2.5 transition-colors duration-200 focus:outline-none focus:border-[#EEEEEE] focus:ring-1 focus:ring-[#EEEEEE]/30"
                   />
                 </div>
               </div>
@@ -239,12 +244,12 @@ export const RegisterPage: React.FC = () => {
                 <div className="space-y-1.5">
                   <label
                     htmlFor={emailId}
-                    className="block text-xs font-semibold text-gray-300"
+                    className="block text-xs font-mono text-[#A1A1AA] uppercase tracking-wider"
                   >
-                    Email Address <span className="text-indigo-400">*</span>
+                    Email Address <span className="text-[#EEEEEE]">*</span>
                   </label>
-                  <div className="relative rounded-xl">
-                    <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
+                  <div className="relative rounded">
+                    <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#71717A]">
                       <Mail className="w-4 h-4" />
                     </div>
                     <input
@@ -255,7 +260,7 @@ export const RegisterPage: React.FC = () => {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="rahul@example.com"
-                      className="w-full bg-[#0B0F19]/90 text-white placeholder-gray-500 text-sm rounded-xl border border-white/10 pl-10 pr-4 py-2.5 transition-all duration-200 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
+                      className="w-full bg-[#181818] text-white placeholder-[#71717A] text-sm rounded border border-[#262626] pl-10 pr-4 py-2.5 transition-colors duration-200 focus:outline-none focus:border-[#EEEEEE] focus:ring-1 focus:ring-[#EEEEEE]/30"
                     />
                   </div>
                 </div>
@@ -264,12 +269,12 @@ export const RegisterPage: React.FC = () => {
                 <div className="space-y-1.5">
                   <label
                     htmlFor={phoneId}
-                    className="block text-xs font-semibold text-gray-300"
+                    className="block text-xs font-mono text-[#A1A1AA] uppercase tracking-wider"
                   >
-                    Phone <span className="text-gray-500 text-[10px]">(optional)</span>
+                    Phone <span className="text-[#71717A] text-[10px]">(optional)</span>
                   </label>
-                  <div className="relative rounded-xl">
-                    <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
+                  <div className="relative rounded">
+                    <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#71717A]">
                       <Phone className="w-4 h-4" />
                     </div>
                     <input
@@ -279,7 +284,7 @@ export const RegisterPage: React.FC = () => {
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="+1 (555) 000-0000"
-                      className="w-full bg-[#0B0F19]/90 text-white placeholder-gray-500 text-sm rounded-xl border border-white/10 pl-10 pr-4 py-2.5 transition-all duration-200 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
+                      className="w-full bg-[#181818] text-white placeholder-[#71717A] text-sm rounded border border-[#262626] pl-10 pr-4 py-2.5 transition-colors duration-200 focus:outline-none focus:border-[#EEEEEE] focus:ring-1 focus:ring-[#EEEEEE]/30"
                     />
                   </div>
                 </div>
@@ -291,12 +296,12 @@ export const RegisterPage: React.FC = () => {
                 <div className="space-y-1.5">
                   <label
                     htmlFor={passwordId}
-                    className="block text-xs font-semibold text-gray-300"
+                    className="block text-xs font-mono text-[#A1A1AA] uppercase tracking-wider"
                   >
-                    Password <span className="text-indigo-400">*</span>
+                    Password <span className="text-[#EEEEEE]">*</span>
                   </label>
-                  <div className="relative rounded-xl">
-                    <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
+                  <div className="relative rounded">
+                    <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#71717A]">
                       <Lock className="w-4 h-4" />
                     </div>
                     <input
@@ -307,12 +312,12 @@ export const RegisterPage: React.FC = () => {
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="••••••••••••"
-                      className="w-full bg-[#0B0F19]/90 text-white placeholder-gray-500 text-sm rounded-xl border border-white/10 pl-10 pr-10 py-2.5 transition-all duration-200 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
+                      className="w-full bg-[#181818] text-white placeholder-[#71717A] text-sm rounded border border-[#262626] pl-10 pr-10 py-2.5 transition-colors duration-200 focus:outline-none focus:border-[#EEEEEE] focus:ring-1 focus:ring-[#EEEEEE]/30"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-white transition-colors focus:outline-none"
+                      className="absolute inset-y-0 right-0 pr-3 flex items-center text-[#71717A] hover:text-white transition-colors focus:outline-none"
                       aria-label={showPassword ? 'Hide password' : 'Show password'}
                     >
                       {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -325,9 +330,9 @@ export const RegisterPage: React.FC = () => {
                   <div className="flex items-center justify-between">
                     <label
                       htmlFor={confirmPasswordId}
-                      className="block text-xs font-semibold text-gray-300"
+                      className="block text-xs font-mono text-[#A1A1AA] uppercase tracking-wider"
                     >
-                      Confirm Password <span className="text-indigo-400">*</span>
+                      Confirm <span className="text-[#EEEEEE]">*</span>
                     </label>
                     {passwordsMatch && (
                       <span className="text-[10px] text-emerald-400 font-semibold flex items-center gap-1">
@@ -336,8 +341,8 @@ export const RegisterPage: React.FC = () => {
                       </span>
                     )}
                   </div>
-                  <div className="relative rounded-xl">
-                    <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
+                  <div className="relative rounded">
+                    <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#71717A]">
                       <Lock className="w-4 h-4" />
                     </div>
                     <input
@@ -348,18 +353,18 @@ export const RegisterPage: React.FC = () => {
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
                       placeholder="••••••••••••"
-                      className={`w-full bg-[#0B0F19]/90 text-white placeholder-gray-500 text-sm rounded-xl border pl-10 pr-10 py-2.5 transition-all duration-200 focus:outline-none ${
+                      className={`w-full bg-[#181818] text-white placeholder-[#71717A] text-sm rounded border pl-10 pr-10 py-2.5 transition-colors duration-200 focus:outline-none ${
                         passwordsMismatch
-                          ? 'border-rose-500 focus:ring-2 focus:ring-rose-500/20'
+                          ? 'border-rose-500 focus:ring-1 focus:ring-rose-500/30'
                           : passwordsMatch
-                          ? 'border-emerald-500/60 focus:ring-2 focus:ring-emerald-500/20'
-                          : 'border-white/10 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20'
+                          ? 'border-emerald-500/60 focus:ring-1 focus:ring-emerald-500/30'
+                          : 'border-[#262626] focus:border-[#EEEEEE] focus:ring-1 focus:ring-[#EEEEEE]/30'
                       }`}
                     />
                     <button
                       type="button"
                       onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                      className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-white transition-colors focus:outline-none"
+                      className="absolute inset-y-0 right-0 pr-3 flex items-center text-[#71717A] hover:text-white transition-colors focus:outline-none"
                       aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
                     >
                       {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -370,15 +375,15 @@ export const RegisterPage: React.FC = () => {
 
               {/* Password Strength Indicator */}
               {password.length > 0 && (
-                <div className="space-y-1.5 p-3 rounded-xl bg-white/[0.02] border border-white/5">
-                  <div className="flex items-center justify-between text-[11px]">
-                    <span className="text-gray-400">Password Strength:</span>
+                <div className="space-y-1.5 p-3 rounded bg-[#181818] border border-[#262626]">
+                  <div className="flex items-center justify-between text-[11px] font-mono">
+                    <span className="text-[#8D8D8D]">Password Strength:</span>
                     <span
                       className={`font-semibold ${
                         strength.score >= 75
                           ? 'text-emerald-400'
                           : strength.score >= 50
-                          ? 'text-sky-400'
+                          ? 'text-[#EEEEEE]'
                           : strength.score >= 25
                           ? 'text-amber-400'
                           : 'text-rose-400'
@@ -387,13 +392,13 @@ export const RegisterPage: React.FC = () => {
                       {strength.label}
                     </span>
                   </div>
-                  <div className="w-full h-1.5 bg-gray-800 rounded-full overflow-hidden">
+                  <div className="w-full h-1.5 bg-[#0B0B0B] rounded-full overflow-hidden">
                     <div
-                      className={`h-full ${strength.color} transition-all duration-300 rounded-full`}
+                      className={`h-full ${strength.score === 75 ? 'bg-[#EEEEEE]' : strength.color} transition-all duration-300 rounded-full`}
                       style={{ width: `${strength.score}%` }}
                     />
                   </div>
-                  <p className="text-[10px] text-gray-500">
+                  <p className="text-[10px] text-[#71717A]">
                     Must be at least 8 characters. Add numbers or symbols for higher security.
                   </p>
                 </div>
@@ -403,18 +408,20 @@ export const RegisterPage: React.FC = () => {
               <div className="pt-1">
                 <label
                   htmlFor={termsId}
-                  className="flex items-start gap-2.5 cursor-pointer select-none text-xs text-gray-400 leading-relaxed"
+                  className="flex items-start gap-2.5 cursor-pointer select-none text-xs text-[#8D8D8D] leading-relaxed"
                 >
                   <input
                     id={termsId}
                     type="checkbox"
                     checked={agreeTerms}
                     onChange={(e) => setAgreeTerms(e.target.checked)}
-                    className="w-4 h-4 rounded border-white/10 bg-[#0B0F19] text-indigo-600 focus:ring-indigo-500/30 focus:ring-offset-[#0B0F19] mt-0.5 shrink-0"
+                    className="w-4 h-4 rounded border-[#363636] bg-[#181818] accent-[#EEEEEE] focus:ring-[#EEEEEE]/30 mt-0.5 shrink-0"
                   />
                   <span>
                     I agree to the{' '}
-                    <span className="text-indigo-300 underline underline-offset-2">Terms of Service</span>{' '}
+                    <Link to="/terms" className="text-[#EEEEEE] underline underline-offset-2 hover:text-white">
+                      Terms of Service
+                    </Link>{' '}
                     and acknowledge that public registration creates a protected client workspace.
                   </span>
                 </label>
@@ -426,7 +433,7 @@ export const RegisterPage: React.FC = () => {
                 whileTap={{ scale: 0.98 }}
                 type="submit"
                 disabled={loading}
-                className="w-full py-3.5 px-4 rounded-xl text-[#121212] font-semibold text-sm flex items-center justify-center gap-2 transition-all shadow-glow-primary bg-[#EEEEEE] hover:bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none focus:ring-offset-2 focus:ring-offset-[#0B0F19] disabled:opacity-50 disabled:cursor-not-allowed mt-2"
+                className="w-full py-3.5 px-4 rounded text-[#121212] font-semibold text-sm flex items-center justify-center gap-2 transition-all shadow-sm bg-[#EEEEEE] hover:bg-white focus:ring-2 focus:ring-[#EEEEEE]/40 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed mt-2"
               >
                 {loading ? (
                   <>
@@ -444,14 +451,15 @@ export const RegisterPage: React.FC = () => {
           </div>
 
           {/* Bottom Switch to Login */}
-          <div className="mt-6 pt-4 border-t border-white/8 text-center text-xs text-gray-400">
+          <div className="mt-6 pt-4 border-t border-[#262626] text-center text-xs text-[#8D8D8D]">
             Already have a Reliable Info Tech account?{' '}
             <Link
               to="/login"
-              className="text-indigo-400 hover:text-indigo-300 font-semibold transition-colors underline-offset-4 hover:underline"
+              className="text-[#EEEEEE] hover:text-white font-semibold transition-colors underline-offset-4 hover:underline"
             >
               Sign In to Platform
             </Link>
+          </div>
           </div>
         </motion.div>
 

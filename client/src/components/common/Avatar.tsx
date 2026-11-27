@@ -16,14 +16,14 @@ export interface AvatarProps {
   children?: React.ReactNode;
 }
 
-// Preset modern gradient palettes based on deterministic string hash
+// Preset monochrome obsidian/graphite gradients based on deterministic string hash
 const GRADIENTS = [
-  'from-indigo-500 to-purple-600',
-  'from-blue-500 to-cyan-500',
-  'from-emerald-500 to-teal-600',
-  'from-violet-500 to-pink-500',
-  'from-amber-500 to-rose-500',
-  'from-fuchsia-500 to-indigo-600',
+  'from-[#262626] to-[#121212]',
+  'from-[#363636] to-[#181818]',
+  'from-[#2E2E2E] to-[#141414]',
+  'from-[#3A3A3A] to-[#1C1C1C]',
+  'from-[#242424] to-[#0E0E0E]',
+  'from-[#323232] to-[#161616]',
 ];
 
 function getGradient(name?: string): string {
@@ -94,7 +94,7 @@ const STATUS_COLORS: Record<'online' | 'offline' | 'away' | 'busy', string> = {
   online: 'bg-emerald-500 ring-emerald-950',
   away: 'bg-amber-400 ring-amber-950',
   busy: 'bg-rose-500 ring-rose-950',
-  offline: 'bg-slate-500 ring-slate-950',
+  offline: 'bg-[#5D5D5D] ring-[#121212]',
 };
 
 export const Avatar: React.FC<AvatarProps> = ({

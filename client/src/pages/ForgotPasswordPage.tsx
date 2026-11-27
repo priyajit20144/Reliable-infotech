@@ -323,11 +323,11 @@ export const ForgotPasswordPage: React.FC = () => {
                   <img
                     src="/reliable-symbol.png"
                     alt="Reliable Info Tech Emblem"
-                    className="h-9 w-auto object-contain drop-shadow-[0_0_12px_rgba(0,210,255,0.6)] group-hover:scale-105 transition-transform"
+                    className="h-9 w-auto object-contain drop-shadow-[0_0_10px_rgba(255,255,255,0.2)] group-hover:scale-105 transition-transform"
                   />
                   <div className="flex flex-col text-left">
                     <span className="text-lg font-bold text-white tracking-tight leading-none">
-                      Reliable Info Tech
+                      Reliable <span className="font-serif italic font-normal text-[#8D8D8D]">InfoTech</span>
                     </span>
                     <span className="text-[10px] text-[#71717A] font-mono uppercase tracking-wider mt-1">
                       Identity Recovery
