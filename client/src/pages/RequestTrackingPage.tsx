@@ -154,7 +154,7 @@ export const RequestTrackingPage: React.FC = () => {
     return (
       <div className="text-center py-20">
         <h2 className="text-xl font-bold text-white">Request Not Found</h2>
-        <Link to="/dashboard/requests" className="text-xs text-indigo-400 mt-2 inline-block">
+        <Link to="/dashboard/requests" className="text-xs font-mono text-[#EEEEEE] hover:underline mt-2 inline-block">
           Return to My Requests
         </Link>
       </div>
@@ -168,7 +168,7 @@ export const RequestTrackingPage: React.FC = () => {
       {/* Top back navigation */}
       <Link
         to="/dashboard/requests"
-        className="inline-flex items-center gap-2 text-xs font-semibold text-gray-400 hover:text-white transition-colors"
+        className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-[#8D8D8D] hover:text-white transition-colors"
       >
         <ArrowLeft className="w-4 h-4" />
         <span>Back to All Requests</span>

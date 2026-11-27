@@ -235,7 +235,7 @@ export const CustomRequestPage: React.FC = () => {
 
             {/* Step 1: Contact & Business Information */}
             <Card brackets={true} className="space-y-4">
-              <h3 className="text-base font-bold text-white border-b border-white/8 pb-3">
+              <h3 className="text-base font-medium text-white border-b border-[#262626] pb-3">
                 1. Client & Organization Details
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -271,13 +271,13 @@ export const CustomRequestPage: React.FC = () => {
 
             {/* Step 2: Website Specifications */}
             <Card brackets={true} className="space-y-5">
-              <h3 className="text-base font-bold text-white border-b border-white/8 pb-3">
+              <h3 className="text-base font-medium text-white border-b border-[#262626] pb-3">
                 2. Project Scope & Architecture
               </h3>
 
               {/* Website Type Selector */}
               <div>
-                <label className="block text-xs font-medium text-gray-300 mb-2">
+                <label className="block text-xs font-mono text-[#A1A1AA] mb-2">
                   Select Website Archetype *
                 </label>
                 <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 gap-2.5">
@@ -286,10 +286,10 @@ export const CustomRequestPage: React.FC = () => {
                       type="button"
                       key={type}
                       onClick={() => setWebsiteType(type)}
-                      className={`p-3 rounded-xl text-xs font-semibold text-left transition-all border ${
+                      className={`p-3 rounded text-xs font-semibold text-left transition-all border ${
                         websiteType === type
                           ? 'bg-[#EEEEEE] text-[#121212] border-[#EEEEEE] shadow-sm'
-                          : 'bg-white/[0.02] text-gray-400 hover:text-white border-white/8 hover:bg-white/[0.05]'
+                          : 'bg-[#121212] text-[#8D8D8D] hover:text-white border-[#262626] hover:bg-[#1E1E1E]'
                       }`}
                     >
                       {type}
@@ -310,7 +310,7 @@ export const CustomRequestPage: React.FC = () => {
 
               {/* Feature Tags List */}
               <div>
-                <label className="block text-xs font-medium text-gray-300 mb-1.5">
+                <label className="block text-xs font-mono text-[#A1A1AA] mb-1.5">
                   Key Functional Features
                 </label>
                 <div className="flex gap-2">
@@ -333,13 +333,13 @@ export const CustomRequestPage: React.FC = () => {
                   {features.map((feat) => (
                     <span
                       key={feat}
-                      className="inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-lg bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 font-medium"
+                      className="inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded bg-[#121212] text-[#EEEEEE] border border-[#363636] font-mono font-medium"
                     >
                       <span>{feat}</span>
                       <button
                         type="button"
                         onClick={() => handleRemoveFeature(feat)}
-                        className="hover:text-red-400"
+                        className="text-[#8D8D8D] hover:text-red-400"
                       >
                         <X className="w-3 h-3" />
                       </button>
@@ -351,7 +351,7 @@ export const CustomRequestPage: React.FC = () => {
 
             {/* Step 3: Budget, Timeline & Attachments */}
             <Card brackets={true} className="space-y-5">
-              <h3 className="text-base font-bold text-white border-b border-white/8 pb-3">
+              <h3 className="text-base font-medium text-white border-b border-[#262626] pb-3">
                 3. Budget, Timeline & References
               </h3>
 
@@ -379,13 +379,13 @@ export const CustomRequestPage: React.FC = () => {
                   onChange={(e) => setDeadline(e.target.value)}
                 />
                 <div>
-                  <label className="block text-xs font-medium text-gray-300 mb-1.5">
+                  <label className="block text-xs font-mono text-[#A1A1AA] mb-1.5">
                     Preferred Contact Channel
                   </label>
                   <select
                     value={contactMethod}
                     onChange={(e) => setContactMethod(e.target.value as any)}
-                    className="w-full bg-[#111827]/80 text-white text-sm rounded-xl border border-white/10 px-3.5 py-2.5 focus:outline-none focus:border-indigo-500"
+                    className="w-full bg-[#181818] text-[#EEEEEE] text-sm rounded border border-[#262626] px-3.5 py-2.5 focus:outline-none focus:border-[#EEEEEE]"
                   >
                     <option value="EMAIL">Email</option>
                     <option value="PHONE">Phone Call</option>
@@ -396,7 +396,7 @@ export const CustomRequestPage: React.FC = () => {
 
               {/* Reference URLs */}
               <div>
-                <label className="block text-xs font-medium text-gray-300 mb-1.5">
+                <label className="block text-xs font-mono text-[#A1A1AA] mb-1.5">
                   Reference Websites / Design Inspiration
                 </label>
                 <div className="flex gap-2">
@@ -419,13 +419,13 @@ export const CustomRequestPage: React.FC = () => {
                   {refUrls.map((url) => (
                     <span
                       key={url}
-                      className="inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-lg bg-white/5 text-gray-300 border border-white/10"
+                      className="inline-flex items-center gap-1.5 text-xs font-mono px-2.5 py-1 rounded bg-[#121212] text-[#C9C9C9] border border-[#262626]"
                     >
                       <span>{url}</span>
                       <button
                         type="button"
                         onClick={() => setRefUrls(refUrls.filter((u) => u !== url))}
-                        className="hover:text-red-400"
+                        className="text-[#8D8D8D] hover:text-red-400"
                       >
                         <X className="w-3 h-3" />
                       </button>
@@ -436,15 +436,15 @@ export const CustomRequestPage: React.FC = () => {
 
               {/* File Attachment Upload */}
               <div>
-                <label className="block text-xs font-medium text-gray-300 mb-2">
+                <label className="block text-xs font-mono text-[#A1A1AA] mb-2">
                   Upload Requirements Document / Wireframes (PDF, PNG, ZIP)
                 </label>
-                <label className="border-2 border-dashed border-white/15 hover:border-indigo-500/40 rounded-2xl p-6 flex flex-col items-center justify-center cursor-pointer transition-colors bg-white/[0.01]">
-                  <UploadCloud className="w-8 h-8 text-indigo-400 mb-2" />
+                <label className="border-2 border-dashed border-[#363636] hover:border-[#EEEEEE]/60 rounded p-6 flex flex-col items-center justify-center cursor-pointer transition-colors bg-[#121212]">
+                  <UploadCloud className="w-8 h-8 text-[#EEEEEE] mb-2" />
                   <span className="text-xs font-semibold text-white">
                     {uploadingFile ? 'Uploading file to storage...' : 'Click or drop files here'}
                   </span>
-                  <span className="text-[11px] text-gray-400 mt-0.5">
+                  <span className="text-[11px] font-mono text-[#71717A] mt-0.5">
                     Maximum file size 10MB
                   </span>
                   <input
@@ -459,7 +459,7 @@ export const CustomRequestPage: React.FC = () => {
                     {attachments.map((att, i) => (
                       <div
                         key={i}
-                        className="flex items-center justify-between p-2 rounded-lg bg-white/5 text-xs text-indigo-300"
+                        className="flex items-center justify-between p-2 rounded bg-[#121212] border border-[#262626] text-xs font-mono text-[#EEEEEE]"
                       >
                         <div className="flex items-center gap-2">
                           <FileText className="w-4 h-4" />
@@ -468,7 +468,7 @@ export const CustomRequestPage: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => setAttachments(attachments.filter((_, idx) => idx !== i))}
-                          className="hover:text-red-400"
+                          className="text-[#8D8D8D] hover:text-red-400"
                         >
                           <X className="w-3.5 h-3.5" />
                         </button>

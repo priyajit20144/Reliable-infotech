@@ -112,37 +112,37 @@ export const AdminRecentRequestsTable: React.FC<AdminRecentRequestsTableProps> =
     switch (status) {
       case 'Under Review':
         return (
-          <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-blue-950/90 text-blue-400 border border-blue-800/80 inline-block whitespace-nowrap">
+          <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#222222] text-[#EEEEEE] border border-[#363636] inline-block whitespace-nowrap">
             Under Review
           </span>
         );
       case 'New':
         return (
-          <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sky-950/90 text-sky-400 border border-sky-800/80 inline-block whitespace-nowrap">
+          <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#EEEEEE] text-[#121212] border border-white inline-block whitespace-nowrap">
             New
           </span>
         );
       case 'Requirements':
         return (
-          <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-950/90 text-amber-400 border border-amber-800/80 inline-block whitespace-nowrap">
+          <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#1E1E1E] text-[#D4D4D8] border border-[#363636] inline-block whitespace-nowrap">
             Requirements
           </span>
         );
       case 'Quoted':
         return (
-          <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-950/90 text-emerald-400 border border-emerald-800/80 inline-block whitespace-nowrap">
+          <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#262626] text-white border border-[#52525B] inline-block whitespace-nowrap">
             Quoted
           </span>
         );
       case 'In Development':
         return (
-          <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-purple-950/90 text-purple-400 border border-purple-800/80 inline-block whitespace-nowrap">
+          <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#181818] text-[#EEEEEE] border border-[#444444] inline-block whitespace-nowrap">
             In Development
           </span>
         );
       default:
         return (
-          <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-300 border border-slate-700 inline-block whitespace-nowrap">
+          <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#181818] text-[#C9C9C9] border border-[#262626] inline-block whitespace-nowrap">
             {status}
           </span>
         );
@@ -155,20 +155,20 @@ export const AdminRecentRequestsTable: React.FC<AdminRecentRequestsTableProps> =
       case 'High':
       case 'Urgent':
         return (
-          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-red-950/80 text-red-400 border border-red-800/60 inline-block">
+          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#EEEEEE] text-[#121212] border border-white inline-block">
             High
           </span>
         );
       case 'Medium':
         return (
-          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-950/80 text-amber-400 border border-amber-800/60 inline-block">
+          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#262626] text-[#D4D4D8] border border-[#363636] inline-block">
             Medium
           </span>
         );
       case 'Low':
       default:
         return (
-          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-800/80 text-slate-400 border border-slate-700/60 inline-block">
+          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#181818] text-[#8D8D8D] border border-[#262626] inline-block">
             Low
           </span>
         );
@@ -205,11 +205,11 @@ export const AdminRecentRequestsTable: React.FC<AdminRecentRequestsTableProps> =
       {/* Empty State or Table Content */}
       {displayRows.length === 0 ? (
         <div className="py-10 px-4 text-center flex flex-col items-center justify-center">
-          <div className="w-12 h-12 rounded-2xl bg-slate-800/60 border border-slate-700/60 flex items-center justify-center text-slate-400 mb-2.5">
-            <Layers className="w-5 h-5 text-blue-400" />
+          <div className="w-12 h-12 rounded-xl bg-[#181818] border border-[#262626] flex items-center justify-center text-[#A1A1AA] mb-2.5">
+            <Layers className="w-5 h-5 text-[#EEEEEE]" />
           </div>
           <p className="text-xs font-bold text-white">No Client Requests</p>
-          <p className="text-[11px] text-slate-400 mt-1 max-w-[240px]">
+          <p className="text-[11px] text-[#8D8D8D] mt-1 max-w-[240px]">
             No recent inquiries found. Incoming project inquiries will automatically appear here.
           </p>
         </div>
@@ -220,10 +220,10 @@ export const AdminRecentRequestsTable: React.FC<AdminRecentRequestsTableProps> =
             {displayRows.map((row) => (
               <div
                 key={row.id}
-                className="p-3.5 rounded-xl bg-slate-800/30 border border-slate-800 hover:border-slate-700 transition-colors"
+                className="p-3.5 rounded-xl bg-[#181818] border border-[#262626] hover:border-[#363636] transition-colors"
               >
                 <div className="flex items-center justify-between gap-2 mb-2">
-                  <span className="font-mono text-xs font-semibold text-slate-300">
+                  <span className="font-mono text-xs font-semibold text-[#C9C9C9]">
                     {row.id}
                   </span>
                   <div className="flex items-center gap-1.5">
@@ -235,14 +235,14 @@ export const AdminRecentRequestsTable: React.FC<AdminRecentRequestsTableProps> =
                 <div className="flex items-center justify-between gap-2">
                   <div className="min-w-0 flex-1">
                     <p className="text-xs font-bold text-white truncate">{row.type}</p>
-                    <p className="text-[11px] text-slate-400 mt-0.5 truncate">
-                      {row.client} · <span className="text-slate-400">{row.date}</span>
+                    <p className="text-[11px] text-[#A1A1AA] mt-0.5 truncate">
+                      {row.client} · <span className="text-[#8D8D8D]">{row.date}</span>
                     </p>
                   </div>
 
                   <button
                     onClick={() => onViewRequest(row)}
-                    className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-blue-600 text-slate-200 hover:text-white text-xs font-semibold border border-slate-700 hover:border-blue-500 transition-all shadow-sm shrink-0"
+                    className="px-3 py-1.5 rounded-lg bg-[#222222] hover:bg-[#EEEEEE] text-[#EEEEEE] hover:text-[#121212] text-xs font-semibold border border-[#363636] hover:border-white transition-all shadow-sm shrink-0"
                   >
                     View
                   </button>
@@ -252,10 +252,10 @@ export const AdminRecentRequestsTable: React.FC<AdminRecentRequestsTableProps> =
           </div>
 
           {/* Desktop / Tablet Responsive Table (hidden sm:block) */}
-          <div className="hidden sm:block overflow-x-auto -mx-4 sm:-mx-5 px-4 sm:px-5 pt-2 pb-1 scrollbar-thin scrollbar-thumb-slate-800">
+          <div className="hidden sm:block overflow-x-auto -mx-4 sm:-mx-5 px-4 sm:px-5 pt-2 pb-1 scrollbar-thin scrollbar-thumb-[#262626]">
             <table className="w-full text-left border-collapse min-w-[660px]">
           <thead>
-            <tr className="border-b border-slate-800/60 text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+            <tr className="border-b border-[#262626] text-[11px] font-semibold text-[#8D8D8D] uppercase tracking-wider">
               <th className="py-2.5 pr-3">ID</th>
               <th className="py-2.5 px-3">Type</th>
               <th className="py-2.5 px-3">Client</th>
@@ -265,14 +265,14 @@ export const AdminRecentRequestsTable: React.FC<AdminRecentRequestsTableProps> =
               <th className="py-2.5 pl-3 text-right">Action</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-800/40 text-xs">
+          <tbody className="divide-y divide-[#262626]/70 text-xs">
             {displayRows.map((row) => (
               <tr
                 key={row.id}
-                className="hover:bg-slate-800/30 transition-colors group"
+                className="hover:bg-[#181818] transition-colors group"
               >
                 {/* ID */}
-                <td className="py-3 pr-3 font-mono font-medium text-slate-300">
+                <td className="py-3 pr-3 font-mono font-medium text-[#C9C9C9]">
                   {row.id}
                 </td>
 
@@ -282,7 +282,7 @@ export const AdminRecentRequestsTable: React.FC<AdminRecentRequestsTableProps> =
                 </td>
 
                 {/* Client */}
-                <td className="py-3 px-3 text-slate-300 truncate max-w-[130px]">
+                <td className="py-3 px-3 text-[#C9C9C9] truncate max-w-[130px]">
                   {row.client}
                 </td>
 
@@ -297,7 +297,7 @@ export const AdminRecentRequestsTable: React.FC<AdminRecentRequestsTableProps> =
                 </td>
 
                 {/* Date */}
-                <td className="py-3 px-3 text-slate-400 font-normal whitespace-nowrap">
+                <td className="py-3 px-3 text-[#A1A1AA] font-normal whitespace-nowrap">
                   {row.date}
                 </td>
 
@@ -305,7 +305,7 @@ export const AdminRecentRequestsTable: React.FC<AdminRecentRequestsTableProps> =
                 <td className="py-3 pl-3 text-right">
                   <button
                     onClick={() => onViewRequest(row)}
-                    className="px-3 py-1 rounded-lg bg-slate-800/80 hover:bg-blue-600 hover:text-white text-slate-300 text-xs font-semibold border border-slate-700/80 hover:border-blue-500 transition-all shadow-sm"
+                    className="px-3 py-1 rounded-lg bg-[#181818] hover:bg-[#EEEEEE] hover:text-[#121212] text-[#EEEEEE] text-xs font-semibold border border-[#363636] hover:border-white transition-all shadow-sm"
                   >
                     View
                   </button>

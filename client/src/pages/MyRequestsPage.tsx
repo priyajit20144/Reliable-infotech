@@ -137,19 +137,19 @@ export const MyRequestsPage: React.FC = () => {
   return (
     <div className="space-y-6 max-w-7xl mx-auto w-full min-w-0">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-white/8">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#262626]">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-2xl font-extrabold text-white">
+            <h1 className="text-2xl font-medium text-white">
               {isTeamMember && scope === 'all'
                 ? 'All Client Website Requests'
                 : 'My Website Requests'}
             </h1>
             {isTeamMember && (
-              <Badge variant="purple" size="sm">Admin Enabled</Badge>
+              <Badge variant="gray" size="sm">Admin Enabled</Badge>
             )}
           </div>
-          <p className="text-xs text-gray-400 mt-1">
+          <p className="text-xs text-[#8D8D8D] mt-1 font-mono">
             {isTeamMember && scope === 'all'
               ? 'Reviewing all incoming website builds from client submissions across the platform'
               : 'Track sprint progression, quotation milestones, and development status'}
@@ -162,7 +162,7 @@ export const MyRequestsPage: React.FC = () => {
               <Button
                 variant="secondary"
                 size="md"
-                icon={<ShieldCheck className="w-4 h-4 text-amber-400" />}
+                icon={<ShieldCheck className="w-4 h-4 text-[#EEEEEE]" />}
               >
                 <span>Admin Console</span>
               </Button>

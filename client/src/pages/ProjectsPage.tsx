@@ -91,12 +91,7 @@ export const ProjectsPage: React.FC = () => {
       const res = await projectService.getProjects();
       if (res.success && Array.isArray(res.data) && res.data.length > 0) {
         const mapped: CatalogProject[] = res.data.map((p, idx) => {
-          const cat = (p.category || '').toLowerCase();
-          let badgeColor = 'bg-indigo-500/20 text-indigo-300 border-indigo-500/30';
-          if (cat.includes('cloud') || cat.includes('devops')) badgeColor = 'bg-cyan-500/20 text-cyan-300 border-cyan-500/30';
-          else if (cat.includes('fintech') || cat.includes('pay')) badgeColor = 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30';
-          else if (cat.includes('ai') || cat.includes('intel')) badgeColor = 'bg-purple-500/20 text-purple-300 border-purple-500/30';
-          else if (cat.includes('commerce') || cat.includes('retail')) badgeColor = 'bg-amber-500/20 text-amber-300 border-amber-500/30';
+          const badgeColor = 'bg-[#121212] text-[#C9C9C9] border-[#363636]';
 
           return {
             id: p._id,
@@ -278,7 +273,7 @@ export const ProjectsPage: React.FC = () => {
   }, [selectedCategory, selectedTechs, selectedTypes, searchQuery, sortBy]);
 
   return (
-    <div className="min-h-screen bg-[#0B0F19] text-[#F8FAFC]">
+    <div className="min-h-screen bg-[#0B0B0B] text-[#EEEEEE]">
       <PublicNavbar />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12 space-y-10">
@@ -355,50 +350,50 @@ export const ProjectsPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Right Column: 3D Laptop, Smartphone & Floating Badges */}
+            {/* Right Column: Monochrome Laptop, Smartphone & Floating Badges */}
             <div className="lg:col-span-5 relative flex items-center justify-center">
               <div className="relative w-full max-w-[380px] h-[240px] flex items-center justify-center">
                 
                 {/* Floating "Build Something Amazing" Pill */}
                 <div className="absolute top-2 left-2 z-20 animate-float">
-                  <div className="px-3 py-1.5 rounded-full bg-[#0F172A]/90 border border-indigo-500/40 text-[10px] font-bold text-indigo-300 shadow-lg backdrop-blur-md">
+                  <div className="px-3 py-1.5 rounded bg-[#181818] border border-[#363636] text-[10px] font-mono font-bold text-[#EEEEEE] shadow-lg">
                     <span>Build Something Amazing</span>
                   </div>
                 </div>
 
                 {/* Floating "</>" Code Badge */}
                 <div className="absolute top-8 right-2 z-20 animate-float-delayed">
-                  <div className="p-2.5 rounded-xl bg-[#0F172A]/90 border border-cyan-500/40 text-cyan-400 shadow-lg backdrop-blur-md">
+                  <div className="p-2.5 rounded bg-[#181818] border border-[#363636] text-[#EEEEEE] shadow-lg">
                     <Code2 className="w-4 h-4" />
                   </div>
                 </div>
 
                 {/* 3D Laptop Mockup */}
                 <div className="relative z-10 w-[240px] sm:w-[280px]">
-                  <div className="rounded-t-xl bg-[#090D16] border-2 border-slate-700 p-1.5 shadow-2xl">
-                    <div className="rounded-lg bg-[#070A12] p-2 font-mono text-[8px] text-gray-300 space-y-1">
-                      <div className="flex items-center gap-1 pb-1 border-b border-white/10 text-gray-400">
-                        <span className="w-1.5 h-1.5 rounded-full bg-red-400" />
-                        <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                        <span className="ml-1 text-[7px]">App.tsx</span>
+                  <div className="rounded-t-xl bg-[#181818] border-2 border-[#363636] p-1.5 shadow-2xl">
+                    <div className="rounded bg-[#0B0B0B] p-2 font-mono text-[8px] text-[#C9C9C9] space-y-1">
+                      <div className="flex items-center gap-1 pb-1 border-b border-[#262626] text-[#71717A]">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#363636]" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#5D5D5D]" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#8D8D8D]" />
+                        <span className="ml-1 text-[7px] text-[#A1A1AA]">App.tsx</span>
                       </div>
-                      <p className="text-cyan-400">const reliableInfoTech = () =&gt; &#123;</p>
-                      <p className="text-purple-400 pl-2">return &lt;Project /&gt;;</p>
-                      <p className="text-cyan-400">&#125;;</p>
+                      <p className="text-white">const reliableInfoTech = () =&gt; &#123;</p>
+                      <p className="text-[#A1A1AA] pl-2">return &lt;Project /&gt;;</p>
+                      <p className="text-white">&#125;;</p>
                     </div>
                   </div>
-                  <div className="h-2.5 bg-slate-700 rounded-b-md shadow-lg" />
+                  <div className="h-2.5 bg-[#262626] rounded-b-md shadow-lg" />
                 </div>
 
                 {/* Smartphone Mockup */}
-                <div className="absolute right-0 sm:-right-2 bottom-2 z-20 w-16 h-32 rounded-xl bg-[#0A0E17] border-2 border-slate-600 p-1 shadow-2xl animate-float-slow">
-                  <div className="w-full h-full rounded-lg bg-[#0B0F19] p-1 flex flex-col justify-between">
-                    <div className="w-5 h-1 rounded-full bg-slate-800 mx-auto" />
+                <div className="absolute right-0 sm:-right-2 bottom-2 z-20 w-16 h-32 rounded-xl bg-[#181818] border-2 border-[#363636] p-1 shadow-2xl animate-float-slow">
+                  <div className="w-full h-full rounded bg-[#0B0B0B] p-1 flex flex-col justify-between">
+                    <div className="w-5 h-1 rounded-full bg-[#262626] mx-auto" />
                     <div className="space-y-1">
-                      <div className="h-1.5 bg-cyan-500/40 rounded" />
-                      <div className="h-1.5 bg-indigo-500/40 rounded" />
-                      <div className="h-1.5 bg-purple-500/40 rounded" />
+                      <div className="h-1.5 bg-white/30 rounded" />
+                      <div className="h-1.5 bg-white/20 rounded" />
+                      <div className="h-1.5 bg-white/15 rounded" />
                     </div>
                     <div className="w-5 h-0.5 rounded-full bg-white/20 mx-auto" />
                   </div>
@@ -414,17 +409,17 @@ export const ProjectsPage: React.FC = () => {
         {/* ========================================================================= */}
         <div className="lg:hidden space-y-3">
           {/* Top Bar: Filter Drawer Trigger + Active Badges + Results Count */}
-          <div className="flex items-center justify-between p-2.5 sm:p-3 rounded-2xl bg-gradient-to-r from-[#0F172A]/95 via-[#0B1222]/90 to-[#0F172A]/95 border border-white/10 backdrop-blur-xl shadow-lg">
+          <div className="flex items-center justify-between p-2.5 sm:p-3 rounded bg-[#121212] border border-[#262626] shadow-lg">
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={() => setMobileFilterOpen(true)}
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-gradient-to-r from-indigo-600 via-indigo-500 to-purple-600 text-white text-xs font-bold shadow-[0_0_15px_rgba(99,102,241,0.4)] hover:brightness-110 active:scale-95 transition-all cursor-pointer"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded bg-[#EEEEEE] hover:bg-white text-[#121212] text-xs font-bold shadow-sm active:scale-95 transition-all cursor-pointer"
               >
                 <Filter className="w-3.5 h-3.5" />
                 <span>Filters</span>
                 {activeFiltersCount > 0 && (
-                  <span className="px-1.5 py-0.5 rounded-full bg-white/20 text-white text-[10px] font-mono font-bold animate-pulse">
+                  <span className="px-1.5 py-0.5 rounded-full bg-[#121212] text-[#EEEEEE] text-[10px] font-mono font-bold">
                     {activeFiltersCount}
                   </span>
                 )}
@@ -434,16 +429,16 @@ export const ProjectsPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleClearFilters}
-                  className="text-[11px] font-semibold text-gray-400 hover:text-white flex items-center gap-1 transition-colors px-2 py-1 rounded-lg hover:bg-white/5 cursor-pointer"
+                  className="text-[11px] font-mono font-semibold text-[#8D8D8D] hover:text-white flex items-center gap-1 transition-colors px-2 py-1 rounded hover:bg-[#181818] cursor-pointer"
                   title="Clear all filters"
                 >
-                  <RotateCcw className="w-3 h-3 text-indigo-400" />
+                  <RotateCcw className="w-3 h-3 text-[#EEEEEE]" />
                   <span>Clear</span>
                 </button>
               )}
             </div>
 
-            <span className="text-[11px] text-gray-400 font-mono bg-white/5 px-2.5 py-1 rounded-lg border border-white/5">
+            <span className="text-[11px] text-[#A1A1AA] font-mono bg-[#181818] px-2.5 py-1 rounded border border-[#262626]">
               {filteredProjects.length} results
             </span>
           </div>
@@ -459,17 +454,17 @@ export const ProjectsPage: React.FC = () => {
                     key={cat.label}
                     type="button"
                     onClick={() => setSelectedCategory(cat.label)}
-                    className={`shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all duration-200 active:scale-95 cursor-pointer ${
+                    className={`shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-semibold whitespace-nowrap transition-all duration-200 active:scale-95 cursor-pointer ${
                       isSelected
-                        ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-[0_0_15px_rgba(99,102,241,0.4)] border border-indigo-400/40'
-                        : 'bg-white/5 text-gray-400 hover:text-white hover:bg-white/10 border border-white/5'
+                        ? 'bg-[#EEEEEE] text-[#121212] border border-[#EEEEEE]'
+                        : 'bg-[#181818] text-[#8D8D8D] hover:text-white hover:bg-[#1E1E1E] border border-[#262626]'
                     }`}
                   >
                     <Icon className="w-3.5 h-3.5 shrink-0" />
                     <span>{cat.label}</span>
                     <span
-                      className={`text-[10px] font-mono px-1.5 py-0.5 rounded-full ${
-                        isSelected ? 'bg-white/20 text-white' : 'bg-white/5 text-gray-400'
+                      className={`text-[10px] font-mono px-1.5 py-0.5 rounded ${
+                        isSelected ? 'bg-[#121212]/15 text-[#121212]' : 'bg-[#121212] text-[#8D8D8D]'
                       }`}
                     >
                       {cat.count}
@@ -515,18 +510,18 @@ export const ProjectsPage: React.FC = () => {
               
               {/* Wide Search Bar */}
               <div className="relative flex-1">
-                <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Search className="w-4 h-4 text-[#71717A] absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search projects..."
-                  className="w-full bg-[#111827]/90 text-white text-xs sm:text-sm rounded-xl border border-white/10 pl-9 pr-8 py-2.5 focus:outline-none focus:border-indigo-500 transition-colors"
+                  className="w-full bg-[#181818] text-white placeholder-[#71717A] text-xs sm:text-sm rounded border border-[#262626] pl-9 pr-8 py-2.5 focus:outline-none focus:border-[#EEEEEE] transition-colors"
                 />
                 {searchQuery && (
                   <button
                     onClick={() => setSearchQuery('')}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#8D8D8D] hover:text-white"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
@@ -536,29 +531,29 @@ export const ProjectsPage: React.FC = () => {
               {/* Sorting & View Toggle */}
               <div className="flex items-center gap-2.5 self-end sm:self-auto">
                 {/* Sort By Dropdown */}
-                <div className="flex items-center gap-1.5 text-xs text-gray-400 bg-[#111827] border border-white/10 rounded-xl px-3 py-1.5">
-                  <span className="hidden sm:inline">Sort by:</span>
+                <div className="flex items-center gap-1.5 text-xs text-[#A1A1AA] bg-[#181818] border border-[#262626] rounded px-3 py-1.5">
+                  <span className="hidden sm:inline font-mono">Sort:</span>
                   <select
                     value={sortBy}
                     onChange={(e) => setSortBy(e.target.value as any)}
                     className="bg-transparent text-white text-xs focus:outline-none cursor-pointer"
                   >
-                    <option value="newest" className="bg-[#111827] text-white">Newest First</option>
-                    <option value="oldest" className="bg-[#111827] text-white">Oldest First</option>
-                    <option value="popular" className="bg-[#111827] text-white">Most Popular</option>
-                    <option value="rating" className="bg-[#111827] text-white">Highest Rated</option>
+                    <option value="newest" className="bg-[#181818] text-white">Newest First</option>
+                    <option value="oldest" className="bg-[#181818] text-white">Oldest First</option>
+                    <option value="popular" className="bg-[#181818] text-white">Most Popular</option>
+                    <option value="rating" className="bg-[#181818] text-white">Highest Rated</option>
                   </select>
                 </div>
 
                 {/* View Mode Toggle: Grid vs List */}
-                <div className="flex items-center p-1 rounded-xl bg-[#111827] border border-white/10">
+                <div className="flex items-center p-1 rounded bg-[#181818] border border-[#262626]">
                   <button
                     type="button"
                     onClick={() => setViewMode('grid')}
-                    className={`p-1.5 rounded-lg transition-colors ${
+                    className={`p-1.5 rounded transition-colors ${
                       viewMode === 'grid'
                         ? 'bg-[#EEEEEE] text-[#121212] shadow-sm'
-                        : 'text-gray-400 hover:text-white'
+                        : 'text-[#8D8D8D] hover:text-white'
                     }`}
                     title="Grid View"
                   >
@@ -567,10 +562,10 @@ export const ProjectsPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setViewMode('list')}
-                    className={`p-1.5 rounded-lg transition-colors ${
+                    className={`p-1.5 rounded transition-colors ${
                       viewMode === 'list'
                         ? 'bg-[#EEEEEE] text-[#121212] shadow-sm'
-                        : 'text-gray-400 hover:text-white'
+                        : 'text-[#8D8D8D] hover:text-white'
                     }`}
                     title="List View"
                   >
@@ -581,15 +576,15 @@ export const ProjectsPage: React.FC = () => {
 
             </div>
 
-            {/* Active Filters Pill Bar (Interactive & Removable Badges) */}
+            {/* Active Filters Pill Bar */}
             {activeFiltersCount > 0 && (
-              <div className="flex flex-wrap items-center gap-2 p-2.5 rounded-2xl bg-white/[0.03] border border-white/10 animate-in fade-in duration-200">
-                <span className="text-[11px] font-bold text-gray-400 uppercase tracking-wider pl-1">
+              <div className="flex flex-wrap items-center gap-2 p-2.5 rounded bg-[#121212] border border-[#262626] animate-in fade-in duration-200">
+                <span className="text-[11px] font-mono font-bold text-[#8D8D8D] uppercase tracking-wider pl-1">
                   Active:
                 </span>
 
                 {selectedCategory !== 'All Projects' && (
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 animate-in zoom-in-95 duration-150">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-mono font-semibold bg-[#181818] text-[#EEEEEE] border border-[#363636]">
                     <span>Category: {selectedCategory}</span>
                     <button
                       type="button"
@@ -605,7 +600,7 @@ export const ProjectsPage: React.FC = () => {
                 {selectedTechs.map((tech) => (
                   <span
                     key={tech}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 animate-in zoom-in-95 duration-150"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-mono font-semibold bg-[#181818] text-[#EEEEEE] border border-[#363636]"
                   >
                     <span>{tech}</span>
                     <button
@@ -622,7 +617,7 @@ export const ProjectsPage: React.FC = () => {
                 {selectedTypes.map((type) => (
                   <span
                     key={type}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-semibold bg-purple-500/15 text-purple-300 border border-purple-500/30 animate-in zoom-in-95 duration-150"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-mono font-semibold bg-[#181818] text-[#EEEEEE] border border-[#363636]"
                   >
                     <span>{type}</span>
                     <button
@@ -637,8 +632,8 @@ export const ProjectsPage: React.FC = () => {
                 ))}
 
                 {searchQuery.trim() && (
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30 animate-in zoom-in-95 duration-150">
-                    <span>Search: "{searchQuery}"</span>
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-mono font-semibold bg-[#181818] text-[#EEEEEE] border border-[#363636]">
+                    <span>Search: &quot;{searchQuery}&quot;</span>
                     <button
                       type="button"
                       onClick={() => setSearchQuery('')}
@@ -653,7 +648,7 @@ export const ProjectsPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleClearFilters}
-                  className="ml-auto text-[11px] font-bold text-indigo-400 hover:text-indigo-300 hover:underline transition-colors px-1 cursor-pointer"
+                  className="ml-auto text-[11px] font-mono font-bold text-[#EEEEEE] hover:text-white hover:underline transition-colors px-1 cursor-pointer"
                 >
                   Clear all
                 </button>
@@ -661,12 +656,12 @@ export const ProjectsPage: React.FC = () => {
             )}
 
             {/* Showing Count Banner */}
-            <div className="flex items-center justify-between text-xs text-gray-400 px-1">
+            <div className="flex items-center justify-between text-xs font-mono text-[#8D8D8D] px-1">
               <span>
-                Showing <strong>{filteredProjects.length}</strong> of {currentCatalog.length} projects
+                Showing <strong className="text-[#EEEEEE]">{filteredProjects.length}</strong> of {currentCatalog.length} projects
               </span>
               {selectedCategory !== 'All Projects' && (
-                <span className="text-indigo-400 font-medium">
+                <span className="text-[#EEEEEE] font-medium">
                   Category: {selectedCategory}
                 </span>
               )}
@@ -743,19 +738,19 @@ export const ProjectsPage: React.FC = () => {
                       <span className="nf-c nf-c-br" />
 
                       {/* Image Preview with Category Badge & Featured pill */}
-                      <div className="relative h-44 w-full overflow-hidden bg-slate-900">
+                      <div className="relative h-44 w-full overflow-hidden bg-[#121212]">
                         <img
                           src={project.image}
                           alt={project.title}
                           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                           loading="lazy"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A] via-transparent to-transparent opacity-85" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#181818] via-transparent to-transparent opacity-90" />
 
                         {/* Top Left Badges */}
                         <div className="absolute top-3 left-3 flex items-center gap-2">
                           {project.isFeatured && (
-                            <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-600/90 text-white shadow-sm backdrop-blur-md">
+                            <span className="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded bg-[#EEEEEE] text-[#121212] shadow-sm">
                               Featured
                             </span>
                           )}
@@ -768,19 +763,19 @@ export const ProjectsPage: React.FC = () => {
                           {/* Category Badge */}
                           <div className="mb-2">
                             <span
-                              className={`text-[10px] font-bold px-2 py-0.5 rounded-md border ${project.badgeColor}`}
+                              className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded border ${project.badgeColor}`}
                             >
                               {project.categoryBadge}
                             </span>
                           </div>
 
                           {/* Title */}
-                          <h3 className="text-base font-bold text-white group-hover:text-indigo-300 transition-colors line-clamp-1">
+                          <h3 className="text-base font-bold text-white group-hover:text-[#EEEEEE] transition-colors line-clamp-1">
                             {project.title}
                           </h3>
 
                           {/* Description */}
-                          <p className="text-xs text-gray-400 leading-relaxed mt-2 line-clamp-2">
+                          <p className="text-xs text-[#8D8D8D] leading-relaxed mt-2 line-clamp-2">
                             {project.description}
                           </p>
 
@@ -789,7 +784,7 @@ export const ProjectsPage: React.FC = () => {
                             {project.technologies.map((tech, i) => (
                               <span
                                 key={i}
-                                className="text-[10px] px-2 py-0.5 rounded bg-white/5 text-gray-300 border border-white/5 font-mono"
+                                className="text-[10px] px-2 py-0.5 rounded bg-[#121212] text-[#C9C9C9] border border-[#262626] font-mono"
                               >
                                 {tech}
                               </span>
@@ -798,11 +793,11 @@ export const ProjectsPage: React.FC = () => {
                         </div>
 
                         {/* Bottom Row: View Project link & Interested button */}
-                        <div className="pt-3 border-t border-white/5 flex items-center justify-between">
+                        <div className="pt-3 border-t border-[#262626] flex items-center justify-between">
                           <Link
                             to={`/projects/${project.slug || project.id}`}
                             onClick={(e) => e.stopPropagation()}
-                            className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-400 group-hover:text-indigo-300 transition-colors hover:underline"
+                            className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-[#C9C9C9] group-hover:text-white transition-colors hover:underline"
                           >
                             <span>View Project</span>
                             <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
@@ -811,16 +806,16 @@ export const ProjectsPage: React.FC = () => {
                           <button
                             type="button"
                             onClick={(e) => handleToggleInterested(project.id, e)}
-                            className={`flex items-center gap-1 text-xs px-2.5 py-1 rounded-lg transition-all ${
+                            className={`flex items-center gap-1 text-xs px-2.5 py-1 rounded transition-all ${
                               isInterested
-                                ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40 font-semibold'
-                                : 'text-gray-400 hover:text-white hover:bg-white/5'
+                                ? 'bg-[#EEEEEE] text-[#121212] border border-[#EEEEEE] font-semibold'
+                                : 'text-[#8D8D8D] hover:text-white hover:bg-[#121212]'
                             }`}
                             title="Mark as Interested"
                           >
                             <Bookmark
                               className={`w-3.5 h-3.5 ${
-                                isInterested ? 'fill-amber-400 text-amber-400' : ''
+                                isInterested ? 'fill-[#121212] text-[#121212]' : ''
                               }`}
                             />
                             <span>{isInterested ? 'Saved' : 'Interested'}</span>
@@ -852,28 +847,28 @@ export const ProjectsPage: React.FC = () => {
                         <img
                           src={project.image}
                           alt={project.title}
-                          className="w-full sm:w-28 h-24 object-cover rounded-xl"
+                          className="w-full sm:w-28 h-24 object-cover rounded"
                         />
                         <div className="space-y-1.5 max-w-xl">
                           <div className="flex items-center gap-2">
                             {project.isFeatured && (
-                              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-600 text-white">
+                              <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-[#EEEEEE] text-[#121212]">
                                 Featured
                               </span>
                             )}
-                            <span className={`text-[10px] font-bold px-2 py-0.5 rounded-md border ${project.badgeColor}`}>
+                            <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded border ${project.badgeColor}`}>
                               {project.categoryBadge}
                             </span>
                           </div>
-                          <h3 className="text-base font-bold text-white group-hover:text-indigo-300 transition-colors">
+                          <h3 className="text-base font-bold text-white transition-colors">
                             {project.title}
                           </h3>
-                          <p className="text-xs text-gray-400 line-clamp-2">
+                          <p className="text-xs text-[#8D8D8D] line-clamp-2">
                             {project.description}
                           </p>
                           <div className="flex flex-wrap gap-1.5 pt-1">
                             {project.technologies.map((t, idx) => (
-                              <span key={idx} className="text-[10px] px-2 py-0.5 rounded bg-white/5 text-gray-300 font-mono">
+                              <span key={idx} className="text-[10px] px-2 py-0.5 rounded bg-[#121212] text-[#C9C9C9] border border-[#262626] font-mono">
                                 {t}
                               </span>
                             ))}
@@ -881,17 +876,17 @@ export const ProjectsPage: React.FC = () => {
                         </div>
                       </div>
 
-                      <div className="flex items-center justify-between md:justify-end gap-3 shrink-0 pt-2 md:pt-0 border-t md:border-t-0 border-white/5">
+                      <div className="flex items-center justify-between md:justify-end gap-3 shrink-0 pt-2 md:pt-0 border-t md:border-t-0 border-[#262626]">
                         <button
                           type="button"
                           onClick={(e) => handleToggleInterested(project.id, e)}
-                          className={`flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-xl border ${
+                          className={`flex items-center gap-1.5 text-xs px-3 py-1.5 rounded border ${
                             isInterested
-                              ? 'bg-amber-500/20 text-amber-300 border-amber-500/40 font-semibold'
-                              : 'text-gray-400 hover:text-white border-white/10'
+                              ? 'bg-[#EEEEEE] text-[#121212] border-[#EEEEEE] font-semibold'
+                              : 'text-[#8D8D8D] hover:text-white border-[#262626]'
                           }`}
                         >
-                          <Bookmark className={`w-3.5 h-3.5 ${isInterested ? 'fill-amber-400 text-amber-400' : ''}`} />
+                          <Bookmark className={`w-3.5 h-3.5 ${isInterested ? 'fill-[#121212] text-[#121212]' : ''}`} />
                           <span>{isInterested ? 'Saved' : 'Interested'}</span>
                         </button>
                         <Button variant="primary" size="sm" icon={<ArrowRight className="w-3.5 h-3.5" />}>
@@ -910,7 +905,7 @@ export const ProjectsPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                  className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white flex items-center justify-center text-xs transition-colors disabled:opacity-40"
+                  className="w-8 h-8 rounded bg-[#181818] hover:bg-[#222222] text-[#8D8D8D] hover:text-white border border-[#262626] flex items-center justify-center text-xs transition-colors disabled:opacity-40"
                   disabled={safeCurrentPage === 1}
                 >
                   <ChevronLeft className="w-3.5 h-3.5" />
@@ -921,10 +916,10 @@ export const ProjectsPage: React.FC = () => {
                     key={pageNum}
                     type="button"
                     onClick={() => setCurrentPage(pageNum)}
-                    className={`w-8 h-8 rounded-full text-xs font-bold transition-all ${
+                    className={`w-8 h-8 rounded text-xs font-mono font-bold transition-all border ${
                       safeCurrentPage === pageNum
-                        ? 'bg-[#EEEEEE] text-[#121212] shadow-glow-primary'
-                        : 'bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white'
+                        ? 'bg-[#EEEEEE] text-[#121212] border-[#EEEEEE]'
+                        : 'bg-[#181818] hover:bg-[#222222] text-[#8D8D8D] hover:text-white border-[#262626]'
                     }`}
                   >
                     {pageNum}
@@ -934,7 +929,7 @@ export const ProjectsPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-                  className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white flex items-center justify-center text-xs transition-colors disabled:opacity-40"
+                  className="w-8 h-8 rounded bg-[#181818] hover:bg-[#222222] text-[#8D8D8D] hover:text-white border border-[#262626] flex items-center justify-center text-xs transition-colors disabled:opacity-40"
                   disabled={safeCurrentPage === totalPages}
                 >
                   <ChevronRight className="w-3.5 h-3.5" />
@@ -955,18 +950,18 @@ export const ProjectsPage: React.FC = () => {
         >
           {selectedProject && (
             <div className="space-y-4 text-left text-xs">
-              <div className="relative h-56 rounded-xl overflow-hidden bg-slate-900 border border-white/10">
+              <div className="relative h-56 rounded overflow-hidden bg-[#121212] border border-[#262626]">
                 <img
                   src={selectedProject.image}
                   alt={selectedProject.title}
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute top-3 left-3 flex gap-2">
-                  <span className={`text-[10px] font-bold px-2.5 py-1 rounded-full border backdrop-blur-md ${selectedProject.badgeColor}`}>
+                  <span className={`text-[10px] font-mono font-bold px-2.5 py-1 rounded border backdrop-blur-md ${selectedProject.badgeColor}`}>
                     {selectedProject.categoryBadge}
                   </span>
                   {selectedProject.isFeatured && (
-                    <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-indigo-600 text-white">
+                    <span className="text-[10px] font-mono font-bold px-2.5 py-1 rounded bg-[#EEEEEE] text-[#121212]">
                       Featured
                     </span>
                   )}
@@ -975,21 +970,21 @@ export const ProjectsPage: React.FC = () => {
 
               <div>
                 <h3 className="text-lg font-bold text-white">{selectedProject.title}</h3>
-                <p className="text-xs text-gray-300 mt-1 leading-relaxed">
+                <p className="text-xs text-[#A1A1AA] mt-1 leading-relaxed">
                   {selectedProject.description}
                 </p>
               </div>
 
               {/* Technologies */}
-              <div className="p-3 rounded-xl bg-white/[0.02] border border-white/5 space-y-2">
-                <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider">
+              <div className="p-3 rounded bg-[#181818] border border-[#262626] space-y-2">
+                <p className="text-[11px] font-mono font-bold text-[#8D8D8D] uppercase tracking-wider">
                   Technology Architecture
                 </p>
                 <div className="flex flex-wrap gap-1.5">
                   {selectedProject.technologies.map((t, idx) => (
                     <span
                       key={idx}
-                      className="text-xs px-2.5 py-1 rounded-lg bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 font-mono font-medium"
+                      className="text-xs px-2.5 py-1 rounded bg-[#121212] text-[#EEEEEE] border border-[#363636] font-mono font-medium"
                     >
                       {t}
                     </span>
@@ -1000,13 +995,13 @@ export const ProjectsPage: React.FC = () => {
               {/* Key Capabilities */}
               {selectedProject.features && (
                 <div className="space-y-1.5">
-                  <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider">
+                  <p className="text-[11px] font-mono font-bold text-[#8D8D8D] uppercase tracking-wider">
                     Core Capabilities
                   </p>
                   <div className="space-y-1">
                     {selectedProject.features.map((feat, idx) => (
-                      <div key={idx} className="flex items-center gap-2 text-gray-300">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                      <div key={idx} className="flex items-center gap-2 text-[#C9C9C9]">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#EEEEEE] shrink-0" />
                         <span>{feat}</span>
                       </div>
                     ))}
@@ -1015,7 +1010,7 @@ export const ProjectsPage: React.FC = () => {
               )}
 
               {/* Actions in Footer */}
-              <div className="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+              <div className="pt-3 border-t border-[#262626] flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
                   <Link to={`/projects/${selectedProject.slug || selectedProject.id}`}>
                     <Button variant="primary" size="sm">
@@ -1048,38 +1043,38 @@ export const ProjectsPage: React.FC = () => {
               onClick={() => setMobileFilterOpen(false)}
             />
             {/* Drawer Body Slide In */}
-            <div className="relative ml-auto w-full max-w-sm h-full bg-[#0B101D] border-l border-white/10 z-10 shadow-2xl flex flex-col animate-in slide-in-from-right duration-300">
+            <div className="relative ml-auto w-full max-w-sm h-full bg-[#121212] border-l border-[#262626] z-10 shadow-2xl flex flex-col animate-in slide-in-from-right duration-300">
               {/* Header */}
-              <div className="flex items-center justify-between p-4 border-b border-white/10 bg-[#0F172A]/80">
+              <div className="flex items-center justify-between p-4 border-b border-[#262626] bg-[#181818]">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-xl bg-indigo-500/20 text-indigo-400 border border-indigo-500/30 flex items-center justify-center">
+                  <div className="w-8 h-8 rounded bg-[#121212] text-[#EEEEEE] border border-[#363636] flex items-center justify-center">
                     <Filter className="w-4 h-4" />
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <h3 className="text-xs font-bold text-white uppercase tracking-wider">
+                      <h3 className="text-xs font-mono font-bold text-white uppercase tracking-wider">
                         Filters
                       </h3>
                       {activeFiltersCount > 0 && (
-                        <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/25 text-indigo-300 border border-indigo-500/30">
+                        <span className="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-[#EEEEEE] text-[#121212]">
                           {activeFiltersCount}
                         </span>
                       )}
                     </div>
-                    <p className="text-[10px] text-gray-400">Refine project showcase</p>
+                    <p className="text-[10px] text-[#8D8D8D]">Refine project showcase</p>
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={() => setMobileFilterOpen(false)}
-                  className="p-1.5 rounded-xl text-gray-400 hover:text-white hover:bg-white/10 border border-white/5 transition-colors cursor-pointer"
+                  className="p-1.5 rounded text-[#8D8D8D] hover:text-white hover:bg-[#222222] border border-[#262626] transition-colors cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
 
               {/* Scrollable Filters Content */}
-              <div className="flex-1 overflow-y-auto p-4 scrollbar-thin scrollbar-thumb-white/10">
+              <div className="flex-1 overflow-y-auto p-4 scrollbar-thin scrollbar-thumb-[#262626]">
                 <CatalogFilterSidebar
                   categoriesList={categoriesList}
                   techOptions={techOptions}
@@ -1098,18 +1093,18 @@ export const ProjectsPage: React.FC = () => {
               </div>
 
               {/* Sticky Bottom Actions */}
-              <div className="p-4 border-t border-white/10 bg-[#080D1A] flex items-center gap-2.5">
+              <div className="p-4 border-t border-[#262626] bg-[#0B0B0B] flex items-center gap-2.5">
                 <button
                   type="button"
                   onClick={handleClearFilters}
-                  className="px-4 py-2.5 rounded-xl text-xs font-semibold text-gray-300 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 transition-colors cursor-pointer"
+                  className="px-4 py-2.5 rounded text-xs font-semibold text-[#C9C9C9] hover:text-white bg-[#181818] hover:bg-[#222222] border border-[#262626] transition-colors cursor-pointer"
                 >
                   Reset
                 </button>
                 <button
                   type="button"
                   onClick={() => setMobileFilterOpen(false)}
-                  className="flex-1 py-2.5 px-4 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-indigo-600 via-indigo-500 to-purple-600 hover:from-indigo-500 hover:to-purple-500 shadow-[0_0_20px_rgba(99,102,241,0.4)] transition-all cursor-pointer"
+                  className="flex-1 py-2.5 px-4 rounded text-xs font-bold text-[#121212] bg-[#EEEEEE] hover:bg-white shadow-sm transition-all cursor-pointer"
                 >
                   Show {filteredProjects.length} Projects
                 </button>

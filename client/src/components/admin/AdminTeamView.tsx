@@ -247,7 +247,7 @@ export const AdminTeamView: React.FC = () => {
       newMemberAvatar.trim() ||
       `https://ui-avatars.com/api/?name=${encodeURIComponent(
         newMemberName.trim()
-      )}&background=2563eb&color=fff&bold=true`;
+      )}&background=262626&color=eee&bold=true`;
 
     const newM: TeamMember = {
       id: `tm_${Date.now()}`,
@@ -293,23 +293,23 @@ export const AdminTeamView: React.FC = () => {
     <div className="space-y-6 max-w-7xl mx-auto animate-in fade-in duration-300 relative">
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-3 rounded-2xl bg-emerald-600 text-white text-xs font-bold shadow-2xl shadow-emerald-600/40 animate-in slide-in-from-bottom duration-200">
+        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-3 rounded-2xl bg-[#EEEEEE] text-[#121212] border border-white text-xs font-bold shadow-2xl animate-in slide-in-from-bottom duration-200">
           <Check className="w-4 h-4" />
           <span>{toastMessage}</span>
         </div>
       )}
 
       {/* Top Banner with Action Buttons */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 sm:p-6 rounded-3xl bg-[#0D1527] border border-slate-800">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 sm:p-6 rounded-2xl bg-[#121212] border border-[#262626]">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-indigo-600/20 text-indigo-400 flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-[#181818] border border-[#262626] text-[#EEEEEE] flex items-center justify-center shrink-0">
             <Users2 className="w-5 h-5" />
           </div>
           <div>
             <h2 className="text-xl font-extrabold text-white tracking-tight">
               Reliable Info Tech Core Engineering & Product Team
             </h2>
-            <p className="text-xs text-slate-400 mt-0.5">
+            <p className="text-xs text-[#A1A1AA] mt-0.5">
               Engineers, designers, sprint allocations, and technical capabilities
             </p>
           </div>
@@ -335,7 +335,7 @@ export const AdminTeamView: React.FC = () => {
           {/* Add Team Member Button */}
           <button
             onClick={() => setAddModal(true)}
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 active:scale-95 text-white text-xs font-bold shadow-lg shadow-blue-600/30 transition-all shrink-0"
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#EEEEEE] hover:bg-white active:scale-95 text-[#121212] text-xs font-bold shadow-lg transition-all shrink-0"
           >
             <Plus className="w-4 h-4" />
             <span>Add Team Member</span>
@@ -345,25 +345,25 @@ export const AdminTeamView: React.FC = () => {
 
       {/* KPI Stats */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-        <div className="p-3.5 sm:p-4 rounded-2xl bg-[#0D1527] border border-slate-800">
-          <span className="text-[11px] font-medium text-slate-400">Total Team Members</span>
+        <div className="p-3.5 sm:p-4 rounded-xl bg-[#121212] border border-[#262626]">
+          <span className="text-[11px] font-medium text-[#A1A1AA]">Total Team Members</span>
           <p className="text-xl sm:text-2xl font-black text-white mt-1">{members.length}</p>
         </div>
-        <div className="p-3.5 sm:p-4 rounded-2xl bg-[#0D1527] border border-slate-800">
-          <span className="text-[11px] font-medium text-slate-400">Online & Active</span>
-          <p className="text-xl sm:text-2xl font-black text-emerald-400 mt-1">
+        <div className="p-3.5 sm:p-4 rounded-xl bg-[#121212] border border-[#262626]">
+          <span className="text-[11px] font-medium text-[#A1A1AA]">Online & Active</span>
+          <p className="text-xl sm:text-2xl font-black text-[#EEEEEE] mt-1">
             {members.filter((m) => m.status === 'online').length}
           </p>
         </div>
-        <div className="p-3.5 sm:p-4 rounded-2xl bg-[#0D1527] border border-slate-800">
-          <span className="text-[11px] font-medium text-slate-400">Active Sprint Builds</span>
-          <p className="text-xl sm:text-2xl font-black text-cyan-400 mt-1">
+        <div className="p-3.5 sm:p-4 rounded-xl bg-[#121212] border border-[#262626]">
+          <span className="text-[11px] font-medium text-[#A1A1AA]">Active Sprint Builds</span>
+          <p className="text-xl sm:text-2xl font-black text-[#EEEEEE] mt-1">
             {members.reduce((acc, m) => acc + m.activeProjects, 0)}
           </p>
         </div>
-        <div className="p-3.5 sm:p-4 rounded-2xl bg-[#0D1527] border border-slate-800">
-          <span className="text-[11px] font-medium text-slate-400">Sprint SLA Delivery</span>
-          <p className="text-xl sm:text-2xl font-black text-purple-400 mt-1">
+        <div className="p-3.5 sm:p-4 rounded-xl bg-[#121212] border border-[#262626]">
+          <span className="text-[11px] font-medium text-[#A1A1AA]">Sprint SLA Delivery</span>
+          <p className="text-xl sm:text-2xl font-black text-[#EEEEEE] mt-1">
             {members.length > 0 ? '99.2%' : '100%'}
           </p>
         </div>
@@ -377,8 +377,8 @@ export const AdminTeamView: React.FC = () => {
             onClick={() => setFilterDept(dept)}
             className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors whitespace-nowrap ${
               filterDept === dept
-                ? 'bg-blue-600 text-white'
-                : 'bg-[#0D1527] text-slate-400 hover:text-white border border-slate-800'
+                ? 'bg-[#EEEEEE] text-[#121212]'
+                : 'bg-[#121212] text-[#A1A1AA] hover:text-white border border-[#262626]'
             }`}
           >
             {dept}
@@ -388,12 +388,12 @@ export const AdminTeamView: React.FC = () => {
 
       {/* Team Members Grid or Empty State */}
       {filteredMembers.length === 0 ? (
-        <div className="p-12 text-center rounded-3xl bg-[#0D1527] border border-slate-800">
-          <div className="w-16 h-16 mx-auto rounded-2xl bg-blue-600/10 border border-blue-500/20 text-blue-400 flex items-center justify-center mb-4 shadow-lg shadow-blue-500/10">
+        <div className="p-12 text-center rounded-2xl bg-[#121212] border border-[#262626]">
+          <div className="w-16 h-16 mx-auto rounded-2xl bg-[#181818] border border-[#262626] text-[#EEEEEE] flex items-center justify-center mb-4 shadow-lg">
             <Users2 className="w-8 h-8" />
           </div>
           <h3 className="text-lg font-bold text-white">No Team Members Added Yet</h3>
-          <p className="text-xs text-slate-400 mt-1.5 max-w-md mx-auto leading-relaxed">
+          <p className="text-xs text-[#A1A1AA] mt-1.5 max-w-md mx-auto leading-relaxed">
             {filterDept === 'ALL'
               ? 'All demo team members have been permanently removed. You can now add your verified team members with custom photos, roles, and department allocations.'
               : `No team members found in the "${filterDept}" department.`}
@@ -402,7 +402,7 @@ export const AdminTeamView: React.FC = () => {
             {filterDept !== 'ALL' && (
               <button
                 onClick={() => setFilterDept('ALL')}
-                className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 transition-colors"
+                className="px-4 py-2 rounded-xl bg-[#181818] hover:bg-[#262626] text-xs font-semibold text-[#EEEEEE] border border-[#262626] transition-colors"
               >
                 Clear Filter
               </button>
@@ -412,14 +412,14 @@ export const AdminTeamView: React.FC = () => {
                 setMembers(INITIAL_MEMBERS);
                 showToast('Core Engineering Creators restored!');
               }}
-              className="px-4 py-2.5 rounded-xl bg-indigo-600/20 hover:bg-indigo-600/30 text-xs font-bold text-indigo-300 border border-indigo-500/30 flex items-center gap-2 transition-all active:scale-95"
+              className="px-4 py-2.5 rounded-xl bg-[#181818] hover:bg-[#262626] text-xs font-bold text-[#EEEEEE] border border-[#363636] flex items-center gap-2 transition-all active:scale-95"
             >
               <RotateCcw className="w-4 h-4" />
               <span>Restore Core Team</span>
             </button>
             <button
               onClick={() => setAddModal(true)}
-              className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-xs font-bold text-white shadow-lg shadow-blue-600/30 flex items-center gap-2 transition-all active:scale-95"
+              className="px-5 py-2.5 rounded-xl bg-[#EEEEEE] hover:bg-white text-xs font-bold text-[#121212] shadow-lg flex items-center gap-2 transition-all active:scale-95"
             >
               <Plus className="w-4 h-4" />
               <span>Add Team Member</span>
@@ -431,11 +431,11 @@ export const AdminTeamView: React.FC = () => {
           {filteredMembers.map((member) => (
             <div
               key={member.id}
-              className="p-5 rounded-2xl bg-[#0D1527] border border-slate-800 hover:border-slate-700 transition-all hover:-translate-y-1 hover:shadow-xl flex flex-col justify-between group"
+              className="p-5 rounded-xl bg-[#121212] border border-[#262626] hover:border-[#363636] transition-all hover:-translate-y-1 hover:shadow-xl flex flex-col justify-between group"
             >
               <div>
                 {/* Top row */}
-                <div className="flex items-start justify-between gap-3 pb-3 border-b border-slate-800/80">
+                <div className="flex items-start justify-between gap-3 pb-3 border-b border-[#262626]">
                   <div className="flex items-center gap-3">
                     <div className="relative">
                       <img
@@ -444,55 +444,55 @@ export const AdminTeamView: React.FC = () => {
                         onError={(e) => {
                           (e.target as HTMLImageElement).src = `https://ui-avatars.com/api/?name=${encodeURIComponent(
                             member.name
-                          )}&background=2563eb&color=fff&bold=true`;
+                          )}&background=262626&color=eee&bold=true`;
                         }}
-                        className="w-12 h-12 rounded-xl object-cover ring-2 ring-slate-700 bg-slate-800"
+                        className="w-12 h-12 rounded-xl object-cover ring-2 ring-[#363636] bg-[#181818]"
                       />
                       <span
-                        className={`absolute bottom-0 right-0 w-3 h-3 rounded-full ring-2 ring-[#0D1527] ${
+                        className={`absolute bottom-0 right-0 w-3 h-3 rounded-full ring-2 ring-[#121212] ${
                           member.status === 'online'
-                            ? 'bg-emerald-400'
+                            ? 'bg-[#4ADE80]'
                             : member.status === 'away'
                             ? 'bg-amber-400'
-                            : 'bg-slate-500'
+                            : 'bg-[#71717A]'
                         }`}
                       />
                     </div>
                     <div>
-                      <h3 className="text-sm font-bold text-white group-hover:text-cyan-300 transition-colors">
+                      <h3 className="text-sm font-bold text-white transition-colors">
                         {member.name}
                       </h3>
-                      <p className="text-[11px] text-slate-400 mt-0.5">{member.role}</p>
+                      <p className="text-[11px] text-[#A1A1AA] mt-0.5">{member.role}</p>
                     </div>
                   </div>
 
-                  <span className="px-2 py-0.5 rounded-full text-[9px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                  <span className="px-2 py-0.5 rounded-full text-[9px] font-bold bg-[#181818] text-[#D4D4D8] border border-[#363636]">
                     {member.department}
                   </span>
                 </div>
 
                 {/* Contact */}
-                <div className="space-y-1.5 py-3 text-xs text-slate-300">
-                  <div className="flex items-center gap-2 text-[11px] text-slate-400 truncate">
-                    <Mail className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                <div className="space-y-1.5 py-3 text-xs text-[#C9C9C9]">
+                  <div className="flex items-center gap-2 text-[11px] text-[#A1A1AA] truncate">
+                    <Mail className="w-3.5 h-3.5 text-[#71717A] shrink-0" />
                     <span className="truncate">{member.email}</span>
                   </div>
-                  <div className="flex items-center gap-2 text-[11px] text-slate-400 truncate">
-                    <Phone className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                  <div className="flex items-center gap-2 text-[11px] text-[#A1A1AA] truncate">
+                    <Phone className="w-3.5 h-3.5 text-[#71717A] shrink-0" />
                     <span>{member.phone}</span>
                   </div>
                 </div>
 
                 {/* Skills tags */}
                 <div className="pt-2">
-                  <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block mb-1.5">
+                  <span className="text-[10px] font-bold text-[#71717A] uppercase tracking-wider block mb-1.5">
                     Core Capabilities
                   </span>
                   <div className="flex flex-wrap gap-1.5">
                     {member.skills.map((skill, i) => (
                       <span
                         key={i}
-                        className="px-2 py-0.5 rounded-lg bg-[#111C35] text-[10px] text-cyan-300 border border-slate-700/60"
+                        className="px-2 py-0.5 rounded-lg bg-[#181818] text-[10px] text-[#D4D4D8] border border-[#262626]"
                       >
                         {skill}
                       </span>
@@ -502,15 +502,15 @@ export const AdminTeamView: React.FC = () => {
               </div>
 
               {/* Footer */}
-              <div className="pt-4 mt-4 border-t border-slate-800/80 flex items-center justify-between text-xs">
-                <span className="text-[11px] font-medium text-slate-400 flex items-center gap-1.5">
-                  <Code2 className="w-3.5 h-3.5 text-blue-400" />
+              <div className="pt-4 mt-4 border-t border-[#262626] flex items-center justify-between text-xs">
+                <span className="text-[11px] font-medium text-[#A1A1AA] flex items-center gap-1.5">
+                  <Code2 className="w-3.5 h-3.5 text-[#EEEEEE]" />
                   {member.activeProjects} Active Sprint{member.activeProjects !== 1 ? 's' : ''}
                 </span>
 
                 <button
                   onClick={() => setMemberToRemove(member)}
-                  className="px-2.5 py-1 rounded-lg text-slate-500 hover:text-red-400 hover:bg-red-500/10 text-xs font-semibold transition-colors flex items-center gap-1"
+                  className="px-2.5 py-1 rounded-lg text-[#71717A] hover:text-red-400 hover:bg-red-500/10 text-xs font-semibold transition-colors flex items-center gap-1"
                   title="Remove this team member"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
@@ -529,8 +529,8 @@ export const AdminTeamView: React.FC = () => {
             className="fixed inset-0 bg-black/80 backdrop-blur-sm"
             onClick={() => setHeaderRemoveModal(false)}
           />
-          <div className="relative w-full max-w-md max-h-[90vh] overflow-y-auto rounded-3xl bg-[#0F172A] border border-slate-700 shadow-2xl p-6 z-10 animate-in zoom-in-95">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-800 mb-4">
+          <div className="relative w-full max-w-md max-h-[90vh] overflow-y-auto rounded-2xl bg-[#121212] border border-[#363636] shadow-2xl p-6 z-10 animate-in zoom-in-95">
+            <div className="flex items-center justify-between pb-3 border-b border-[#262626] mb-4">
               <div className="flex items-center gap-2">
                 <div className="w-8 h-8 rounded-xl bg-red-500/20 text-red-400 flex items-center justify-center shrink-0">
                   <UserMinus className="w-4 h-4" />
@@ -539,7 +539,7 @@ export const AdminTeamView: React.FC = () => {
               </div>
               <button
                 onClick={() => setHeaderRemoveModal(false)}
-                className="text-slate-400 hover:text-white"
+                className="text-[#A1A1AA] hover:text-white"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -547,13 +547,13 @@ export const AdminTeamView: React.FC = () => {
 
             <form onSubmit={handleHeaderRemoveSubmit} className="space-y-4">
               <div>
-                <label className="text-xs text-slate-400 block mb-1.5">
+                <label className="text-xs text-[#A1A1AA] block mb-1.5">
                   Choose Team Member for Offboarding
                 </label>
                 <select
                   value={selectedHeaderMemberId}
                   onChange={(e) => setSelectedHeaderMemberId(e.target.value)}
-                  className="w-full bg-[#111827] text-xs text-white rounded-xl px-3 py-2.5 border border-slate-700 focus:outline-none focus:border-red-500"
+                  className="w-full bg-[#181818] text-xs text-[#EEEEEE] rounded-xl px-3 py-2.5 border border-[#262626] focus:outline-none focus:border-red-500"
                 >
                   {members.map((m) => (
                     <option key={m.id} value={m.id}>
@@ -568,21 +568,21 @@ export const AdminTeamView: React.FC = () => {
                 const target = members.find((m) => m.id === selectedHeaderMemberId);
                 if (!target) return null;
                 return (
-                  <div className="p-3 rounded-xl bg-[#111827] border border-slate-800 flex items-center gap-3">
+                  <div className="p-3 rounded-xl bg-[#181818] border border-[#262626] flex items-center gap-3">
                     <img
                       src={target.avatar}
                       alt={target.name}
                       onError={(e) => {
                         (e.target as HTMLImageElement).src = `https://ui-avatars.com/api/?name=${encodeURIComponent(
                           target.name
-                        )}&background=2563eb&color=fff&bold=true`;
+                        )}&background=262626&color=eee&bold=true`;
                       }}
-                      className="w-10 h-10 rounded-lg object-cover ring-1 ring-slate-700 bg-slate-800"
+                      className="w-10 h-10 rounded-lg object-cover ring-1 ring-[#363636] bg-[#121212]"
                     />
                     <div className="min-w-0 flex-1 text-xs">
                       <p className="font-bold text-white truncate">{target.name}</p>
-                      <p className="text-slate-400 text-[11px] truncate">{target.role}</p>
-                      <p className="text-amber-400 text-[10px] font-medium mt-0.5">
+                      <p className="text-[#A1A1AA] text-[11px] truncate">{target.role}</p>
+                      <p className="text-[#EEEEEE] text-[10px] font-medium mt-0.5">
                         {target.activeProjects} active project sprint(s)
                       </p>
                     </div>
@@ -590,11 +590,11 @@ export const AdminTeamView: React.FC = () => {
                 );
               })()}
 
-              <div className="pt-3 border-t border-slate-800 flex justify-end gap-2">
+              <div className="pt-3 border-t border-[#262626] flex justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setHeaderRemoveModal(false)}
-                  className="px-4 py-2 rounded-xl text-xs text-slate-400 hover:text-white"
+                  className="px-4 py-2 rounded-xl text-xs text-[#A1A1AA] hover:text-white"
                 >
                   Cancel
                 </button>
@@ -617,58 +617,58 @@ export const AdminTeamView: React.FC = () => {
             className="fixed inset-0 bg-black/85 backdrop-blur-md"
             onClick={() => setMemberToRemove(null)}
           />
-          <div className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl bg-[#0F172A] border border-red-500/30 shadow-2xl p-6 sm:p-7 z-10 animate-in zoom-in-95">
+          <div className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl bg-[#121212] border border-red-500/30 shadow-2xl p-6 sm:p-7 z-10 animate-in zoom-in-95">
             {/* Modal Header */}
-            <div className="flex items-start justify-between gap-3 pb-3 border-b border-slate-800">
+            <div className="flex items-start justify-between gap-3 pb-3 border-b border-[#262626]">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-2xl bg-red-500/20 text-red-400 flex items-center justify-center shrink-0 border border-red-500/30">
+                <div className="w-10 h-10 rounded-xl bg-red-500/20 text-red-400 flex items-center justify-center shrink-0 border border-red-500/30">
                   <AlertTriangle className="w-5 h-5" />
                 </div>
                 <div>
                   <h3 className="font-extrabold text-base sm:text-lg text-white">
                     Remove Team Member
                   </h3>
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-[#A1A1AA]">
                     Offboard member and reallocate engineering responsibilities
                   </p>
                 </div>
               </div>
               <button
                 onClick={() => setMemberToRemove(null)}
-                className="text-slate-400 hover:text-white p-1"
+                className="text-[#A1A1AA] hover:text-white p-1"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             {/* Member Profile Preview Card */}
-            <div className="my-4 p-4 rounded-2xl bg-[#111827] border border-slate-800 flex items-center gap-3.5">
+            <div className="my-4 p-4 rounded-xl bg-[#181818] border border-[#262626] flex items-center gap-3.5">
               <img
                 src={memberToRemove.avatar}
                 alt={memberToRemove.name}
                 onError={(e) => {
                   (e.target as HTMLImageElement).src = `https://ui-avatars.com/api/?name=${encodeURIComponent(
                     memberToRemove.name
-                  )}&background=2563eb&color=fff&bold=true`;
+                  )}&background=262626&color=eee&bold=true`;
                 }}
-                className="w-12 h-12 rounded-xl object-cover ring-2 ring-red-500/40 bg-slate-800"
+                className="w-12 h-12 rounded-xl object-cover ring-2 ring-red-500/40 bg-[#121212]"
               />
               <div className="min-w-0 flex-1">
                 <h4 className="text-sm font-bold text-white truncate">
                   {memberToRemove.name}
                 </h4>
-                <p className="text-xs text-slate-400 truncate">{memberToRemove.role}</p>
-                <p className="text-[11px] text-indigo-400 font-mono mt-0.5 truncate">
+                <p className="text-xs text-[#A1A1AA] truncate">{memberToRemove.role}</p>
+                <p className="text-[11px] text-[#EEEEEE] font-mono mt-0.5 truncate">
                   {memberToRemove.email}
                 </p>
               </div>
-              <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-800 text-slate-300 border border-slate-700">
+              <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#262626] text-[#EEEEEE] border border-[#363636]">
                 {memberToRemove.department}
               </span>
             </div>
 
             {/* Warning Details */}
-            <div className="space-y-3.5 text-xs text-slate-300">
+            <div className="space-y-3.5 text-xs text-[#C9C9C9]">
               {memberToRemove.activeProjects > 0 ? (
                 <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 space-y-1">
                   <p className="font-bold flex items-center gap-1.5">
@@ -683,7 +683,7 @@ export const AdminTeamView: React.FC = () => {
                   </p>
                 </div>
               ) : (
-                <p className="text-slate-400 leading-relaxed">
+                <p className="text-[#A1A1AA] leading-relaxed">
                   Are you sure you want to remove <strong>{memberToRemove.name}</strong> from
                   the Reliable Info Tech core organization? This will revoke their team member
                   privileges.
@@ -693,13 +693,13 @@ export const AdminTeamView: React.FC = () => {
               {/* Reassignment Dropdown */}
               {memberToRemove.activeProjects > 0 && (
                 <div>
-                  <label className="text-xs text-slate-400 font-medium block mb-1">
+                  <label className="text-xs text-[#A1A1AA] font-medium block mb-1">
                     Reassign Active Project Sprints To:
                   </label>
                   <select
                     value={reassignTo}
                     onChange={(e) => setReassignTo(e.target.value)}
-                    className="w-full bg-[#111827] text-xs text-white rounded-xl px-3 py-2.5 border border-slate-700 focus:outline-none focus:border-blue-500"
+                    className="w-full bg-[#181818] text-xs text-[#EEEEEE] rounded-xl px-3 py-2.5 border border-[#262626] focus:outline-none focus:border-[#EEEEEE]"
                   >
                     {members
                       .filter((m) => m.id !== memberToRemove.id)
@@ -715,11 +715,11 @@ export const AdminTeamView: React.FC = () => {
             </div>
 
             {/* Modal Actions */}
-            <div className="pt-5 mt-4 border-t border-slate-800 flex items-center justify-end gap-3">
+            <div className="pt-5 mt-4 border-t border-[#262626] flex items-center justify-end gap-3">
               <button
                 type="button"
                 onClick={() => setMemberToRemove(null)}
-                className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+                className="px-4 py-2 rounded-xl text-xs font-semibold text-[#A1A1AA] hover:text-white hover:bg-[#1E1E1E] transition-colors"
               >
                 Cancel
               </button>
@@ -743,20 +743,20 @@ export const AdminTeamView: React.FC = () => {
             className="fixed inset-0 bg-black/85 backdrop-blur-sm"
             onClick={() => setAddModal(false)}
           />
-          <div className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl bg-[#0F172A] border border-slate-700 shadow-2xl p-6 sm:p-7 z-10 animate-in zoom-in-95">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-800 mb-4">
+          <div className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl bg-[#121212] border border-[#363636] shadow-2xl p-6 sm:p-7 z-10 animate-in zoom-in-95">
+            <div className="flex items-center justify-between pb-3 border-b border-[#262626] mb-4">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-blue-600/20 text-blue-400 flex items-center justify-center">
+                <div className="w-8 h-8 rounded-xl bg-[#181818] border border-[#262626] text-[#EEEEEE] flex items-center justify-center">
                   <Users2 className="w-4 h-4" />
                 </div>
                 <div>
                   <h3 className="font-bold text-base text-white">Add Engineering Team Member</h3>
-                  <p className="text-[11px] text-slate-400">Add a new specialist to the engineering directory</p>
+                  <p className="text-[11px] text-[#A1A1AA]">Add a new specialist to the engineering directory</p>
                 </div>
               </div>
               <button
                 onClick={() => setAddModal(false)}
-                className="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800 transition-colors"
+                className="text-[#A1A1AA] hover:text-white p-1 rounded-lg hover:bg-[#1E1E1E] transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -764,13 +764,13 @@ export const AdminTeamView: React.FC = () => {
 
             <form onSubmit={handleAddMember} className="space-y-4">
               {/* Photo Upload & Preview Section */}
-              <div className="p-3.5 sm:p-4 rounded-2xl bg-[#0B1120] border border-slate-800/90 space-y-3">
+              <div className="p-3.5 sm:p-4 rounded-xl bg-[#181818] border border-[#262626] space-y-3">
                 <div className="flex items-center justify-between">
                   <label className="text-xs font-bold text-white flex items-center gap-1.5">
-                    <Camera className="w-3.5 h-3.5 text-blue-400" />
+                    <Camera className="w-3.5 h-3.5 text-[#EEEEEE]" />
                     <span>Team Member Photo</span>
                   </label>
-                  <span className="text-[10px] text-slate-400 font-medium">PNG, JPG, WebP up to 5MB</span>
+                  <span className="text-[10px] text-[#A1A1AA] font-medium">PNG, JPG, WebP up to 5MB</span>
                 </div>
 
                 <div className="flex flex-col sm:flex-row items-center sm:items-start gap-3.5">
@@ -781,15 +781,15 @@ export const AdminTeamView: React.FC = () => {
                         newMemberAvatar ||
                         `https://ui-avatars.com/api/?name=${encodeURIComponent(
                           newMemberName || 'Team Member'
-                        )}&background=2563eb&color=fff&bold=true`
+                        )}&background=262626&color=eee&bold=true`
                       }
                       alt="Avatar Preview"
                       onError={(e) => {
                         (e.target as HTMLImageElement).src = `https://ui-avatars.com/api/?name=${encodeURIComponent(
                           newMemberName || 'Team Member'
-                        )}&background=2563eb&color=fff&bold=true`;
+                        )}&background=262626&color=eee&bold=true`;
                       }}
-                      className="w-[72px] h-[72px] sm:w-20 sm:h-20 rounded-2xl object-cover ring-2 ring-blue-500/40 bg-slate-800 shadow-md transition-all group-hover:ring-blue-400"
+                      className="w-[72px] h-[72px] sm:w-20 sm:h-20 rounded-xl object-cover ring-2 ring-[#363636] bg-[#121212] shadow-md transition-all group-hover:ring-[#EEEEEE]"
                     />
                     {newMemberAvatar && (
                       <button
@@ -820,7 +820,7 @@ export const AdminTeamView: React.FC = () => {
                     <div className="flex items-center gap-2 flex-wrap">
                       <label
                         htmlFor="team-member-photo-upload"
-                        className="cursor-pointer inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 active:scale-95 text-white text-xs font-bold shadow-md shadow-blue-600/30 transition-all shrink-0"
+                        className="cursor-pointer inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#EEEEEE] hover:bg-white active:scale-95 text-[#121212] text-xs font-bold shadow-md transition-all shrink-0"
                       >
                         <Upload className="w-3.5 h-3.5" />
                         <span>Upload Photo</span>
@@ -833,7 +833,7 @@ export const AdminTeamView: React.FC = () => {
                             setNewMemberAvatar('');
                             if (fileInputRef.current) fileInputRef.current.value = '';
                           }}
-                          className="px-2.5 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white bg-slate-800 hover:bg-slate-700 transition-colors"
+                          className="px-2.5 py-2 rounded-xl text-xs font-semibold text-[#C9C9C9] hover:text-white bg-[#222222] hover:bg-[#262626] transition-colors"
                         >
                           Reset
                         </button>
@@ -846,17 +846,17 @@ export const AdminTeamView: React.FC = () => {
                         value={newMemberAvatar}
                         onChange={(e) => setNewMemberAvatar(e.target.value)}
                         placeholder="Or paste direct image URL (https://...)"
-                        className="w-full bg-[#111827] text-xs text-white placeholder-slate-500 rounded-xl px-3 py-2 border border-slate-700 focus:outline-none focus:border-blue-500 transition-colors"
+                        className="w-full bg-[#121212] text-xs text-[#EEEEEE] placeholder-[#71717A] rounded-xl px-3 py-2 border border-[#262626] focus:outline-none focus:border-[#EEEEEE] transition-colors"
                       />
                     </div>
                   </div>
                 </div>
 
                 {/* Quick Presets */}
-                <div className="pt-2 border-t border-slate-800/80">
+                <div className="pt-2 border-t border-[#262626]">
                   <div className="flex items-center justify-between mb-1.5">
-                    <span className="text-[10px] text-slate-400 font-medium">Or pick from sample avatars:</span>
-                    <span className="text-[10px] text-cyan-400 font-semibold">1-Click Select</span>
+                    <span className="text-[10px] text-[#A1A1AA] font-medium">Or pick from sample avatars:</span>
+                    <span className="text-[10px] text-[#EEEEEE] font-semibold">1-Click Select</span>
                   </div>
                   <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
                     {PRESET_AVATARS.map((avUrl, idx) => (
@@ -866,14 +866,14 @@ export const AdminTeamView: React.FC = () => {
                         onClick={() => setNewMemberAvatar(avUrl)}
                         className={`relative rounded-xl p-0.5 border-2 transition-transform hover:scale-105 shrink-0 ${
                           newMemberAvatar === avUrl
-                            ? 'border-blue-500 ring-2 ring-blue-500/50'
-                            : 'border-transparent hover:border-slate-600'
+                            ? 'border-[#EEEEEE] ring-2 ring-[#EEEEEE]/40'
+                            : 'border-transparent hover:border-[#363636]'
                         }`}
                       >
                         <img
                           src={avUrl}
                           alt={`Preset ${idx + 1}`}
-                          className="w-8 h-8 rounded-lg object-cover bg-slate-800"
+                          className="w-8 h-8 rounded-lg object-cover bg-[#121212]"
                         />
                       </button>
                     ))}
@@ -883,7 +883,7 @@ export const AdminTeamView: React.FC = () => {
 
               {/* Full Name */}
               <div>
-                <label className="text-xs font-medium text-slate-300 block mb-1">
+                <label className="text-xs font-medium text-[#C9C9C9] block mb-1">
                   Full Name <span className="text-red-400">*</span>
                 </label>
                 <input
@@ -892,13 +892,13 @@ export const AdminTeamView: React.FC = () => {
                   value={newMemberName}
                   onChange={(e) => setNewMemberName(e.target.value)}
                   placeholder="e.g. Vikram Malhotra"
-                  className="w-full bg-[#111827] text-xs text-white placeholder-slate-500 rounded-xl px-3.5 py-2.5 border border-slate-700 focus:outline-none focus:border-blue-500 transition-colors"
+                  className="w-full bg-[#181818] text-xs text-[#EEEEEE] placeholder-[#71717A] rounded-xl px-3.5 py-2.5 border border-[#262626] focus:outline-none focus:border-[#EEEEEE] transition-colors"
                 />
               </div>
 
               {/* Engineering Role */}
               <div>
-                <label className="text-xs font-medium text-slate-300 block mb-1">
+                <label className="text-xs font-medium text-[#C9C9C9] block mb-1">
                   Engineering Role
                 </label>
                 <input
@@ -906,19 +906,19 @@ export const AdminTeamView: React.FC = () => {
                   value={newMemberRole}
                   onChange={(e) => setNewMemberRole(e.target.value)}
                   placeholder="e.g. Senior Frontend Developer"
-                  className="w-full bg-[#111827] text-xs text-white placeholder-slate-500 rounded-xl px-3.5 py-2.5 border border-slate-700 focus:outline-none focus:border-blue-500 transition-colors"
+                  className="w-full bg-[#181818] text-xs text-[#EEEEEE] placeholder-[#71717A] rounded-xl px-3.5 py-2.5 border border-[#262626] focus:outline-none focus:border-[#EEEEEE] transition-colors"
                 />
               </div>
 
               {/* Department */}
               <div>
-                <label className="text-xs font-medium text-slate-300 block mb-1">
+                <label className="text-xs font-medium text-[#C9C9C9] block mb-1">
                   Department
                 </label>
                 <select
                   value={newMemberDept}
                   onChange={(e) => setNewMemberDept(e.target.value as any)}
-                  className="w-full bg-[#111827] text-xs text-white rounded-xl px-3.5 py-2.5 border border-slate-700 focus:outline-none focus:border-blue-500 transition-colors"
+                  className="w-full bg-[#181818] text-xs text-[#EEEEEE] rounded-xl px-3.5 py-2.5 border border-[#262626] focus:outline-none focus:border-[#EEEEEE] transition-colors"
                 >
                   <option value="Frontend">Frontend</option>
                   <option value="Backend">Backend</option>
@@ -930,7 +930,7 @@ export const AdminTeamView: React.FC = () => {
 
               {/* Email Address */}
               <div>
-                <label className="text-xs font-medium text-slate-300 block mb-1">
+                <label className="text-xs font-medium text-[#C9C9C9] block mb-1">
                   Email Address <span className="text-red-400">*</span>
                 </label>
                 <input
@@ -939,22 +939,22 @@ export const AdminTeamView: React.FC = () => {
                   value={newMemberEmail}
                   onChange={(e) => setNewMemberEmail(e.target.value)}
                   placeholder="vikram@reliableinfotech.io"
-                  className="w-full bg-[#111827] text-xs text-white placeholder-slate-500 rounded-xl px-3.5 py-2.5 border border-slate-700 focus:outline-none focus:border-blue-500 transition-colors"
+                  className="w-full bg-[#181818] text-xs text-[#EEEEEE] placeholder-[#71717A] rounded-xl px-3.5 py-2.5 border border-[#262626] focus:outline-none focus:border-[#EEEEEE] transition-colors"
                 />
               </div>
 
               {/* Modal Buttons */}
-              <div className="pt-3 border-t border-slate-800 flex items-center justify-end gap-2.5">
+              <div className="pt-3 border-t border-[#262626] flex items-center justify-end gap-2.5">
                 <button
                   type="button"
                   onClick={() => setAddModal(false)}
-                  className="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+                  className="px-4 py-2.5 rounded-xl text-xs font-semibold text-[#A1A1AA] hover:text-white hover:bg-[#1E1E1E] transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 active:scale-95 text-white text-xs font-bold shadow-lg shadow-blue-600/30 flex items-center gap-1.5 transition-all"
+                  className="px-5 py-2.5 rounded-xl bg-[#EEEEEE] hover:bg-white active:scale-95 text-[#121212] text-xs font-bold shadow-lg flex items-center gap-1.5 transition-all"
                 >
                   <Plus className="w-4 h-4" />
                   <span>Confirm & Add</span>

@@ -67,46 +67,46 @@ export const ContactPage: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {/* Contact Details */}
           <Card brackets={true} className="space-y-6">
-            <h3 className="text-lg font-bold text-white border-b border-white/8 pb-3">
+            <h3 className="text-lg font-medium text-white border-b border-[#262626] pb-3">
               Direct Inquiries
             </h3>
 
             <div className="space-y-4">
               <div className="flex items-start gap-3">
-                <div className="w-9 h-9 rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-400 shrink-0">
+                <div className="w-9 h-9 rounded bg-[#121212] border border-[#262626] flex items-center justify-center text-[#EEEEEE] shrink-0">
                   <Mail className="w-4 h-4" />
                 </div>
                 <div>
-                  <p className="text-xs text-gray-400">Email Address</p>
-                  <a href="mailto:contact@reliableinfotech.io" className="text-sm font-semibold text-white hover:text-indigo-300">
+                  <p className="text-xs font-mono text-[#8D8D8D]">Email Address</p>
+                  <a href="mailto:contact@reliableinfotech.io" className="text-sm font-semibold text-white hover:text-[#C9C9C9] transition-colors">
                     contact@reliableinfotech.io
                   </a>
                 </div>
               </div>
 
               <div className="flex items-start gap-3">
-                <div className="w-9 h-9 rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-400 shrink-0">
+                <div className="w-9 h-9 rounded bg-[#121212] border border-[#262626] flex items-center justify-center text-[#EEEEEE] shrink-0">
                   <Phone className="w-4 h-4" />
                 </div>
                 <div>
-                  <p className="text-xs text-gray-400">Phone & WhatsApp</p>
+                  <p className="text-xs font-mono text-[#8D8D8D]">Phone & WhatsApp</p>
                   <p className="text-sm font-semibold text-white">+1 (555) 019-2834</p>
                 </div>
               </div>
 
               <div className="flex items-start gap-3">
-                <div className="w-9 h-9 rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-400 shrink-0">
+                <div className="w-9 h-9 rounded bg-[#121212] border border-[#262626] flex items-center justify-center text-[#EEEEEE] shrink-0">
                   <MapPin className="w-4 h-4" />
                 </div>
                 <div>
-                  <p className="text-xs text-gray-400">Headquarters</p>
+                  <p className="text-xs font-mono text-[#8D8D8D]">Headquarters</p>
                   <p className="text-sm font-semibold text-white">San Francisco, CA & Remote Global</p>
                 </div>
               </div>
             </div>
 
-            <div className="pt-4 border-t border-white/8">
-              <p className="text-xs text-gray-400 leading-relaxed">
+            <div className="pt-4 border-t border-[#262626]">
+              <p className="text-xs text-[#8D8D8D] leading-relaxed">
                 Guaranteed response within 1 business day for all custom development inquiries.
               </p>
             </div>
@@ -118,7 +118,7 @@ export const ContactPage: React.FC = () => {
               <div className="text-center py-12 space-y-4">
                 <CheckCircle2 className="w-14 h-14 text-emerald-400 mx-auto" />
                 <h3 className="text-xl font-bold text-white">Message Delivered</h3>
-                <p className="text-xs sm:text-sm text-gray-300 max-w-md mx-auto">
+                <p className="text-xs sm:text-sm text-[#A1A1AA] max-w-md mx-auto">
                   Thank you for reaching out to Reliable Info Tech. Our lead architect has received your inquiry and will contact you shortly.
                 </p>
                 <Button variant="outline" size="sm" onClick={() => setSuccess(false)}>
@@ -127,7 +127,7 @@ export const ContactPage: React.FC = () => {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
-                <h3 className="text-lg font-bold text-white border-b border-white/8 pb-3">
+                <h3 className="text-lg font-medium text-white border-b border-[#262626] pb-3">
                   Send Us a Direct Message
                 </h3>
 

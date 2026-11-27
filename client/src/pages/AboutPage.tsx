@@ -53,28 +53,28 @@ interface TeamMember {
 
 const DEFAULT_ACCENTS = [
   {
-    text: 'text-cyan-400',
-    badgeBg: 'bg-cyan-500/15 border-cyan-500/30 text-cyan-300',
-    border: 'hover:border-cyan-500/50',
-    glow: 'group-hover:shadow-[0_0_25px_rgba(6,182,212,0.25)]',
-    ring: 'ring-cyan-500/40',
-    gradient: 'from-cyan-500/20 via-blue-500/10 to-transparent',
+    text: 'text-white',
+    badgeBg: 'bg-[#181818] border-[#363636] text-[#EEEEEE]',
+    border: 'hover:border-[#EEEEEE]/40',
+    glow: 'group-hover:shadow-[0_0_20px_rgba(255,255,255,0.08)]',
+    ring: 'ring-[#363636]',
+    gradient: 'from-white/10 via-white/5 to-transparent',
   },
   {
-    text: 'text-indigo-400',
-    badgeBg: 'bg-indigo-500/15 border-indigo-500/30 text-indigo-300',
-    border: 'hover:border-indigo-500/50',
-    glow: 'group-hover:shadow-[0_0_25px_rgba(99,102,241,0.25)]',
-    ring: 'ring-indigo-500/40',
-    gradient: 'from-indigo-500/20 via-purple-500/10 to-transparent',
+    text: 'text-[#EEEEEE]',
+    badgeBg: 'bg-[#181818] border-[#363636] text-[#C9C9C9]',
+    border: 'hover:border-[#EEEEEE]/40',
+    glow: 'group-hover:shadow-[0_0_20px_rgba(255,255,255,0.08)]',
+    ring: 'ring-[#363636]',
+    gradient: 'from-white/10 via-white/5 to-transparent',
   },
   {
-    text: 'text-purple-400',
-    badgeBg: 'bg-purple-500/15 border-purple-500/30 text-purple-300',
-    border: 'hover:border-purple-500/50',
-    glow: 'group-hover:shadow-[0_0_25px_rgba(168,85,247,0.25)]',
-    ring: 'ring-purple-500/40',
-    gradient: 'from-purple-500/20 via-pink-500/10 to-transparent',
+    text: 'text-white',
+    badgeBg: 'bg-[#181818] border-[#363636] text-[#EEEEEE]',
+    border: 'hover:border-[#EEEEEE]/40',
+    glow: 'group-hover:shadow-[0_0_20px_rgba(255,255,255,0.08)]',
+    ring: 'ring-[#363636]',
+    gradient: 'from-white/10 via-white/5 to-transparent',
   },
 ];
 
@@ -201,40 +201,40 @@ export const AboutPage: React.FC = () => {
       title: 'Innovation',
       description: 'We embrace new technologies and creative solutions.',
       icon: Lightbulb,
-      color: 'text-amber-400',
-      bg: 'bg-amber-500/10 border-amber-500/20',
+      color: 'text-[#EEEEEE]',
+      bg: 'bg-[#121212] border-[#262626]',
     },
     {
       id: 'quality',
       title: 'Quality',
       description: 'We deliver clean, scalable and maintainable code.',
       icon: ShieldCheck,
-      color: 'text-cyan-400',
-      bg: 'bg-cyan-500/10 border-cyan-500/20',
+      color: 'text-[#EEEEEE]',
+      bg: 'bg-[#121212] border-[#262626]',
     },
     {
       id: 'collaboration',
       title: 'Collaboration',
       description: 'We grow stronger by working together.',
       icon: Users,
-      color: 'text-indigo-400',
-      bg: 'bg-indigo-500/10 border-indigo-500/20',
+      color: 'text-[#C9C9C9]',
+      bg: 'bg-[#121212] border-[#262626]',
     },
     {
       id: 'customer-focus',
       title: 'Customer Focus',
       description: 'Your success is our biggest reward.',
       icon: Heart,
-      color: 'text-purple-400',
-      bg: 'bg-purple-500/10 border-purple-500/20',
+      color: 'text-[#EEEEEE]',
+      bg: 'bg-[#121212] border-[#262626]',
     },
     {
       id: 'continuous-growth',
       title: 'Continuous Growth',
       description: 'We keep learning and improving every day.',
       icon: Zap,
-      color: 'text-rose-400',
-      bg: 'bg-rose-500/10 border-rose-500/20',
+      color: 'text-white',
+      bg: 'bg-[#121212] border-[#262626]',
     },
   ];
 
@@ -272,122 +272,122 @@ export const AboutPage: React.FC = () => {
                 </div>
 
               {/* Subtitle */}
-              <p className="text-sm sm:text-base text-gray-300 leading-relaxed max-w-xl font-normal">
+              <p className="text-sm sm:text-base text-[#A1A1AA] leading-relaxed max-w-xl font-normal">
                 Reliable Info Tech is a modern software development company focused on creating innovative web applications, e-commerce platforms, and custom digital solutions for businesses and individuals.
               </p>
 
               {/* 3 Key Feature / Trust Badges */}
               <div className="pt-2 grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl">
                 {/* Badge 1 */}
-                <div className="p-3.5 rounded-2xl bg-white/[0.03] border border-white/8 backdrop-blur-md flex items-center gap-3 hover:border-cyan-500/30 transition-all">
-                  <div className="w-9 h-9 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400 shrink-0">
+                <div className="p-3.5 rounded bg-[#181818] border border-[#262626] flex items-center gap-3 hover:border-[#363636] transition-all">
+                  <div className="w-9 h-9 rounded bg-[#121212] border border-[#363636] flex items-center justify-center text-[#EEEEEE] shrink-0">
                     <Rocket className="w-4 h-4" />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold text-white leading-tight">Innovative Solutions</h4>
-                    <p className="text-[10px] text-gray-400 mt-0.5">Modern & Scalable</p>
+                    <h4 className="text-xs font-semibold text-white leading-tight">Innovative Solutions</h4>
+                    <p className="text-[10px] font-mono text-[#71717A] mt-0.5">Modern &amp; Scalable</p>
                   </div>
                 </div>
 
                 {/* Badge 2 */}
-                <div className="p-3.5 rounded-2xl bg-white/[0.03] border border-white/8 backdrop-blur-md flex items-center gap-3 hover:border-blue-500/30 transition-all">
-                  <div className="w-9 h-9 rounded-xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center text-blue-400 shrink-0">
+                <div className="p-3.5 rounded bg-[#181818] border border-[#262626] flex items-center gap-3 hover:border-[#363636] transition-all">
+                  <div className="w-9 h-9 rounded bg-[#121212] border border-[#363636] flex items-center justify-center text-[#EEEEEE] shrink-0">
                     <ShieldCheck className="w-4 h-4" />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold text-white leading-tight">Trusted Partner</h4>
-                    <p className="text-[10px] text-gray-400 mt-0.5">Quality & Security</p>
+                    <h4 className="text-xs font-semibold text-white leading-tight">Trusted Partner</h4>
+                    <p className="text-[10px] font-mono text-[#71717A] mt-0.5">Quality &amp; Security</p>
                   </div>
                 </div>
 
                 {/* Badge 3 */}
-                <div className="p-3.5 rounded-2xl bg-white/[0.03] border border-white/8 backdrop-blur-md flex items-center gap-3 hover:border-purple-500/30 transition-all">
-                  <div className="w-9 h-9 rounded-xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 shrink-0">
+                <div className="p-3.5 rounded bg-[#181818] border border-[#262626] flex items-center gap-3 hover:border-[#363636] transition-all">
+                  <div className="w-9 h-9 rounded bg-[#121212] border border-[#363636] flex items-center justify-center text-[#EEEEEE] shrink-0">
                     <Users className="w-4 h-4" />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold text-white leading-tight">Client Focused</h4>
-                    <p className="text-[10px] text-gray-400 mt-0.5">Your Success, Our Priority</p>
+                    <h4 className="text-xs font-semibold text-white leading-tight">Client Focused</h4>
+                    <p className="text-[10px] font-mono text-[#71717A] mt-0.5">Your Success, Our Priority</p>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Right Column: 3D Laptop, Code Card, Cloud Card, Phone */}
+            {/* Right Column: Monochrome Laptop, Code Card, Cloud Card, Phone */}
             <div className="lg:col-span-5 relative flex items-center justify-center">
               <div className="relative w-full max-w-[430px] h-[300px] sm:h-[320px] flex items-center justify-center">
 
-                {/* Floating Neon Code Symbol Card (Top Left) */}
+                {/* Floating Code Symbol Card (Top Left) */}
                 <div className="absolute top-2 left-1 sm:left-6 z-20 animate-float">
-                  <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-tr from-indigo-600/80 to-purple-600/80 border border-indigo-400/40 flex items-center justify-center text-white shadow-glow-primary backdrop-blur-md">
+                  <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#181818] border border-[#363636] flex items-center justify-center text-[#EEEEEE] shadow-lg">
                     <Code2 className="w-5 h-5 sm:w-6 sm:h-6" />
                   </div>
                 </div>
 
                 {/* Floating Cloud Milestone Card (Right Side) */}
                 <div className="absolute top-3 right-0 sm:right-2 z-20 animate-float-delayed">
-                  <div className="px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-2xl bg-[#0F172A]/90 border border-indigo-500/30 shadow-2xl backdrop-blur-md space-y-1.5 text-left">
+                  <div className="px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded bg-[#181818]/95 border border-[#363636] shadow-2xl space-y-1.5 text-left">
                     <div className="flex items-center gap-2">
-                      <div className="w-5 h-5 rounded-full bg-cyan-500/20 border border-cyan-500/40 flex items-center justify-center">
-                        <Check className="w-3 h-3 text-cyan-400" />
+                      <div className="w-5 h-5 rounded-full bg-[#121212] border border-[#363636] flex items-center justify-center">
+                        <Check className="w-3 h-3 text-[#EEEEEE]" />
                       </div>
-                      <span className="text-xs font-semibold text-gray-200">Plan</span>
+                      <span className="text-xs font-medium text-[#EEEEEE]">Plan</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <div className="w-5 h-5 rounded-full bg-blue-500/20 border border-blue-500/40 flex items-center justify-center">
-                        <Check className="w-3 h-3 text-blue-400" />
+                      <div className="w-5 h-5 rounded-full bg-[#121212] border border-[#363636] flex items-center justify-center">
+                        <Check className="w-3 h-3 text-[#EEEEEE]" />
                       </div>
-                      <span className="text-xs font-semibold text-gray-200">Design</span>
+                      <span className="text-xs font-medium text-[#EEEEEE]">Design</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <div className="w-5 h-5 rounded-full bg-indigo-500/20 border border-indigo-500/40 flex items-center justify-center">
-                        <Check className="w-3 h-3 text-indigo-400" />
+                      <div className="w-5 h-5 rounded-full bg-[#121212] border border-[#363636] flex items-center justify-center">
+                        <Check className="w-3 h-3 text-[#EEEEEE]" />
                       </div>
-                      <span className="text-xs font-semibold text-gray-200">Develop</span>
+                      <span className="text-xs font-medium text-[#EEEEEE]">Develop</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <div className="w-5 h-5 rounded-full bg-purple-500/20 border border-purple-500/40 flex items-center justify-center">
-                        <Check className="w-3 h-3 text-purple-400" />
+                      <div className="w-5 h-5 rounded-full bg-[#121212] border border-[#363636] flex items-center justify-center">
+                        <Check className="w-3 h-3 text-white" />
                       </div>
-                      <span className="text-xs font-semibold text-gray-200">Launch</span>
+                      <span className="text-xs font-medium text-[#EEEEEE]">Launch</span>
                     </div>
                   </div>
                 </div>
 
                 {/* Floating 3D Diamond / Cube (Bottom Left) */}
                 <div className="absolute bottom-6 left-4 z-20 animate-float-slow hidden sm:block">
-                  <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500/30 via-indigo-500/40 to-purple-500/40 border border-cyan-400/30 flex items-center justify-center shadow-lg backdrop-blur-md">
-                    <Sparkles className="w-5 h-5 text-cyan-300" />
+                  <div className="w-10 h-10 rounded bg-[#181818] border border-[#363636] flex items-center justify-center shadow-lg">
+                    <Sparkles className="w-5 h-5 text-[#EEEEEE]" />
                   </div>
                 </div>
 
                 {/* Central 3D Laptop Mockup */}
                 <div className="relative z-10 w-[260px] max-w-[calc(100%-2rem)] sm:w-[320px]">
-                  <div className="rounded-t-xl bg-[#0A0E17] border-2 border-slate-700 p-2 shadow-2xl">
-                    <div className="rounded-lg bg-[#070A12] p-2.5 font-mono text-[9px] text-gray-300 space-y-1 overflow-hidden">
-                      <div className="flex items-center gap-1.5 pb-1 border-b border-white/10 text-gray-400 text-[8px]">
-                        <span className="w-1.5 h-1.5 rounded-full bg-red-400" />
-                        <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                        <span className="ml-1 text-gray-300">AboutReliableInfoTech.tsx</span>
+                  <div className="rounded-t-xl bg-[#181818] border-2 border-[#363636] p-2 shadow-2xl">
+                    <div className="rounded bg-[#0B0B0B] p-2.5 font-mono text-[9px] text-[#C9C9C9] space-y-1 overflow-hidden">
+                      <div className="flex items-center gap-1.5 pb-1 border-b border-[#262626] text-[#71717A] text-[8px]">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#363636]" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#5D5D5D]" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#8D8D8D]" />
+                        <span className="ml-1 text-[#A1A1AA]">AboutReliableInfoTech.tsx</span>
                       </div>
-                      <p className="text-cyan-400">const team = [</p>
-                      <p className="text-purple-400 pl-2">&#39;Passion&#39;, &#39;Innovation&#39;, &#39;Quality&#39;</p>
-                      <p className="text-cyan-400">];</p>
-                      <p className="text-emerald-400">export default DigitalReality;</p>
+                      <p className="text-white">const team = [</p>
+                      <p className="text-[#A1A1AA] pl-2">&#39;Passion&#39;, &#39;Innovation&#39;, &#39;Quality&#39;</p>
+                      <p className="text-white">];</p>
+                      <p className="text-[#C9C9C9]">export default DigitalReality;</p>
                     </div>
                   </div>
-                  <div className="h-3 bg-slate-700 rounded-b-md shadow-lg" />
+                  <div className="h-3 bg-[#262626] rounded-b-md shadow-lg" />
                 </div>
 
                 {/* Smartphone Preview Frame (Floating Right) */}
-                <div className="absolute right-0 sm:right-12 bottom-3 sm:bottom-4 z-30 w-16 h-32 sm:w-20 sm:h-40 rounded-xl bg-[#0A0E17] border-2 border-slate-600 p-1 shadow-2xl animate-float-delayed">
-                  <div className="w-full h-full rounded-lg bg-[#0B0F19] p-1 flex flex-col justify-between">
-                    <div className="w-6 h-1 rounded-full bg-slate-800 mx-auto" />
+                <div className="absolute right-0 sm:right-12 bottom-3 sm:bottom-4 z-30 w-16 h-32 sm:w-20 sm:h-40 rounded-xl bg-[#181818] border-2 border-[#363636] p-1 shadow-2xl animate-float-delayed">
+                  <div className="w-full h-full rounded bg-[#0B0B0B] p-1 flex flex-col justify-between">
+                    <div className="w-6 h-1 rounded-full bg-[#262626] mx-auto" />
                     <div className="space-y-1 my-auto">
-                      <div className="h-2 bg-indigo-500/40 rounded" />
-                      <div className="h-2 bg-purple-500/40 rounded" />
-                      <div className="h-2 bg-cyan-400/40 rounded" />
+                      <div className="h-2 bg-white/30 rounded" />
+                      <div className="h-2 bg-white/20 rounded" />
+                      <div className="h-2 bg-white/15 rounded" />
                     </div>
                     <div className="w-6 h-0.5 rounded-full bg-white/20 mx-auto" />
                   </div>
@@ -407,20 +407,20 @@ export const AboutPage: React.FC = () => {
             
             {/* Left Column: Story narrative & Projects CTA button (col-span-4) */}
             <div className="lg:col-span-4 space-y-5 text-left">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.03] border border-indigo-500/30">
-                <span className="text-xs font-semibold text-indigo-300">• Our Story</span>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-[#181818] border border-[#262626]">
+                <span className="text-xs font-mono text-[#A1A1AA]">OUR STORY</span>
               </div>
 
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-snug">
+              <h2 className="text-3xl sm:text-4xl font-normal text-[#EEEEEE] tracking-tight leading-snug">
                 From a Simple Idea to a{' '}
-                <span className="text-gradient-brand">Growing Team</span>
+                <span className="font-serif italic text-[#C9C9C9]">Growing Team</span>
               </h2>
 
-              <p className="text-xs sm:text-sm text-gray-300 leading-relaxed font-normal">
+              <p className="text-xs sm:text-sm text-[#A1A1AA] leading-relaxed font-normal">
                 Reliable Info Tech started with a passion for technology and a simple belief — that great ideas deserve great digital products. What began as a small team of passionate developers has now grown into a full-service software development company helping businesses turn their ideas into reality.
               </p>
 
-              <p className="text-xs sm:text-sm text-gray-400 leading-relaxed font-normal">
+              <p className="text-xs sm:text-sm text-[#8D8D8D] leading-relaxed font-normal">
                 Today, we work with clients from around the world, building modern websites, web applications, e-commerce platforms, and custom software solutions that make a real impact.
               </p>
 
@@ -429,7 +429,7 @@ export const AboutPage: React.FC = () => {
                   <Button
                     variant="primary"
                     size="md"
-                    className="rounded-full shadow-glow-primary px-6"
+                    className="px-6"
                   >
                     <span>Our Projects</span>
                     <ArrowRight className="w-4 h-4 ml-1.5" />
@@ -438,26 +438,24 @@ export const AboutPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Center Column: High Quality Developer Workstation Setup (col-span-5) */}
+            {/* Center Column: Monochrome Developer Workstation Setup (col-span-5) */}
             <div className="lg:col-span-5 relative group">
-              <div className="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-[#0F172A] aspect-[16/11]">
+              <div className="relative rounded overflow-hidden border border-[#262626] shadow-2xl bg-[#121212] aspect-[16/11]">
                 <img
                   src="/images/workstation.jpg"
                   alt="Reliable Info Tech Workstation Setup"
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  className="w-full h-full object-cover grayscale contrast-110 transition-transform duration-700 group-hover:scale-105"
                   onError={(e) => {
-                    // Fallback to high-res tech workstation if local image fails
                     (e.target as HTMLImageElement).src =
                       'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1000&auto=format&fit=crop&q=80';
                   }}
                 />
                 
                 {/* Subtle vignette gradient */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F19]/90 via-transparent to-black/20 pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0B]/90 via-transparent to-black/20 pointer-events-none" />
 
-                {/* Hand-drawn neon cursive text matching reference design */}
                 <div className="absolute bottom-4 right-4 z-10 pointer-events-none">
-                  <p className="text-xs sm:text-sm font-mono tracking-wider text-cyan-300 drop-shadow-[0_2px_10px_rgba(6,182,212,0.8)] font-semibold italic">
+                  <p className="text-xs sm:text-sm font-mono tracking-wider text-[#EEEEEE] font-semibold italic">
                     Ideas → Code → Reality
                   </p>
                 </div>
@@ -468,64 +466,64 @@ export const AboutPage: React.FC = () => {
             <div className="lg:col-span-3 space-y-3.5">
               
               {/* Stat 1: 50+ Projects Completed */}
-              <div className="p-4 rounded-2xl bg-[#0F172A]/80 border border-white/5 hover:border-indigo-500/30 transition-all text-left flex items-start gap-3.5 group">
-                <div className="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-400 shrink-0 group-hover:scale-110 transition-transform">
+              <div className="p-4 rounded bg-[#181818] border border-[#262626] hover:border-[#363636] transition-all text-left flex items-start gap-3.5 group">
+                <div className="w-10 h-10 rounded bg-[#121212] border border-[#363636] flex items-center justify-center text-[#EEEEEE] shrink-0 group-hover:scale-105 transition-transform">
                   <Users className="w-5 h-5" />
                 </div>
                 <div>
                   <div className="flex items-baseline gap-1.5">
-                    <span className="text-xl sm:text-2xl font-extrabold text-white">50+</span>
-                    <span className="text-xs font-semibold text-gray-300">Projects Completed</span>
+                    <span className="text-xl sm:text-2xl font-bold font-mono text-white">50+</span>
+                    <span className="text-xs font-semibold text-[#C9C9C9]">Projects Completed</span>
                   </div>
-                  <p className="text-[11px] text-gray-400 mt-1 leading-snug">
+                  <p className="text-[11px] text-[#8D8D8D] mt-1 leading-snug">
                     We&#39;ve delivered 50+ successful projects for clients worldwide.
                   </p>
                 </div>
               </div>
 
               {/* Stat 2: 30+ Happy Clients */}
-              <div className="p-4 rounded-2xl bg-[#0F172A]/80 border border-white/5 hover:border-blue-500/30 transition-all text-left flex items-start gap-3.5 group">
-                <div className="w-10 h-10 rounded-xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center text-blue-400 shrink-0 group-hover:scale-110 transition-transform">
+              <div className="p-4 rounded bg-[#181818] border border-[#262626] hover:border-[#363636] transition-all text-left flex items-start gap-3.5 group">
+                <div className="w-10 h-10 rounded bg-[#121212] border border-[#363636] flex items-center justify-center text-[#EEEEEE] shrink-0 group-hover:scale-105 transition-transform">
                   <UserCheck className="w-5 h-5" />
                 </div>
                 <div>
                   <div className="flex items-baseline gap-1.5">
-                    <span className="text-xl sm:text-2xl font-extrabold text-white">30+</span>
-                    <span className="text-xs font-semibold text-gray-300">Happy Clients</span>
+                    <span className="text-xl sm:text-2xl font-bold font-mono text-white">30+</span>
+                    <span className="text-xs font-semibold text-[#C9C9C9]">Happy Clients</span>
                   </div>
-                  <p className="text-[11px] text-gray-400 mt-1 leading-snug">
+                  <p className="text-[11px] text-[#8D8D8D] mt-1 leading-snug">
                     Trusted by businesses and individuals across the globe.
                   </p>
                 </div>
               </div>
 
               {/* Stat 3: 5+ Years Experience */}
-              <div className="p-4 rounded-2xl bg-[#0F172A]/80 border border-white/5 hover:border-purple-500/30 transition-all text-left flex items-start gap-3.5 group">
-                <div className="w-10 h-10 rounded-xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 shrink-0 group-hover:scale-110 transition-transform">
+              <div className="p-4 rounded bg-[#181818] border border-[#262626] hover:border-[#363636] transition-all text-left flex items-start gap-3.5 group">
+                <div className="w-10 h-10 rounded bg-[#121212] border border-[#363636] flex items-center justify-center text-[#EEEEEE] shrink-0 group-hover:scale-105 transition-transform">
                   <Calendar className="w-5 h-5" />
                 </div>
                 <div>
                   <div className="flex items-baseline gap-1.5">
-                    <span className="text-xl sm:text-2xl font-extrabold text-white">5+</span>
-                    <span className="text-xs font-semibold text-gray-300">Years Experience</span>
+                    <span className="text-xl sm:text-2xl font-bold font-mono text-white">5+</span>
+                    <span className="text-xs font-semibold text-[#C9C9C9]">Years Experience</span>
                   </div>
-                  <p className="text-[11px] text-gray-400 mt-1 leading-snug">
+                  <p className="text-[11px] text-[#8D8D8D] mt-1 leading-snug">
                     Years of experience in web and mobile development.
                   </p>
                 </div>
               </div>
 
               {/* Stat 4: 100% Quality Focus */}
-              <div className="p-4 rounded-2xl bg-[#0F172A]/80 border border-white/5 hover:border-amber-500/30 transition-all text-left flex items-start gap-3.5 group">
-                <div className="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 shrink-0 group-hover:scale-110 transition-transform">
+              <div className="p-4 rounded bg-[#181818] border border-[#262626] hover:border-[#363636] transition-all text-left flex items-start gap-3.5 group">
+                <div className="w-10 h-10 rounded bg-[#121212] border border-[#363636] flex items-center justify-center text-[#EEEEEE] shrink-0 group-hover:scale-105 transition-transform">
                   <Star className="w-5 h-5" />
                 </div>
                 <div>
                   <div className="flex items-baseline gap-1.5">
-                    <span className="text-xl sm:text-2xl font-extrabold text-white">100%</span>
-                    <span className="text-xs font-semibold text-gray-300">Quality Focus</span>
+                    <span className="text-xl sm:text-2xl font-bold font-mono text-white">100%</span>
+                    <span className="text-xs font-semibold text-[#C9C9C9]">Quality Focus</span>
                   </div>
-                  <p className="text-[11px] text-gray-400 mt-1 leading-snug">
+                  <p className="text-[11px] text-[#8D8D8D] mt-1 leading-snug">
                     Our focus is always on delivering high-quality solutions.
                   </p>
                 </div>
@@ -537,22 +535,22 @@ export const AboutPage: React.FC = () => {
         </section>
 
         {/* ========================================================================= */}
-        {/* 3. SECTION: OUR TEAM (5 Team Cards Row)                                   */}
+        {/* 3. SECTION: OUR TEAM                                                      */}
         {/* ========================================================================= */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Header */}
           <div className="space-y-4 text-left mb-10">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.03] border border-indigo-500/30">
-              <span className="text-xs font-semibold text-indigo-300">• Our Team</span>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-[#181818] border border-[#262626]">
+              <span className="text-xs font-mono text-[#A1A1AA]">OUR TEAM</span>
             </div>
 
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div>
-                <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                <h2 className="text-3xl sm:text-4xl font-normal text-[#EEEEEE] tracking-tight">
                   Meet the People Behind{' '}
-                  <span className="text-gradient-brand">Reliable Info Tech</span>
+                  <span className="font-serif italic text-[#C9C9C9]">Reliable Info Tech</span>
                 </h2>
-                <p className="text-xs sm:text-sm text-gray-400 max-w-xl leading-relaxed mt-1">
+                <p className="text-xs sm:text-sm text-[#8D8D8D] max-w-xl leading-relaxed mt-1">
                   A passionate team of developers, designers, and problem-solvers working together to build amazing digital experiences.
                 </p>
               </div>
@@ -561,7 +559,7 @@ export const AboutPage: React.FC = () => {
                 <Button
                   variant="primary"
                   size="md"
-                  className="rounded-full shadow-glow-primary px-6 shrink-0"
+                  className="px-6 shrink-0"
                 >
                   <span>Our Projects</span>
                   <ArrowRight className="w-4 h-4 ml-1.5" />
@@ -570,7 +568,7 @@ export const AboutPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Connected Team Member Cards Grid matching Image 2 */}
+          {/* Connected Team Member Cards Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {teamMembers.map((member) => {
               const accent = member.accent || DEFAULT_ACCENTS[0];
@@ -591,29 +589,29 @@ export const AboutPage: React.FC = () => {
                     <div className="flex items-start justify-between gap-3">
                       <div className="relative">
                         <div
-                          className={`w-14 h-14 rounded-2xl overflow-hidden ring-2 ${accent.ring} bg-slate-800 shadow-md group-hover:scale-105 transition-transform duration-300`}
+                          className={`w-14 h-14 rounded-xl overflow-hidden ring-2 ${accent.ring} bg-[#121212] shadow-md group-hover:scale-105 transition-transform duration-300`}
                         >
                           <img
                             src={member.image}
                             alt={member.name}
-                            className="w-full h-full object-cover"
+                            className="w-full h-full object-cover grayscale contrast-110"
                             onError={(e) => {
                               const target = e.target as HTMLImageElement;
                               target.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(
                                 member.name
-                              )}&background=2563eb&color=fff&bold=true`;
+                              )}&background=262626&color=fff&bold=true`;
                             }}
                           />
                         </div>
                         {/* Active Beacon Dot */}
-                        <span className="absolute -bottom-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#090E1A] ring-1 ring-white/10">
-                          <span className="h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_rgba(52,211,153,0.8)]" />
+                        <span className="absolute -bottom-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#121212] ring-1 ring-[#363636]">
+                          <span className="h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse" />
                         </span>
                       </div>
 
                       {/* Role Pill */}
                       <span
-                        className={`text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full border ${accent.badgeBg}`}
+                        className={`text-[10px] font-mono uppercase font-bold tracking-wider px-2.5 py-1 rounded border ${accent.badgeBg}`}
                       >
                         {member.badge || 'Engineering Lead'}
                       </span>
@@ -622,15 +620,15 @@ export const AboutPage: React.FC = () => {
                     {/* Developer Name & Role */}
                     <div>
                       <h4
-                        className={`text-base font-extrabold text-white group-hover:${accent.text} transition-colors flex items-center gap-1.5`}
+                        className="text-base font-semibold text-white flex items-center gap-1.5"
                       >
                         <span>{member.name}</span>
-                        <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#EEEEEE] shrink-0" />
                       </h4>
-                      <p className="text-xs font-medium text-gray-300 mt-0.5">
+                      <p className="text-xs font-medium text-[#A1A1AA] mt-0.5">
                         {member.role}
                       </p>
-                      <p className="text-[11px] text-gray-400 leading-relaxed mt-2 line-clamp-2">
+                      <p className="text-[11px] text-[#8D8D8D] leading-relaxed mt-2 line-clamp-2">
                         {member.shortBio || member.bio}
                       </p>
                     </div>
@@ -640,7 +638,7 @@ export const AboutPage: React.FC = () => {
                       {(member.specialties || member.skills.slice(0, 4)).map((spec, sIdx) => (
                         <span
                           key={sIdx}
-                          className="text-[10px] px-2 py-0.5 rounded-md bg-white/[0.03] text-gray-300 border border-white/5 font-mono"
+                          className="text-[10px] px-2 py-0.5 rounded bg-[#121212] text-[#C9C9C9] border border-[#262626] font-mono"
                         >
                           {spec}
                         </span>
@@ -650,7 +648,7 @@ export const AboutPage: React.FC = () => {
 
                   {/* Card Footer: Interactive Links & View Profile CTA */}
                   <div
-                    className="relative z-10 pt-4 mt-4 border-t border-white/5 flex items-center justify-between gap-2"
+                    className="relative z-10 pt-4 mt-4 border-t border-[#262626] flex items-center justify-between gap-2"
                     onClick={(e) => e.stopPropagation()}
                   >
                     <div className="flex items-center gap-1.5">
@@ -658,7 +656,7 @@ export const AboutPage: React.FC = () => {
                         href={member.github}
                         target="_blank"
                         rel="noreferrer"
-                        className="w-7 h-7 rounded-lg bg-white/5 hover:bg-white/15 flex items-center justify-center text-gray-400 hover:text-white transition-all text-xs"
+                        className="w-7 h-7 rounded bg-[#121212] border border-[#262626] hover:bg-[#EEEEEE] hover:text-[#121212] flex items-center justify-center text-[#8D8D8D] transition-all text-xs"
                         title="GitHub Profile"
                       >
                         <Github className="w-3.5 h-3.5" />
@@ -667,7 +665,7 @@ export const AboutPage: React.FC = () => {
                         href={member.linkedin}
                         target="_blank"
                         rel="noreferrer"
-                        className="w-7 h-7 rounded-lg bg-white/5 hover:bg-white/15 flex items-center justify-center text-gray-400 hover:text-white transition-all text-xs"
+                        className="w-7 h-7 rounded bg-[#121212] border border-[#262626] hover:bg-[#EEEEEE] hover:text-[#121212] flex items-center justify-center text-[#8D8D8D] transition-all text-xs"
                         title="LinkedIn Profile"
                       >
                         <Linkedin className="w-3.5 h-3.5" />
@@ -675,7 +673,7 @@ export const AboutPage: React.FC = () => {
                       {member.email ? (
                         <a
                           href={`mailto:${member.email}`}
-                          className="w-7 h-7 rounded-lg bg-white/5 hover:bg-white/15 flex items-center justify-center text-gray-400 hover:text-white transition-all text-xs"
+                          className="w-7 h-7 rounded bg-[#121212] border border-[#262626] hover:bg-[#EEEEEE] hover:text-[#121212] flex items-center justify-center text-[#8D8D8D] transition-all text-xs"
                           title={`Email ${member.name}`}
                         >
                           <Mail className="w-3.5 h-3.5" />
@@ -685,7 +683,7 @@ export const AboutPage: React.FC = () => {
                           href={member.instagram}
                           target="_blank"
                           rel="noreferrer"
-                          className="w-7 h-7 rounded-lg bg-white/5 hover:bg-white/15 flex items-center justify-center text-gray-400 hover:text-white transition-all text-xs"
+                          className="w-7 h-7 rounded bg-[#121212] border border-[#262626] hover:bg-[#EEEEEE] hover:text-[#121212] flex items-center justify-center text-[#8D8D8D] transition-all text-xs"
                           title="Instagram"
                         >
                           <Instagram className="w-3.5 h-3.5" />
@@ -696,7 +694,7 @@ export const AboutPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setSelectedMember(member)}
-                      className={`text-[11px] font-semibold text-gray-400 group-hover:${accent.text} flex items-center gap-1 transition-colors`}
+                      className="text-[11px] font-mono font-medium text-[#A1A1AA] hover:text-white flex items-center gap-1 transition-colors"
                     >
                       <span>Spotlight</span>
                       <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
@@ -713,16 +711,16 @@ export const AboutPage: React.FC = () => {
         {/* ========================================================================= */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="space-y-4 text-left mb-10">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.03] border border-indigo-500/30">
-              <span className="text-xs font-semibold text-indigo-300">• Our Values</span>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-[#181818] border border-[#262626]">
+              <span className="text-xs font-mono text-[#A1A1AA]">OUR VALUES</span>
             </div>
 
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div>
-                <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-                  What Drives <span className="text-gradient-brand">Us</span>
+                <h2 className="text-3xl sm:text-4xl font-normal text-[#EEEEEE] tracking-tight">
+                  What Drives <span className="font-serif italic text-[#C9C9C9]">Us</span>
                 </h2>
-                <p className="text-xs sm:text-sm text-gray-400 max-w-xl leading-relaxed mt-1">
+                <p className="text-xs sm:text-sm text-[#8D8D8D] max-w-xl leading-relaxed mt-1">
                   Our values shape how we work, how we build, and how we treat our clients.
                 </p>
               </div>
@@ -731,7 +729,7 @@ export const AboutPage: React.FC = () => {
                 <Button
                   variant="primary"
                   size="md"
-                  className="rounded-full shadow-glow-primary px-6 shrink-0"
+                  className="px-6 shrink-0"
                 >
                   <span>Join Our Team</span>
                   <ArrowRight className="w-4 h-4 ml-1.5" />
@@ -740,27 +738,27 @@ export const AboutPage: React.FC = () => {
             </div>
           </div>
 
-          {/* 5 Value Cards in a sleek horizontal grid */}
+          {/* 5 Value Cards in a horizontal grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
             {values.map((v) => {
               const Icon = v.icon;
               return (
                 <div
                   key={v.id}
-                  className="p-5 rounded-2xl bg-[#0F172A]/80 hover:bg-[#131B33]/90 border border-white/8 hover:border-indigo-500/40 transition-all duration-300 hover:-translate-y-1 group shadow-lg text-left flex flex-col justify-between"
+                  className="p-5 rounded bg-[#181818] hover:bg-[#1E1E1E] border border-[#262626] hover:border-[#363636] transition-all duration-300 hover:-translate-y-1 group shadow-sm text-left flex flex-col justify-between"
                 >
                   <div>
                     <div
-                      className={`w-10 h-10 rounded-xl ${v.bg} border flex items-center justify-center ${v.color} mb-4 transition-transform group-hover:scale-110`}
+                      className={`w-10 h-10 rounded ${v.bg} border flex items-center justify-center ${v.color} mb-4 transition-transform group-hover:scale-110`}
                     >
                       <Icon className="w-5 h-5" />
                     </div>
 
-                    <h3 className="text-base font-bold text-white group-hover:text-indigo-300 transition-colors">
+                    <h3 className="text-base font-semibold text-white transition-colors">
                       {v.title}
                     </h3>
 
-                    <p className="text-xs text-gray-400 mt-2 leading-relaxed">
+                    <p className="text-xs text-[#8D8D8D] mt-2 leading-relaxed">
                       {v.description}
                     </p>
                   </div>
@@ -774,27 +772,32 @@ export const AboutPage: React.FC = () => {
         {/* 5. CTA BANNER: LET'S BUILD SOMETHING GREAT TOGETHER                       */}
         {/* ========================================================================= */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="rounded-3xl bg-gradient-to-r from-[#0C1A38] via-[#151D45] to-[#1F174A] border border-indigo-500/30 p-6 sm:p-8 shadow-[0_0_50px_rgba(99,102,241,0.2)] flex flex-col lg:flex-row items-center justify-between gap-6 text-left">
+          <div className="nf-frame relative">
+          <span className="nf-c nf-c-tl" />
+          <span className="nf-c nf-c-tr" />
+          <span className="nf-c nf-c-bl" />
+          <span className="nf-c nf-c-br" />
+          <div className="rounded bg-[#181818] border border-[#363636] p-6 sm:p-8 flex flex-col lg:flex-row items-center justify-between gap-6 text-left">
             
             {/* Left Content with Rocket */}
             <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-2xl bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400 shadow-glow-primary shrink-0">
+              <div className="w-12 h-12 rounded bg-[#121212] border border-[#363636] flex items-center justify-center text-[#EEEEEE] shrink-0">
                 <Rocket className="w-6 h-6" />
               </div>
               <div className="space-y-0.5">
-                <h3 className="text-lg sm:text-xl font-bold text-white">
+                <h3 className="text-lg sm:text-xl font-medium text-white">
                   Let&#39;s Build Something Great Together
                 </h3>
-                <p className="text-xs sm:text-sm text-gray-300">
+                <p className="text-xs sm:text-sm text-[#A1A1AA]">
                   Have a project in mind? We&#39;d love to hear from you.
                 </p>
               </div>
             </div>
 
             {/* Connecting Arrow for Desktop */}
-            <div className="hidden lg:flex items-center text-indigo-400/60 flex-1 justify-center px-8">
-              <div className="w-full h-0.5 bg-gradient-to-r from-transparent via-indigo-500/50 to-indigo-500 relative">
-                <ArrowRight className="w-4 h-4 absolute right-0 top-1/2 -translate-y-1/2 text-indigo-300" />
+            <div className="hidden lg:flex items-center text-[#5D5D5D] flex-1 justify-center px-8">
+              <div className="w-full h-0.5 bg-gradient-to-r from-transparent via-[#363636] to-[#EEEEEE] relative">
+                <ArrowRight className="w-4 h-4 absolute right-0 top-1/2 -translate-y-1/2 text-[#EEEEEE]" />
               </div>
             </div>
 
@@ -803,13 +806,14 @@ export const AboutPage: React.FC = () => {
               <Button
                 variant="primary"
                 size="md"
-                className="rounded-full shadow-glow-primary px-7 py-3 text-sm font-semibold whitespace-nowrap"
+                className="px-7 py-3 text-sm font-semibold whitespace-nowrap"
               >
                 <span>Contact Us</span>
                 <ArrowRight className="w-4 h-4 ml-1.5" />
               </Button>
             </Link>
 
+          </div>
           </div>
         </section>
 
@@ -824,36 +828,32 @@ export const AboutPage: React.FC = () => {
         {selectedMember && (
           <div className="space-y-6 text-left text-xs">
             {/* Header with Avatar & Title */}
-            <div className="flex items-center gap-4 p-4 rounded-2xl bg-white/[0.02] border border-white/8 relative overflow-hidden">
+            <div className="flex items-center gap-4 p-4 rounded bg-[#181818] border border-[#262626] relative overflow-hidden">
               <div
-                className={`w-16 h-16 rounded-2xl overflow-hidden ring-2 ${
-                  selectedMember.accent?.ring || 'ring-indigo-500/40'
-                } shrink-0 bg-slate-800`}
+                className="w-16 h-16 rounded-xl overflow-hidden ring-2 ring-[#363636] shrink-0 bg-[#121212]"
               >
                 <img
                   src={selectedMember.image}
                   alt={selectedMember.name}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover grayscale contrast-110"
                 />
               </div>
               <div className="space-y-1 min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <h4 className="text-lg font-black text-white">{selectedMember.name}</h4>
+                  <h4 className="text-lg font-bold text-white">{selectedMember.name}</h4>
                   <span
-                    className={`text-[10px] uppercase font-bold px-2 py-0.5 rounded-full border ${
-                      selectedMember.accent?.badgeBg || 'bg-indigo-500/15 border-indigo-500/30 text-indigo-300'
-                    }`}
+                    className="text-[10px] font-mono uppercase font-bold px-2 py-0.5 rounded border bg-[#121212] border-[#363636] text-[#EEEEEE]"
                   >
                     {selectedMember.badge || 'Engineering Lead'}
                   </span>
                 </div>
-                <p className="text-xs text-gray-300 font-medium">{selectedMember.role}</p>
+                <p className="text-xs text-[#A1A1AA] font-medium">{selectedMember.role}</p>
                 <div className="flex items-center gap-2 pt-1">
                   <a
                     href={selectedMember.github}
                     target="_blank"
                     rel="noreferrer"
-                    className="p-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-gray-300 hover:text-white transition-colors"
+                    className="p-1.5 rounded bg-[#121212] border border-[#262626] hover:bg-[#222222] text-[#A1A1AA] hover:text-white transition-colors"
                     title="GitHub"
                   >
                     <Github className="w-3.5 h-3.5" />
@@ -862,7 +862,7 @@ export const AboutPage: React.FC = () => {
                     href={selectedMember.linkedin}
                     target="_blank"
                     rel="noreferrer"
-                    className="p-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-gray-300 hover:text-white transition-colors"
+                    className="p-1.5 rounded bg-[#121212] border border-[#262626] hover:bg-[#222222] text-[#A1A1AA] hover:text-white transition-colors"
                     title="LinkedIn"
                   >
                     <Linkedin className="w-3.5 h-3.5" />
@@ -870,7 +870,7 @@ export const AboutPage: React.FC = () => {
                   {selectedMember.email ? (
                     <a
                       href={`mailto:${selectedMember.email}`}
-                      className="p-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-gray-300 hover:text-white transition-colors"
+                      className="p-1.5 rounded bg-[#121212] border border-[#262626] hover:bg-[#222222] text-[#A1A1AA] hover:text-white transition-colors"
                       title="Email"
                     >
                       <Mail className="w-3.5 h-3.5" />
@@ -880,7 +880,7 @@ export const AboutPage: React.FC = () => {
                       href={selectedMember.instagram}
                       target="_blank"
                       rel="noreferrer"
-                      className="p-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-gray-300 hover:text-white transition-colors"
+                      className="p-1.5 rounded bg-[#121212] border border-[#262626] hover:bg-[#222222] text-[#A1A1AA] hover:text-white transition-colors"
                       title="Instagram"
                     >
                       <Instagram className="w-3.5 h-3.5" />
@@ -892,26 +892,26 @@ export const AboutPage: React.FC = () => {
 
             {/* Engineering Dossier / Biography */}
             <div className="space-y-2">
-              <h5 className="text-[11px] font-bold text-gray-400 uppercase tracking-wider flex items-center gap-1.5">
-                <Code2 className="w-3.5 h-3.5 text-cyan-400" />
+              <h5 className="text-[11px] font-mono font-bold text-[#8D8D8D] uppercase tracking-wider flex items-center gap-1.5">
+                <Code2 className="w-3.5 h-3.5 text-[#EEEEEE]" />
                 <span>Engineering Biography</span>
               </h5>
-              <div className="p-3.5 rounded-xl bg-[#090E1A] border border-white/5 text-gray-300 leading-relaxed font-normal">
+              <div className="p-3.5 rounded bg-[#181818] border border-[#262626] text-[#C9C9C9] leading-relaxed font-normal">
                 {selectedMember.bio}
               </div>
             </div>
 
             {/* Core Tech Stack */}
             <div className="space-y-2">
-              <h5 className="text-[11px] font-bold text-gray-400 uppercase tracking-wider flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
+              <h5 className="text-[11px] font-mono font-bold text-[#8D8D8D] uppercase tracking-wider flex items-center gap-1.5">
+                <Sparkles className="w-3.5 h-3.5 text-[#EEEEEE]" />
                 <span>Core Technologies &amp; Architecture Focus</span>
               </h5>
               <div className="flex flex-wrap gap-1.5">
                 {selectedMember.skills.map((skill, sIdx) => (
                   <span
                     key={sIdx}
-                    className="text-[11px] px-2.5 py-1 rounded-lg bg-indigo-500/10 text-indigo-300 border border-indigo-500/25 font-mono font-medium"
+                    className="text-[11px] px-2.5 py-1 rounded bg-[#181818] text-[#EEEEEE] border border-[#363636] font-mono font-medium"
                   >
                     {skill}
                   </span>
@@ -920,10 +920,10 @@ export const AboutPage: React.FC = () => {
             </div>
 
             {/* Modal Actions */}
-            <div className="pt-4 border-t border-white/8 flex items-center justify-between gap-3">
+            <div className="pt-4 border-t border-[#262626] flex items-center justify-between gap-3">
               <a
                 href={selectedMember.email ? `mailto:${selectedMember.email}` : '/contact'}
-                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-[#121212] bg-[#EEEEEE] hover:bg-white shadow-glow-primary transition-all active:scale-95"
+                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded text-xs font-semibold text-[#121212] bg-[#EEEEEE] hover:bg-white shadow-sm transition-all active:scale-95"
               >
                 <Mail className="w-3.5 h-3.5" />
                 <span>Connect With {selectedMember.name.split(' ')[0]}</span>
@@ -931,7 +931,7 @@ export const AboutPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setSelectedMember(null)}
-                className="px-4 py-2.5 rounded-xl text-xs font-semibold text-gray-400 hover:text-white bg-white/5 hover:bg-white/10 transition-colors"
+                className="px-4 py-2.5 rounded text-xs font-semibold text-[#A1A1AA] hover:text-white bg-[#181818] hover:bg-[#222222] border border-[#262626] transition-colors"
               >
                 Close
               </button>

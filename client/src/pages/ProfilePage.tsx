@@ -252,19 +252,19 @@ export const ProfilePage: React.FC = () => {
   return (
     <div className="space-y-6 max-w-4xl mx-auto w-full min-w-0 px-2 sm:px-4 py-2">
       {/* 1. Header with Breadcrumb and Meta Info */}
-      <div className="pb-5 border-b border-white/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div className="pb-5 border-b border-[#262626] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <div className="flex items-center gap-2 mb-1">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-indigo-400 bg-indigo-500/10 px-2.5 py-0.5 rounded-full border border-indigo-500/20">
+          <div className="flex items-center gap-2 mb-1 font-mono">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-[#EEEEEE] bg-[#181818] px-2.5 py-0.5 rounded border border-[#262626]">
               Account Management
             </span>
-            <span className="text-gray-500 text-xs">•</span>
-            <span className="text-xs text-gray-400">Settings</span>
+            <span className="text-[#5D5D5D] text-xs">•</span>
+            <span className="text-xs text-[#8D8D8D]">Settings</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-medium text-white tracking-tight">
             Profile & Organization Settings
           </h1>
-          <p className="text-xs sm:text-sm text-gray-400 mt-1 max-w-2xl">
+          <p className="text-xs sm:text-sm text-[#8D8D8D] mt-1 max-w-2xl">
             Update your public persona, avatar representation, contact channels, and security credentials.
           </p>
         </div>
@@ -313,7 +313,7 @@ export const ProfilePage: React.FC = () => {
             SECTION 1: HIGH-POLISH RESPONSIVE AVATAR MANAGEMENT CARD
         ========================================================= */}
         <Card brackets={true} className="p-4 sm:p-6 md:p-8 space-y-6">
-          <div className="flex flex-col sm:flex-row items-center sm:items-start md:items-center gap-5 sm:gap-6 pb-6 border-b border-white/10">
+          <div className="flex flex-col sm:flex-row items-center sm:items-start md:items-center gap-5 sm:gap-6 pb-6 border-b border-[#262626]">
             {/* Interactive Avatar Container */}
             <div className="relative group shrink-0">
               <Avatar
@@ -323,19 +323,19 @@ export const ProfilePage: React.FC = () => {
                 size="3xl"
                 glow
                 border
-                ringColor="ring-indigo-500/30"
-                className="ring-4 ring-offset-2 ring-offset-[#0B0F19] transition-transform duration-300"
+                ringColor="ring-[#363636]"
+                className="ring-4 ring-offset-2 ring-offset-[#121212] transition-transform duration-300"
               >
                 {/* Upload Hover Overlay */}
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
                   disabled={uploadingImage}
-                  className="absolute inset-0 rounded-full bg-black/60 backdrop-blur-sm flex flex-col items-center justify-center text-white opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity duration-200 cursor-pointer p-2 text-center"
+                  className="absolute inset-0 rounded-full bg-black/70 backdrop-blur-sm flex flex-col items-center justify-center text-white opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity duration-200 cursor-pointer p-2 text-center"
                   title="Click to upload custom avatar"
                 >
-                  <Camera className="w-6 h-6 mb-1 text-indigo-300 drop-shadow" />
-                  <span className="text-[10px] font-semibold uppercase tracking-wider text-indigo-100">
+                  <Camera className="w-6 h-6 mb-1 text-[#EEEEEE]" />
+                  <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#EEEEEE]">
                     Change
                   </span>
                 </button>
@@ -344,8 +344,8 @@ export const ProfilePage: React.FC = () => {
               {/* Uploading Spinner Overlay */}
               {uploadingImage && (
                 <div className="absolute inset-0 rounded-full bg-black/75 flex flex-col items-center justify-center text-white backdrop-blur-sm z-30 animate-in fade-in">
-                  <RefreshCw className="w-6 h-6 text-indigo-400 animate-spin mb-1" />
-                  <span className="text-[10px] font-semibold text-gray-200">Uploading...</span>
+                  <RefreshCw className="w-6 h-6 text-[#EEEEEE] animate-spin mb-1" />
+                  <span className="text-[10px] font-mono font-semibold text-[#C9C9C9]">Uploading...</span>
                 </div>
               )}
 
@@ -355,7 +355,7 @@ export const ProfilePage: React.FC = () => {
                 onClick={() => fileInputRef.current?.click()}
                 disabled={uploadingImage}
                 aria-label="Upload photo"
-                className="absolute -bottom-1 -right-1 p-2 sm:p-2.5 rounded-full bg-[#EEEEEE] hover:bg-white text-[#121212] shadow-xl ring-2 ring-[#0B0F19] transition-all hover:scale-110 active:scale-95 z-20"
+                className="absolute -bottom-1 -right-1 p-2 sm:p-2.5 rounded-full bg-[#EEEEEE] hover:bg-white text-[#121212] shadow-xl ring-2 ring-[#121212] transition-all hover:scale-110 active:scale-95 z-20"
                 title="Upload Photo"
               >
                 <Camera className="w-4 h-4" />
@@ -379,11 +379,11 @@ export const ProfilePage: React.FC = () => {
                   <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight truncate max-w-full">
                     {name || 'Organization Member'}
                   </h2>
-                  <Badge variant="purple" size="sm">
+                  <Badge variant="gray" size="sm">
                     {user?.role || 'CLIENT'}
                   </Badge>
                 </div>
-                <p className="text-xs sm:text-sm text-gray-400 truncate max-w-full font-mono">
+                <p className="text-xs sm:text-sm text-[#8D8D8D] truncate max-w-full font-mono">
                   {user?.email}
                 </p>
               </div>
@@ -397,8 +397,8 @@ export const ProfilePage: React.FC = () => {
                   size="sm"
                   onClick={() => fileInputRef.current?.click()}
                   loading={uploadingImage}
-                  icon={<Upload className="w-3.5 h-3.5 text-indigo-400" />}
-                  className="rounded-xl text-xs py-2 px-3 border-white/10"
+                  icon={<Upload className="w-3.5 h-3.5 text-[#EEEEEE]" />}
+                  className="text-xs py-2 px-3"
                 >
                   Upload Photo
                 </Button>
@@ -412,8 +412,8 @@ export const ProfilePage: React.FC = () => {
                     setShowPresets(!showPresets);
                     setShowUrlInput(false);
                   }}
-                  icon={<Sparkles className="w-3.5 h-3.5 text-amber-400" />}
-                  className="rounded-xl text-xs py-2 px-3"
+                  icon={<Sparkles className="w-3.5 h-3.5" />}
+                  className="text-xs py-2 px-3"
                 >
                   {showPresets ? 'Close Presets' : 'Choose Preset'}
                 </Button>
@@ -427,8 +427,8 @@ export const ProfilePage: React.FC = () => {
                     setShowUrlInput(!showUrlInput);
                     setShowPresets(false);
                   }}
-                  icon={<Link2 className="w-3.5 h-3.5 text-sky-400" />}
-                  className="rounded-xl text-xs py-2 px-3"
+                  icon={<Link2 className="w-3.5 h-3.5" />}
+                  className="text-xs py-2 px-3"
                 >
                   {showUrlInput ? 'Hide URL' : 'Image URL'}
                 </Button>
@@ -441,7 +441,7 @@ export const ProfilePage: React.FC = () => {
                     size="sm"
                     onClick={handleRemoveAvatar}
                     icon={<Trash2 className="w-3.5 h-3.5 text-rose-400" />}
-                    className="rounded-xl text-xs py-2 px-3"
+                    className="text-xs py-2 px-3"
                     title="Remove avatar and use initials monogram"
                   >
                     Remove
@@ -450,7 +450,7 @@ export const ProfilePage: React.FC = () => {
               </div>
 
               {/* Micro Guidance text */}
-              <p className="text-[11px] text-gray-400">
+              <p className="text-[11px] text-[#71717A] font-mono">
                 Recommended: Square PNG, JPG, or WebP. Max 5MB. Automatic fallback to monogram if image is unavailable.
               </p>
             </div>
@@ -536,13 +536,13 @@ export const ProfilePage: React.FC = () => {
                     value={avatar}
                     onChange={(e) => setAvatar(e.target.value)}
                     placeholder="https://images.unsplash.com/... or https://..."
-                    className="w-full bg-[#111827] text-white placeholder-gray-500 text-xs sm:text-sm rounded-xl border border-white/10 px-3.5 py-2.5 transition-all focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500"
+                    className="w-full bg-[#121212] text-white placeholder-[#71717A] text-xs sm:text-sm rounded border border-[#262626] px-3.5 py-2.5 transition-all focus:outline-none focus:border-[#EEEEEE] focus:ring-1 focus:ring-[#EEEEEE]"
                   />
                   {avatar && (
                     <button
                       type="button"
                       onClick={() => setAvatar('')}
-                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white p-1"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#8D8D8D] hover:text-white p-1"
                       title="Clear URL"
                     >
                       <X className="w-3.5 h-3.5" />
@@ -555,17 +555,16 @@ export const ProfilePage: React.FC = () => {
                     variant="secondary"
                     size="sm"
                     onClick={() => {
-                      // Trigger re-render to verify preview
                       setAvatar(avatar.trim());
                       setFeedback({ type: 'success', message: 'URL preview updated.' });
                     }}
-                    className="shrink-0 text-xs rounded-xl"
+                    className="shrink-0 text-xs"
                   >
                     Test Preview
                   </Button>
                 )}
               </div>
-              <p className="text-[11px] text-gray-400">
+              <p className="text-[11px] text-[#71717A]">
                 You can paste direct public image links from Unsplash, Gravatar, GitHub, or your personal CDN.
               </p>
             </div>
@@ -576,7 +575,7 @@ export const ProfilePage: React.FC = () => {
           ========================================================= */}
           <div className="space-y-4">
             <h3 className="text-sm font-semibold text-white flex items-center gap-2">
-              <UserIcon className="w-4 h-4 text-indigo-400" />
+              <UserIcon className="w-4 h-4 text-[#EEEEEE]" />
               <span>Contact & Identity Information</span>
             </h3>
 
@@ -592,22 +591,22 @@ export const ProfilePage: React.FC = () => {
 
               <div className="w-full space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <label className="block text-xs font-medium text-gray-300">
+                  <label className="block text-xs font-mono text-[#A1A1AA]">
                     Email Address
                   </label>
-                  <span className="text-[10px] text-indigo-400 font-medium">Primary Login</span>
+                  <span className="text-[10px] font-mono text-[#EEEEEE] font-medium">Primary Login</span>
                 </div>
-                <div className="relative rounded-xl">
-                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
+                <div className="relative rounded">
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#71717A]">
                     <Mail className="w-4 h-4" />
                   </div>
                   <input
                     disabled
                     value={user?.email || ''}
-                    className="w-full bg-[#111827]/50 text-gray-400 text-sm rounded-xl border border-white/5 pl-10 pr-3.5 py-2.5 cursor-not-allowed select-all"
+                    className="w-full bg-[#121212] text-[#8D8D8D] text-sm rounded border border-[#262626] pl-10 pr-3.5 py-2.5 cursor-not-allowed select-all font-mono"
                   />
                 </div>
-                <p className="text-[11px] text-gray-400">
+                <p className="text-[11px] text-[#71717A]">
                   Email is locked for organization security. Contact support to request email migration.
                 </p>
               </div>
@@ -621,14 +620,14 @@ export const ProfilePage: React.FC = () => {
               />
 
               <div className="w-full space-y-1.5">
-                <label className="block text-xs font-medium text-gray-300">
+                <label className="block text-xs font-mono text-[#A1A1AA]">
                   Assigned Workspace Role
                 </label>
-                <div className="flex items-center gap-3 p-2.5 rounded-xl bg-[#111827]/60 border border-white/10">
-                  <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <div className="text-xs">
+                <div className="flex items-center gap-3 p-2.5 rounded bg-[#181818] border border-[#262626]">
+                  <ShieldCheck className="w-4 h-4 text-[#EEEEEE] shrink-0" />
+                  <div className="text-xs font-mono">
                     <strong className="text-white capitalize">{user?.role || 'CLIENT'}</strong>
-                    <span className="text-gray-400 text-[11px] ml-1.5">
+                    <span className="text-[#8D8D8D] text-[11px] ml-1.5">
                       ({user?.role === 'ADMIN' ? 'Full administrative access' : 'Client portal access'})
                     </span>
                   </div>
@@ -640,24 +639,24 @@ export const ProfilePage: React.FC = () => {
           {/* =========================================================
               SECTION 3: SECURITY & PASSWORD AUTHENTICATION
           ========================================================= */}
-          <div className="pt-6 border-t border-white/10 space-y-4">
+          <div className="pt-6 border-t border-[#262626] space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
               <h3 className="text-sm font-semibold text-white flex items-center gap-2">
-                <Lock className="w-4 h-4 text-indigo-400" />
+                <Lock className="w-4 h-4 text-[#EEEEEE]" />
                 <span>Authentication & Password</span>
               </h3>
-              <span className="text-[11px] text-gray-400">
+              <span className="text-[11px] font-mono text-[#71717A]">
                 Leave password blank if you do not want to change it
               </span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
               <div className="w-full space-y-1.5">
-                <label className="block text-xs font-medium text-gray-300">
+                <label className="block text-xs font-mono text-[#A1A1AA]">
                   New Password
                 </label>
-                <div className="relative rounded-xl">
-                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
+                <div className="relative rounded">
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#71717A]">
                     <Lock className="w-4 h-4" />
                   </div>
                   <input
@@ -665,12 +664,12 @@ export const ProfilePage: React.FC = () => {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full bg-[#111827]/80 text-white placeholder-gray-500 text-sm rounded-xl border border-white/10 pl-10 pr-10 py-2.5 transition-all focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500"
+                    className="w-full bg-[#181818] text-white placeholder-[#71717A] text-sm rounded border border-[#262626] pl-10 pr-10 py-2.5 transition-all focus:outline-none focus:border-[#EEEEEE] focus:ring-1 focus:ring-[#EEEEEE]"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-white"
+                    className="absolute inset-y-0 right-0 pr-3 flex items-center text-[#8D8D8D] hover:text-white"
                     aria-label={showPassword ? 'Hide password' : 'Show password'}
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -679,11 +678,11 @@ export const ProfilePage: React.FC = () => {
               </div>
 
               <div className="w-full space-y-1.5">
-                <label className="block text-xs font-medium text-gray-300">
+                <label className="block text-xs font-mono text-[#A1A1AA]">
                   Confirm New Password
                 </label>
-                <div className="relative rounded-xl">
-                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
+                <div className="relative rounded">
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#71717A]">
                     <Lock className="w-4 h-4" />
                   </div>
                   <input
@@ -691,12 +690,12 @@ export const ProfilePage: React.FC = () => {
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full bg-[#111827]/80 text-white placeholder-gray-500 text-sm rounded-xl border border-white/10 pl-10 pr-10 py-2.5 transition-all focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500"
+                    className="w-full bg-[#181818] text-white placeholder-[#71717A] text-sm rounded border border-[#262626] pl-10 pr-10 py-2.5 transition-all focus:outline-none focus:border-[#EEEEEE] focus:ring-1 focus:ring-[#EEEEEE]"
                   />
                   <button
                     type="button"
                     onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                    className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-white"
+                    className="absolute inset-y-0 right-0 pr-3 flex items-center text-[#8D8D8D] hover:text-white"
                     aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
                   >
                     {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -707,7 +706,7 @@ export const ProfilePage: React.FC = () => {
 
             {/* Password match indicator helper */}
             {password && (
-              <div className="flex items-center gap-2 text-xs pt-1">
+              <div className="flex items-center gap-2 text-xs font-mono pt-1">
                 {confirmPassword && password === confirmPassword ? (
                   <span className="text-emerald-400 flex items-center gap-1">
                     <CheckCircle2 className="w-3.5 h-3.5" /> Passwords match!
@@ -717,7 +716,7 @@ export const ProfilePage: React.FC = () => {
                     <AlertCircle className="w-3.5 h-3.5" /> Passwords do not match yet
                   </span>
                 ) : (
-                  <span className="text-gray-400">
+                  <span className="text-[#8D8D8D]">
                     Enter the same password in the confirmation field (min. 6 characters).
                   </span>
                 )}
@@ -728,16 +727,16 @@ export const ProfilePage: React.FC = () => {
           {/* =========================================================
               SECTION 4: RESPONSIVE ACTION BAR & DIRTY STATE FOOTER
           ========================================================= */}
-          <div className="pt-6 border-t border-white/10 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3">
-            <div className="flex items-center justify-center sm:justify-start gap-2 text-xs text-gray-400">
+          <div className="pt-6 border-t border-[#262626] flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3">
+            <div className="flex items-center justify-center sm:justify-start gap-2 text-xs font-mono text-[#8D8D8D]">
               {isDirty ? (
-                <span className="inline-flex items-center gap-1.5 text-amber-300 font-medium">
-                  <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
+                <span className="inline-flex items-center gap-1.5 text-[#EEEEEE] font-medium">
+                  <span className="w-2 h-2 rounded-full bg-[#EEEEEE] animate-pulse" />
                   Unsaved changes pending
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1.5 text-gray-400">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                <span className="inline-flex items-center gap-1.5 text-[#8D8D8D]">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#4ADE80]" />
                   Profile up to date
                 </span>
               )}
@@ -751,8 +750,8 @@ export const ProfilePage: React.FC = () => {
                   size="md"
                   onClick={handleReset}
                   disabled={saving}
-                  icon={<RotateCcw className="w-4 h-4 text-gray-400" />}
-                  className="rounded-xl w-full sm:w-auto text-xs sm:text-sm"
+                  icon={<RotateCcw className="w-4 h-4 text-[#8D8D8D]" />}
+                  className="w-full sm:w-auto text-xs sm:text-sm"
                 >
                   Discard Changes
                 </Button>
@@ -765,7 +764,7 @@ export const ProfilePage: React.FC = () => {
                 loading={saving}
                 disabled={!isDirty || saving}
                 icon={<Save className="w-4 h-4" />}
-                className="rounded-xl w-full sm:w-auto text-xs sm:text-sm shadow-glow-primary font-semibold"
+                className="w-full sm:w-auto text-xs sm:text-sm font-semibold"
               >
                 Save Profile Changes
               </Button>

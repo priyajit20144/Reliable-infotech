@@ -56,20 +56,20 @@ export const AdminDeleteProjectModal: React.FC<AdminDeleteProjectModalProps> = (
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 10 }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
-            className="relative w-full max-w-lg max-h-[92vh] flex flex-col rounded-3xl bg-[#0F172A] border border-rose-500/30 shadow-2xl p-5 sm:p-7 z-10 my-auto overflow-y-auto text-left"
+            className="relative w-full max-w-lg max-h-[92vh] flex flex-col rounded-2xl bg-[#121212] border border-[#363636] shadow-2xl p-5 sm:p-7 z-10 my-auto overflow-y-auto text-left"
             role="dialog"
             aria-modal="true"
           >
-            {/* Ambient warning radial glow */}
-            <div className="absolute -top-24 -right-24 w-60 h-60 rounded-full bg-rose-600/20 blur-[80px] pointer-events-none" />
-            <div className="absolute -bottom-20 -left-20 w-60 h-60 rounded-full bg-amber-600/10 blur-[80px] pointer-events-none" />
+            {/* Ambient subtle radial glow */}
+            <div className="absolute -top-24 -right-24 w-60 h-60 rounded-full bg-white/[0.04] blur-[80px] pointer-events-none" />
+            <div className="absolute -bottom-20 -left-20 w-60 h-60 rounded-full bg-rose-600/10 blur-[80px] pointer-events-none" />
 
             {/* Close button */}
             <button
               type="button"
               onClick={onClose}
               disabled={isDeleting}
-              className="absolute top-4 right-4 sm:top-5 sm:right-5 p-2 rounded-xl text-gray-400 hover:text-white hover:bg-white/10 transition-colors disabled:opacity-50"
+              className="absolute top-4 right-4 sm:top-5 sm:right-5 p-2 rounded-xl text-[#A1A1AA] hover:text-white hover:bg-[#1E1E1E] transition-colors disabled:opacity-50"
               aria-label="Close dialog"
             >
               <X className="w-5 h-5" />
@@ -77,7 +77,7 @@ export const AdminDeleteProjectModal: React.FC<AdminDeleteProjectModalProps> = (
 
             {/* Header */}
             <div className="flex items-start gap-3.5 sm:gap-4 mb-4 sm:mb-5 relative z-10 pr-8">
-              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-400 shrink-0 shadow-lg shadow-rose-950/40">
+              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-400 shrink-0">
                 <Trash2 className="w-5 h-5 sm:w-6 sm:h-6" />
               </div>
               <div>
@@ -88,14 +88,14 @@ export const AdminDeleteProjectModal: React.FC<AdminDeleteProjectModalProps> = (
                 <h3 className="text-lg sm:text-xl font-extrabold text-white tracking-tight">
                   Delete Showcase Project
                 </h3>
-                <p className="text-xs text-gray-400 mt-0.5">
+                <p className="text-xs text-[#A1A1AA] mt-0.5">
                   Permanently remove this project from your database & catalog
                 </p>
               </div>
             </div>
 
             {/* Project Preview Card */}
-            <div className="relative z-10 p-3 sm:p-3.5 rounded-2xl bg-[#0B0F19]/90 border border-white/10 mb-4 sm:mb-5 flex items-center gap-3 sm:gap-3.5">
+            <div className="relative z-10 p-3 sm:p-3.5 rounded-xl bg-[#181818] border border-[#262626] mb-4 sm:mb-5 flex items-center gap-3 sm:gap-3.5">
               <img
                 src={
                   project.thumbnail ||
@@ -108,17 +108,17 @@ export const AdminDeleteProjectModal: React.FC<AdminDeleteProjectModalProps> = (
               <div className="flex-1 min-w-0">
                 <h4 className="text-xs sm:text-sm font-bold text-white truncate">{project.title}</h4>
                 <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 mt-1">
-                  <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-white/5 text-gray-300 border border-white/10">
+                  <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-[#222222] text-[#C9C9C9] border border-[#363636]">
                     {project.category}
                   </span>
                   {project.price ? (
-                    <span className="text-xs font-mono font-bold text-emerald-400">
+                    <span className="text-xs font-mono font-bold text-[#EEEEEE]">
                       ${project.price.toLocaleString()}
                     </span>
                   ) : null}
                 </div>
-                <p className="text-[10px] sm:text-[11px] text-gray-400 truncate mt-1">
-                  ID: <code className="text-indigo-300 font-mono">{project._id || project.slug}</code>
+                <p className="text-[10px] sm:text-[11px] text-[#8D8D8D] truncate mt-1">
+                  ID: <code className="text-[#EEEEEE] font-mono">{project._id || project.slug}</code>
                 </p>
               </div>
             </div>

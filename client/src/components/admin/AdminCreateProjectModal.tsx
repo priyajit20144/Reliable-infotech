@@ -57,10 +57,10 @@ export const AdminCreateProjectModal: React.FC<AdminCreateProjectModalProps> = (
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div className="fixed inset-0 bg-black/80 backdrop-blur-sm" onClick={onClose} />
-      <div className="relative w-full max-w-xl rounded-3xl bg-[#0F172A] border border-slate-700/80 shadow-2xl overflow-hidden z-10 animate-in zoom-in-95 duration-200">
-        <div className="p-5 sm:p-6 border-b border-slate-800 flex items-center justify-between">
+      <div className="relative w-full max-w-xl rounded-2xl bg-[#121212] border border-[#363636] shadow-2xl overflow-hidden z-10 animate-in zoom-in-95 duration-200">
+        <div className="p-5 sm:p-6 border-b border-[#262626] flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-purple-600/20 text-purple-400 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-lg bg-[#181818] border border-[#262626] text-[#EEEEEE] flex items-center justify-center">
               <Plus className="w-4 h-4" />
             </div>
             <h3 className="font-extrabold text-base sm:text-lg text-white">
@@ -69,7 +69,7 @@ export const AdminCreateProjectModal: React.FC<AdminCreateProjectModalProps> = (
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+            className="p-1.5 rounded-lg text-[#A1A1AA] hover:text-white hover:bg-[#1E1E1E] transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -77,24 +77,24 @@ export const AdminCreateProjectModal: React.FC<AdminCreateProjectModalProps> = (
 
         <form onSubmit={handleSubmit} className="p-5 sm:p-6 space-y-4 max-h-[75vh] overflow-y-auto">
           <div>
-            <label className="text-xs text-slate-400 font-medium block mb-1">Project Title</label>
+            <label className="text-xs text-[#A1A1AA] font-medium block mb-1">Project Title</label>
             <input
               type="text"
               required
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g. NexusCloud Analytics Platform"
-              className="w-full bg-[#111827] text-xs text-white rounded-xl px-3 py-2 border border-slate-700 focus:outline-none focus:border-blue-500"
+              className="w-full bg-[#181818] text-xs text-[#EEEEEE] rounded-xl px-3 py-2 border border-[#262626] placeholder:text-[#71717A] focus:outline-none focus:border-[#EEEEEE]"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-xs text-slate-400 font-medium block mb-1">Category</label>
+              <label className="text-xs text-[#A1A1AA] font-medium block mb-1">Category</label>
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full bg-[#111827] text-xs text-white rounded-xl px-3 py-2 border border-slate-700 focus:outline-none focus:border-blue-500"
+                className="w-full bg-[#181818] text-xs text-[#EEEEEE] rounded-xl px-3 py-2 border border-[#262626] focus:outline-none focus:border-[#EEEEEE]"
               >
                 <option value="E-commerce">E-commerce</option>
                 <option value="Portfolio">Portfolio</option>
@@ -108,74 +108,74 @@ export const AdminCreateProjectModal: React.FC<AdminCreateProjectModalProps> = (
             </div>
 
             <div>
-              <label className="text-xs text-slate-400 font-medium block mb-1">Price ($ USD)</label>
+              <label className="text-xs text-[#A1A1AA] font-medium block mb-1">Price ($ USD)</label>
               <input
                 type="number"
                 value={price}
                 onChange={(e) => setPrice(Number(e.target.value))}
-                className="w-full bg-[#111827] text-xs text-white rounded-xl px-3 py-2 border border-slate-700 focus:outline-none focus:border-blue-500"
+                className="w-full bg-[#181818] text-xs text-[#EEEEEE] rounded-xl px-3 py-2 border border-[#262626] placeholder:text-[#71717A] focus:outline-none focus:border-[#EEEEEE]"
               />
             </div>
           </div>
 
           <div>
-            <label className="text-xs text-slate-400 font-medium block mb-1">Short Description</label>
+            <label className="text-xs text-[#A1A1AA] font-medium block mb-1">Short Description</label>
             <input
               type="text"
               required
               value={shortDesc}
               onChange={(e) => setShortDesc(e.target.value)}
               placeholder="Brief overview for catalog cards..."
-              className="w-full bg-[#111827] text-xs text-white rounded-xl px-3 py-2 border border-slate-700 focus:outline-none focus:border-blue-500"
+              className="w-full bg-[#181818] text-xs text-[#EEEEEE] rounded-xl px-3 py-2 border border-[#262626] placeholder:text-[#71717A] focus:outline-none focus:border-[#EEEEEE]"
             />
           </div>
 
           <div>
-            <label className="text-xs text-slate-400 font-medium block mb-1">Tech Stack (comma separated)</label>
+            <label className="text-xs text-[#A1A1AA] font-medium block mb-1">Tech Stack (comma separated)</label>
             <input
               type="text"
               value={tech}
               onChange={(e) => setTech(e.target.value)}
               placeholder="React, TypeScript, Tailwind CSS, Node.js"
-              className="w-full bg-[#111827] text-xs text-white rounded-xl px-3 py-2 border border-slate-700 focus:outline-none focus:border-blue-500"
+              className="w-full bg-[#181818] text-xs text-[#EEEEEE] rounded-xl px-3 py-2 border border-[#262626] placeholder:text-[#71717A] focus:outline-none focus:border-[#EEEEEE]"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-xs text-slate-400 font-medium block mb-1">Live Demo URL</label>
+              <label className="text-xs text-[#A1A1AA] font-medium block mb-1">Live Demo URL</label>
               <input
                 type="url"
                 value={demoUrl}
                 onChange={(e) => setDemoUrl(e.target.value)}
                 placeholder="https://..."
-                className="w-full bg-[#111827] text-xs text-white rounded-xl px-3 py-2 border border-slate-700 focus:outline-none focus:border-blue-500"
+                className="w-full bg-[#181818] text-xs text-[#EEEEEE] rounded-xl px-3 py-2 border border-[#262626] placeholder:text-[#71717A] focus:outline-none focus:border-[#EEEEEE]"
               />
             </div>
             <div>
-              <label className="text-xs text-slate-400 font-medium block mb-1">GitHub URL</label>
+              <label className="text-xs text-[#A1A1AA] font-medium block mb-1">GitHub URL</label>
               <input
                 type="url"
                 value={githubUrl}
                 onChange={(e) => setGithubUrl(e.target.value)}
                 placeholder="https://github.com/..."
-                className="w-full bg-[#111827] text-xs text-white rounded-xl px-3 py-2 border border-slate-700 focus:outline-none focus:border-blue-500"
+                className="w-full bg-[#181818] text-xs text-[#EEEEEE] rounded-xl px-3 py-2 border border-[#262626] placeholder:text-[#71717A] focus:outline-none focus:border-[#EEEEEE]"
               />
             </div>
           </div>
 
-          <div className="pt-3 border-t border-slate-800 flex items-center justify-end gap-3">
+          <div className="pt-3 border-t border-[#262626] flex items-center justify-end gap-3">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+              className="px-4 py-2 rounded-xl text-xs font-semibold text-[#A1A1AA] hover:text-white hover:bg-[#1E1E1E] transition-colors"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="px-5 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold shadow-lg shadow-purple-600/30 transition-all flex items-center gap-1.5"
+              className="px-5 py-2 rounded-xl bg-[#EEEEEE] hover:bg-white text-[#121212] text-xs font-bold shadow-lg transition-all flex items-center gap-1.5"
             >
               <Check className="w-4 h-4" />
               <span>{saving ? 'Creating...' : 'Publish to Showcase'}</span>

@@ -61,23 +61,23 @@ export const AdminSettingsView: React.FC = () => {
     <div className="space-y-6 max-w-5xl mx-auto animate-in fade-in duration-300">
       {/* Toast Notification */}
       {showSavedToast && (
-        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-3 rounded-2xl bg-emerald-600 text-white text-xs font-bold shadow-2xl shadow-emerald-600/40 animate-in slide-in-from-bottom duration-200">
+        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-3 rounded bg-[#EEEEEE] text-[#121212] text-xs font-mono font-bold shadow-2xl animate-in slide-in-from-bottom duration-200">
           <Check className="w-4 h-4" />
           <span>Settings saved successfully!</span>
         </div>
       )}
 
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 sm:p-6 rounded-3xl bg-[#0D1527] border border-slate-800">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 sm:p-6 rounded bg-[#121212] border border-[#262626]">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-blue-600/20 text-blue-400 flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded bg-[#181818] border border-[#363636] text-[#EEEEEE] flex items-center justify-center shrink-0">
             <Settings className="w-5 h-5" />
           </div>
           <div>
-            <h2 className="text-xl font-extrabold text-white tracking-tight">
+            <h2 className="text-xl font-medium text-white tracking-tight">
               Platform & System Settings
             </h2>
-            <p className="text-xs text-slate-400 mt-0.5">
+            <p className="text-xs text-[#8D8D8D] mt-0.5 font-mono">
               Configure global workspace parameters, API keys, security protocols, and email gateways
             </p>
           </div>
@@ -86,7 +86,7 @@ export const AdminSettingsView: React.FC = () => {
         <button
           onClick={handleSave}
           disabled={saving}
-          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 active:scale-95 text-white text-xs font-bold shadow-lg shadow-blue-600/30 transition-all w-full sm:w-auto shrink-0"
+          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-[#EEEEEE] hover:bg-white active:scale-95 text-[#121212] text-xs font-bold shadow-sm transition-all w-full sm:w-auto shrink-0"
         >
           {saving ? (
             <RefreshCw className="w-4 h-4 animate-spin" />
@@ -99,58 +99,58 @@ export const AdminSettingsView: React.FC = () => {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* 1. General Configuration */}
-        <div className="rounded-3xl bg-[#0D1527] border border-slate-800 p-5 sm:p-6 space-y-4">
-          <div className="flex items-center gap-2.5 pb-3 border-b border-slate-800">
-            <Globe className="w-4 h-4 text-blue-400" />
-            <h3 className="font-bold text-sm text-white">General Parameters</h3>
+        <div className="rounded bg-[#121212] border border-[#262626] p-5 sm:p-6 space-y-4">
+          <div className="flex items-center gap-2.5 pb-3 border-b border-[#262626]">
+            <Globe className="w-4 h-4 text-[#EEEEEE]" />
+            <h3 className="font-semibold text-sm text-white">General Parameters</h3>
           </div>
 
           <div className="space-y-3.5">
             <div>
-              <label className="text-xs text-slate-400 font-medium block mb-1">
+              <label className="text-xs font-mono text-[#A1A1AA] block mb-1">
                 Platform Name
               </label>
               <input
                 type="text"
                 value={platformName}
                 onChange={(e) => setPlatformName(e.target.value)}
-                className="w-full bg-[#111827] text-xs text-white rounded-xl px-3.5 py-2.5 border border-slate-700/80 focus:outline-none focus:border-blue-500"
+                className="w-full bg-[#181818] text-xs text-white rounded px-3.5 py-2.5 border border-[#262626] focus:outline-none focus:border-[#EEEEEE]"
               />
             </div>
 
             <div>
-              <label className="text-xs text-slate-400 font-medium block mb-1">
+              <label className="text-xs font-mono text-[#A1A1AA] block mb-1">
                 Brand Tagline
               </label>
               <input
                 type="text"
                 value={tagline}
                 onChange={(e) => setTagline(e.target.value)}
-                className="w-full bg-[#111827] text-xs text-white rounded-xl px-3.5 py-2.5 border border-slate-700/80 focus:outline-none focus:border-blue-500"
+                className="w-full bg-[#181818] text-xs text-white rounded px-3.5 py-2.5 border border-[#262626] focus:outline-none focus:border-[#EEEEEE]"
               />
             </div>
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="text-xs text-slate-400 font-medium block mb-1">
+                <label className="text-xs font-mono text-[#A1A1AA] block mb-1">
                   Support Email
                 </label>
                 <input
                   type="email"
                   value={supportEmail}
                   onChange={(e) => setSupportEmail(e.target.value)}
-                  className="w-full bg-[#111827] text-xs text-white rounded-xl px-3 py-2 border border-slate-700/80 focus:outline-none focus:border-blue-500"
+                  className="w-full bg-[#181818] text-xs text-white rounded px-3 py-2 border border-[#262626] focus:outline-none focus:border-[#EEEEEE]"
                 />
               </div>
 
               <div>
-                <label className="text-xs text-slate-400 font-medium block mb-1">
+                <label className="text-xs font-mono text-[#A1A1AA] block mb-1">
                   Currency
                 </label>
                 <select
                   value={currency}
                   onChange={(e) => setCurrency(e.target.value)}
-                  className="w-full bg-[#111827] text-xs text-white rounded-xl px-3 py-2 border border-slate-700/80 focus:outline-none focus:border-blue-500"
+                  className="w-full bg-[#181818] text-xs text-white rounded px-3 py-2 border border-[#262626] focus:outline-none focus:border-[#EEEEEE]"
                 >
                   <option value="USD ($)">USD ($)</option>
                   <option value="EUR (€)">EUR (€)</option>
@@ -161,23 +161,23 @@ export const AdminSettingsView: React.FC = () => {
             </div>
 
             {/* Maintenance Mode Toggle */}
-            <div className="pt-3 border-t border-slate-800/80 flex items-center justify-between">
+            <div className="pt-3 border-t border-[#262626] flex items-center justify-between">
               <div>
                 <p className="text-xs font-bold text-white">Maintenance Mode</p>
-                <p className="text-[11px] text-slate-400">
+                <p className="text-[11px] text-[#8D8D8D]">
                   Direct public visitors to a maintenance status landing screen
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setMaintenanceMode(!maintenanceMode)}
-                className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-                  maintenanceMode ? 'bg-amber-500' : 'bg-slate-700'
+                className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border border-[#363636] transition-colors duration-200 ease-in-out focus:outline-none ${
+                  maintenanceMode ? 'bg-[#EEEEEE]' : 'bg-[#262626]'
                 }`}
               >
                 <span
-                  className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-lg ring-0 transition duration-200 ease-in-out ${
-                    maintenanceMode ? 'translate-x-5' : 'translate-x-0'
+                  className={`pointer-events-none inline-block h-5 w-5 transform rounded-full shadow-lg ring-0 transition duration-200 ease-in-out ${
+                    maintenanceMode ? 'translate-x-5 bg-[#121212]' : 'translate-x-0 bg-[#8D8D8D]'
                   }`}
                 />
               </button>
@@ -186,10 +186,10 @@ export const AdminSettingsView: React.FC = () => {
         </div>
 
         {/* 2. Security & Access Protocols */}
-        <div className="rounded-3xl bg-[#0D1527] border border-slate-800 p-5 sm:p-6 space-y-4">
-          <div className="flex items-center gap-2.5 pb-3 border-b border-slate-800">
-            <Shield className="w-4 h-4 text-emerald-400" />
-            <h3 className="font-bold text-sm text-white">Security & Access Protocols</h3>
+        <div className="rounded bg-[#121212] border border-[#262626] p-5 sm:p-6 space-y-4">
+          <div className="flex items-center gap-2.5 pb-3 border-b border-[#262626]">
+            <Shield className="w-4 h-4 text-[#EEEEEE]" />
+            <h3 className="font-semibold text-sm text-white">Security & Access Protocols</h3>
           </div>
 
           <div className="space-y-4">
@@ -197,20 +197,20 @@ export const AdminSettingsView: React.FC = () => {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-xs font-bold text-white">Enforce Two-Factor Auth (2FA)</p>
-                <p className="text-[11px] text-slate-400">
+                <p className="text-[11px] text-[#8D8D8D]">
                   Require authenticator TOTP validation for all Admin accounts
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setTwoFactorAuth(!twoFactorAuth)}
-                className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-                  twoFactorAuth ? 'bg-emerald-500' : 'bg-slate-700'
+                className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border border-[#363636] transition-colors duration-200 ease-in-out focus:outline-none ${
+                  twoFactorAuth ? 'bg-[#EEEEEE]' : 'bg-[#262626]'
                 }`}
               >
                 <span
-                  className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-lg ring-0 transition duration-200 ease-in-out ${
-                    twoFactorAuth ? 'translate-x-5' : 'translate-x-0'
+                  className={`pointer-events-none inline-block h-5 w-5 transform rounded-full shadow-lg ring-0 transition duration-200 ease-in-out ${
+                    twoFactorAuth ? 'translate-x-5 bg-[#121212]' : 'translate-x-0 bg-[#8D8D8D]'
                   }`}
                 />
               </button>
@@ -218,13 +218,13 @@ export const AdminSettingsView: React.FC = () => {
 
             {/* Session Timeout */}
             <div>
-              <label className="text-xs text-slate-400 font-medium block mb-1">
+              <label className="text-xs font-mono text-[#A1A1AA] block mb-1">
                 Admin Session Timeout
               </label>
               <select
                 value={sessionTimeout}
                 onChange={(e) => setSessionTimeout(e.target.value)}
-                className="w-full bg-[#111827] text-xs text-white rounded-xl px-3 py-2 border border-slate-700/80 focus:outline-none focus:border-blue-500"
+                className="w-full bg-[#181818] text-xs text-white rounded px-3 py-2 border border-[#262626] focus:outline-none focus:border-[#EEEEEE]"
               >
                 <option value="1_hour">1 Hour</option>
                 <option value="8_hours">8 Hours</option>
@@ -234,23 +234,23 @@ export const AdminSettingsView: React.FC = () => {
             </div>
 
             {/* Audit Log Switch */}
-            <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between">
+            <div className="pt-2 border-t border-[#262626] flex items-center justify-between">
               <div>
                 <p className="text-xs font-bold text-white">Immutable Audit Logging</p>
-                <p className="text-[11px] text-slate-400">
+                <p className="text-[11px] text-[#8D8D8D]">
                   Record all mutation logs and administrative privilege actions
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setAuditLogging(!auditLogging)}
-                className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-                  auditLogging ? 'bg-blue-600' : 'bg-slate-700'
+                className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border border-[#363636] transition-colors duration-200 ease-in-out focus:outline-none ${
+                  auditLogging ? 'bg-[#EEEEEE]' : 'bg-[#262626]'
                 }`}
               >
                 <span
-                  className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-lg ring-0 transition duration-200 ease-in-out ${
-                    auditLogging ? 'translate-x-5' : 'translate-x-0'
+                  className={`pointer-events-none inline-block h-5 w-5 transform rounded-full shadow-lg ring-0 transition duration-200 ease-in-out ${
+                    auditLogging ? 'translate-x-5 bg-[#121212]' : 'translate-x-0 bg-[#8D8D8D]'
                   }`}
                 />
               </button>
@@ -259,15 +259,15 @@ export const AdminSettingsView: React.FC = () => {
         </div>
 
         {/* 3. API & Webhook Integrations */}
-        <div className="rounded-3xl bg-[#0D1527] border border-slate-800 p-5 sm:p-6 space-y-4">
-          <div className="flex items-center gap-2.5 pb-3 border-b border-slate-800">
-            <Key className="w-4 h-4 text-purple-400" />
-            <h3 className="font-bold text-sm text-white">API Keys & Webhooks</h3>
+        <div className="rounded bg-[#121212] border border-[#262626] p-5 sm:p-6 space-y-4">
+          <div className="flex items-center gap-2.5 pb-3 border-b border-[#262626]">
+            <Key className="w-4 h-4 text-[#EEEEEE]" />
+            <h3 className="font-semibold text-sm text-white">API Keys & Webhooks</h3>
           </div>
 
           <div className="space-y-3.5">
             <div>
-              <label className="text-xs text-slate-400 font-medium block mb-1">
+              <label className="text-xs font-mono text-[#A1A1AA] block mb-1">
                 Live Production API Key
               </label>
               <div className="flex items-center gap-2">
@@ -275,16 +275,16 @@ export const AdminSettingsView: React.FC = () => {
                   type="password"
                   readOnly
                   value={apiKey}
-                  className="flex-1 bg-[#111827] text-xs font-mono text-slate-300 rounded-xl px-3 py-2 border border-slate-700/80"
+                  className="flex-1 bg-[#181818] text-xs font-mono text-[#C9C9C9] rounded px-3 py-2 border border-[#262626]"
                 />
                 <button
                   onClick={handleCopyKey}
-                  className="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 flex items-center gap-1.5 transition-colors"
+                  className="px-3 py-2 rounded bg-[#181818] hover:bg-[#222222] border border-[#262626] text-xs font-mono font-semibold text-[#EEEEEE] flex items-center gap-1.5 transition-colors"
                 >
                   {copiedKey ? (
-                    <Check className="w-3.5 h-3.5 text-emerald-400" />
+                    <Check className="w-3.5 h-3.5 text-[#4ADE80]" />
                   ) : (
-                    <Copy className="w-3.5 h-3.5 text-slate-400" />
+                    <Copy className="w-3.5 h-3.5 text-[#8D8D8D]" />
                   )}
                   <span>{copiedKey ? 'Copied' : 'Copy'}</span>
                 </button>
@@ -292,25 +292,25 @@ export const AdminSettingsView: React.FC = () => {
             </div>
 
             <div>
-              <label className="text-xs text-slate-400 font-medium block mb-1">
+              <label className="text-xs font-mono text-[#A1A1AA] block mb-1">
                 Inbound Lead Webhook URL
               </label>
               <input
                 type="url"
                 value={webhookUrl}
                 onChange={(e) => setWebhookUrl(e.target.value)}
-                className="w-full bg-[#111827] text-xs font-mono text-white rounded-xl px-3 py-2 border border-slate-700/80 focus:outline-none focus:border-blue-500"
+                className="w-full bg-[#181818] text-xs font-mono text-white rounded px-3 py-2 border border-[#262626] focus:outline-none focus:border-[#EEEEEE]"
               />
             </div>
 
             {/* MongoDB AI Model APIs Gateway */}
-            <div className="pt-3 border-t border-slate-800/80">
+            <div className="pt-3 border-t border-[#262626]">
               <div className="flex items-center justify-between mb-1.5">
-                <label className="text-xs text-slate-300 font-bold flex items-center gap-1.5">
+                <label className="text-xs text-[#C9C9C9] font-bold flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-emerald-400" />
                   <span>MongoDB Atlas AI Model API (Voyage AI)</span>
                 </label>
-                <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full">
+                <span className="text-[10px] font-mono text-[#4ADE80] bg-[#142319] border border-[#1D3B26] px-2 py-0.5 rounded">
                   ai.mongodb.com
                 </span>
               </div>
@@ -319,45 +319,45 @@ export const AdminSettingsView: React.FC = () => {
                   type="password"
                   readOnly
                   value="ai-zYNdkjNOzf6tUB48MbcgvmqBclTJXpwcXVMbqRX1JW_"
-                  className="flex-1 bg-[#111827] text-xs font-mono text-slate-300 rounded-xl px-3 py-2 border border-slate-700/80"
+                  className="flex-1 bg-[#181818] text-xs font-mono text-[#C9C9C9] rounded px-3 py-2 border border-[#262626]"
                 />
-                <span className="self-start sm:self-auto px-2.5 py-1.5 rounded-xl bg-purple-500/10 border border-purple-500/30 text-purple-300 text-[11px] font-semibold shrink-0">
+                <span className="self-start sm:self-auto px-2.5 py-1.5 rounded bg-[#181818] border border-[#363636] text-[#EEEEEE] text-[11px] font-mono font-semibold shrink-0">
                   Embeddings Ready
                 </span>
               </div>
-              <p className="text-[10px] text-slate-400 mt-1">
-                Connected to Voyage-3 and Rerank-2 models for vector embeddings & neural search.
+              <p className="text-[10px] text-[#71717A] mt-1 font-mono">
+                Connected to Voyage-3 and Rerank-2 models for vector embeddings &amp; neural search.
               </p>
             </div>
           </div>
         </div>
 
         {/* 4. Diagnostics & System Operations */}
-        <div className="rounded-3xl bg-[#0D1527] border border-slate-800 p-5 sm:p-6 space-y-4">
-          <div className="flex items-center gap-2.5 pb-3 border-b border-slate-800">
-            <Database className="w-4 h-4 text-cyan-400" />
-            <h3 className="font-bold text-sm text-white">Database & Diagnostics</h3>
+        <div className="rounded bg-[#121212] border border-[#262626] p-5 sm:p-6 space-y-4">
+          <div className="flex items-center gap-2.5 pb-3 border-b border-[#262626]">
+            <Database className="w-4 h-4 text-[#EEEEEE]" />
+            <h3 className="font-semibold text-sm text-white">Database & Diagnostics</h3>
           </div>
 
           <div className="space-y-3">
-            <div className="flex items-center justify-between p-3 rounded-xl bg-[#111827] border border-slate-800">
+            <div className="flex items-center justify-between p-3 rounded bg-[#181818] border border-[#262626]">
               <div>
                 <p className="text-xs font-bold text-white">MongoDB Cluster (v7.0)</p>
-                <p className="text-[10px] text-slate-400">Replication healthy • 12ms ping</p>
+                <p className="text-[10px] text-[#8D8D8D] font-mono">Replication healthy • 12ms ping</p>
               </div>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+              <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#142319] text-[#4ADE80] border border-[#1D3B26]">
                 Connected
               </span>
             </div>
 
-            <div className="flex items-center justify-between p-3 rounded-xl bg-[#111827] border border-slate-800">
+            <div className="flex items-center justify-between p-3 rounded bg-[#181818] border border-[#262626]">
               <div>
                 <p className="text-xs font-bold text-white">Redis Edge Cache</p>
-                <p className="text-[10px] text-slate-400">Memory: 24.8 MB • 98.4% hit rate</p>
+                <p className="text-[10px] text-[#8D8D8D] font-mono">Memory: 24.8 MB • 98.4% hit rate</p>
               </div>
               <button
                 onClick={() => alert('Redis cache flushed successfully!')}
-                className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-slate-300 transition-colors"
+                className="px-2.5 py-1 rounded bg-[#222222] hover:bg-[#2E2E2E] border border-[#363636] text-[11px] font-mono font-semibold text-[#EEEEEE] transition-colors"
               >
                 Flush Cache
               </button>
@@ -366,7 +366,7 @@ export const AdminSettingsView: React.FC = () => {
             <div className="pt-2">
               <button
                 onClick={() => alert('Audit logs backup download started!')}
-                className="w-full py-2 px-3 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 flex items-center justify-center gap-2 transition-colors"
+                className="w-full py-2 px-3 rounded bg-[#181818] hover:bg-[#222222] border border-[#262626] text-xs font-mono font-semibold text-[#EEEEEE] flex items-center justify-center gap-2 transition-colors"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>Export System Audit Log Backup (.json)</span>

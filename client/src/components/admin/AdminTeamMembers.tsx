@@ -88,14 +88,14 @@ export const AdminTeamMembers: React.FC<AdminTeamMembersProps> = ({ onViewAll })
 
       {/* Members 2x2 or empty state */}
       {members.length === 0 ? (
-        <div className="py-8 text-center text-xs text-slate-400 flex flex-col items-center justify-center flex-1">
-          <p className="font-semibold text-slate-300">No Team Members Configured</p>
-          <p className="text-[11px] text-slate-500 mt-1 max-w-xs leading-relaxed">
+        <div className="py-8 text-center text-xs text-[#A1A1AA] flex flex-col items-center justify-center flex-1">
+          <p className="font-semibold text-[#EEEEEE]">No Team Members Configured</p>
+          <p className="text-[11px] text-[#71717A] mt-1 max-w-xs leading-relaxed">
             All demo members have been removed. Add your real team members in the Team section.
           </p>
           <button
             onClick={onViewAll}
-            className="mt-3.5 px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-[11px] font-bold shadow-md shadow-blue-600/30 transition-all flex items-center gap-1.5 active:scale-95"
+            className="mt-3.5 px-3.5 py-1.5 rounded-xl bg-[#EEEEEE] hover:bg-white text-[#121212] text-[11px] font-bold shadow-md transition-all flex items-center gap-1.5 active:scale-95"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Add Team Member</span>

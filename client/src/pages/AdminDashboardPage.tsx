@@ -524,26 +524,68 @@ export const AdminDashboardPage: React.FC = () => {
   const getStatusBadge = (status: CustomRequestStatus) => {
     switch (status) {
       case 'NEW':
-        return <Badge variant="purple" size="sm" dot>NEW</Badge>;
+        return (
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#EEEEEE] text-[#121212] border border-white">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#121212]" />
+            NEW
+          </span>
+        );
       case 'IN_DEVELOPMENT':
-        return <Badge variant="sky" size="sm" dot>In Development</Badge>;
+        return (
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#262626] text-white border border-[#444444]">
+            <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+            In Development
+          </span>
+        );
       case 'UNDER_REVIEW':
-        return <Badge variant="amber" size="sm" dot>Under Review</Badge>;
+        return (
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#222222] text-[#EEEEEE] border border-[#363636]">
+            Under Review
+          </span>
+        );
       case 'REQUIREMENTS':
-        return <Badge variant="purple" size="sm">Requirements</Badge>;
+        return (
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#1E1E1E] text-[#D4D4D8] border border-[#363636]">
+            Requirements
+          </span>
+        );
       case 'QUOTATION':
-        return <Badge variant="purple" size="sm">Quotation</Badge>;
+        return (
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#1E1E1E] text-[#D4D4D8] border border-[#363636]">
+            Quotation
+          </span>
+        );
       case 'APPROVED':
-        return <Badge variant="emerald" size="sm">Approved</Badge>;
+        return (
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#262626] text-[#EEEEEE] border border-[#52525B]">
+            Approved
+          </span>
+        );
       case 'TESTING':
-        return <Badge variant="sky" size="sm">Testing</Badge>;
+        return (
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#181818] text-[#D4D4D8] border border-[#363636]">
+            Testing
+          </span>
+        );
       case 'COMPLETED':
       case 'DELIVERED':
-        return <Badge variant="emerald" size="sm">Delivered</Badge>;
+        return (
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#EEEEEE] text-[#121212] border border-white">
+            Delivered
+          </span>
+        );
       case 'CANCELLED':
-        return <Badge variant="gray" size="sm">Cancelled</Badge>;
+        return (
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-[#181818] text-[#71717A] border border-[#262626]">
+            Cancelled
+          </span>
+        );
       default:
-        return <Badge variant="gray" size="sm">{status}</Badge>;
+        return (
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-[#181818] text-[#C9C9C9] border border-[#262626]">
+            {status}
+          </span>
+        );
     }
   };
 
@@ -552,11 +594,11 @@ export const AdminDashboardPage: React.FC = () => {
       case 'URGENT':
         return <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-500/20 text-red-400 border border-red-500/30">URGENT</span>;
       case 'HIGH':
-        return <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30">HIGH</span>;
+        return <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#EEEEEE] text-[#121212] border border-white">HIGH</span>;
       case 'LOW':
-        return <span className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-gray-500/20 text-gray-400 border border-gray-500/30">LOW</span>;
+        return <span className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-[#181818] text-[#8D8D8D] border border-[#262626]">LOW</span>;
       default:
-        return <span className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-indigo-500/20 text-indigo-400 border border-indigo-500/30">MEDIUM</span>;
+        return <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#262626] text-[#D4D4D8] border border-[#363636]">MEDIUM</span>;
     }
   };
 
@@ -657,11 +699,11 @@ export const AdminDashboardPage: React.FC = () => {
 
       {/* Sub-tabs header with "Back to Dashboard" when navigating details */}
       {activeTab !== 'dashboard' && (
-        <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3 pb-3 border-b border-slate-800 animate-in fade-in duration-200">
+        <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3 pb-3 border-b border-[#262626] animate-in fade-in duration-200">
           <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 min-w-0">
             <button
               onClick={() => handleTabChange('dashboard')}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-xs font-semibold text-slate-300 hover:text-white border border-slate-700 transition-colors shadow-sm shrink-0"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#181818] hover:bg-[#262626] text-xs font-semibold text-[#C9C9C9] hover:text-white border border-[#262626] transition-colors shadow-sm shrink-0"
             >
               <ChevronLeft className="w-4 h-4" />
               <span>Back to Dashboard</span>
@@ -693,7 +735,7 @@ export const AdminDashboardPage: React.FC = () => {
             </h2>
           </div>
 
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-2 xl:pb-0 scrollbar-thin scrollbar-thumb-slate-800 -mx-1 px-1 text-xs shrink-0 max-w-full">
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-2 xl:pb-0 scrollbar-thin scrollbar-thumb-[#262626] -mx-1 px-1 text-xs shrink-0 max-w-full">
             {[
               { id: 'requests', label: `Requests (${requests.length})` },
               { id: 'inquiries', label: `Inquiries (${inquiries.length})` },
@@ -712,8 +754,8 @@ export const AdminDashboardPage: React.FC = () => {
                 onClick={() => handleTabChange(tab.id)}
                 className={`px-3 py-1.5 rounded-xl font-semibold transition-all whitespace-nowrap ${
                   activeTab === tab.id
-                    ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30 font-bold'
-                    : 'text-slate-400 hover:text-white bg-slate-800/40 hover:bg-slate-800'
+                    ? 'bg-[#EEEEEE] text-[#121212] shadow-md font-bold'
+                    : 'text-[#A1A1AA] hover:text-white bg-[#181818] hover:bg-[#222222] border border-[#262626]'
                 }`}
               >
                 {tab.label}
@@ -733,18 +775,18 @@ export const AdminDashboardPage: React.FC = () => {
             <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
               {/* Search input */}
               <div className="relative flex-1 min-w-0">
-                <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Search className="w-4 h-4 text-[#8D8D8D] absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search by client name, email, business name, or archetype..."
-                  className="w-full bg-[#111827] text-white text-xs sm:text-sm rounded-xl border border-white/10 pl-9 pr-8 py-2.5 focus:outline-none focus:border-indigo-500 transition-colors"
+                  className="w-full bg-[#181818] text-[#EEEEEE] text-xs sm:text-sm rounded-xl border border-[#262626] pl-9 pr-8 py-2.5 placeholder:text-[#71717A] focus:outline-none focus:border-[#EEEEEE] transition-colors"
                 />
                 {searchQuery && (
                   <button
                     onClick={() => setSearchQuery('')}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#A1A1AA] hover:text-white"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
@@ -756,7 +798,7 @@ export const AdminDashboardPage: React.FC = () => {
                 <select
                   value={statusFilter}
                   onChange={(e) => setStatusFilter(e.target.value)}
-                  className="w-full bg-[#111827] text-white text-xs rounded-xl border border-white/10 px-3 py-2.5 focus:outline-none focus:border-indigo-500"
+                  className="w-full bg-[#181818] text-[#EEEEEE] text-xs rounded-xl border border-[#262626] px-3 py-2.5 focus:outline-none focus:border-[#EEEEEE]"
                 >
                   <option value="ALL">All Statuses</option>
                   <option value="NEW">NEW</option>
@@ -774,7 +816,7 @@ export const AdminDashboardPage: React.FC = () => {
                 <select
                   value={priorityFilter}
                   onChange={(e) => setPriorityFilter(e.target.value)}
-                  className="w-full bg-[#111827] text-white text-xs rounded-xl border border-white/10 px-3 py-2.5 focus:outline-none focus:border-indigo-500"
+                  className="w-full bg-[#181818] text-[#EEEEEE] text-xs rounded-xl border border-[#262626] px-3 py-2.5 focus:outline-none focus:border-[#EEEEEE]"
                 >
                   <option value="ALL">All Priorities</option>
                   <option value="LOW">LOW</option>
@@ -814,8 +856,8 @@ export const AdminDashboardPage: React.FC = () => {
                   onClick={() => setStatusFilter(pill.value)}
                   className={`px-2.5 py-1 rounded-lg transition-colors whitespace-nowrap flex items-center gap-1.5 ${
                     statusFilter === pill.value
-                      ? 'bg-indigo-500/25 text-indigo-300 font-semibold border border-indigo-500/40'
-                      : 'text-gray-400 hover:text-white bg-white/[0.02] hover:bg-white/[0.05]'
+                      ? 'bg-[#EEEEEE] text-[#121212] font-semibold border border-white'
+                      : 'text-[#A1A1AA] hover:text-white bg-[#181818] hover:bg-[#222222] border border-[#262626]'
                   }`}
                 >
                   <span>{pill.label}</span>
@@ -868,17 +910,17 @@ export const AdminDashboardPage: React.FC = () => {
                 {filteredRequests.map((r) => (
                   <Card
                     key={r._id}
-                    className="p-4 sm:p-5 flex flex-col justify-between hover:border-indigo-500/30 transition-all group"
+                    className="p-4 sm:p-5 flex flex-col justify-between hover:border-[#EEEEEE]/30 transition-all group"
                   >
                     <div className="space-y-3">
                       {/* Top Bar: Client & Status */}
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
-                          <h4 className="text-sm font-bold text-white truncate group-hover:text-indigo-300 transition-colors">
+                          <h4 className="text-sm font-bold text-white truncate transition-colors">
                             {r.businessName || r.websiteType}
                           </h4>
-                          <p className="text-xs text-gray-400 truncate mt-0.5">
-                            {r.name} · <span className="text-gray-400">{r.email}</span>
+                          <p className="text-xs text-[#A1A1AA] truncate mt-0.5">
+                            {r.name} · <span className="text-[#8D8D8D]">{r.email}</span>
                           </p>
                         </div>
                         <div className="shrink-0 flex items-center gap-1.5">
@@ -887,14 +929,14 @@ export const AdminDashboardPage: React.FC = () => {
                       </div>
 
                       {/* Details row */}
-                      <div className="p-3 rounded-xl bg-white/[0.02] border border-white/5 space-y-1.5 text-xs">
-                        <div className="flex items-center justify-between text-gray-300">
-                          <span className="text-gray-400 text-[11px]">Archetype:</span>
+                      <div className="p-3 rounded-xl bg-[#181818] border border-[#262626] space-y-1.5 text-xs">
+                        <div className="flex items-center justify-between text-[#C9C9C9]">
+                          <span className="text-[#8D8D8D] text-[11px]">Archetype:</span>
                           <span className="font-semibold text-white">{r.websiteType}</span>
                         </div>
-                        <div className="flex items-center justify-between text-gray-300">
-                          <span className="text-gray-400 text-[11px]">Budget Scope:</span>
-                          <span className="font-mono font-bold text-emerald-400">
+                        <div className="flex items-center justify-between text-[#C9C9C9]">
+                          <span className="text-[#8D8D8D] text-[11px]">Budget Scope:</span>
+                          <span className="font-mono font-bold text-[#EEEEEE]">
                             ${r.budgetMin} – ${r.budgetMax}
                           </span>
                         </div>
@@ -974,10 +1016,10 @@ export const AdminDashboardPage: React.FC = () => {
 
               {/* RESPONSIVE VIEW 2: Desktop High-Density Table (>= lg) */}
               <div className="hidden lg:block">
-                <Card className="p-0 overflow-hidden border border-white/10 shadow-xl">
-                  <div className="overflow-x-auto scrollbar-thin scrollbar-thumb-slate-800">
+                <Card className="p-0 overflow-hidden border border-[#262626] shadow-xl">
+                  <div className="overflow-x-auto scrollbar-thin scrollbar-thumb-[#262626]">
                     <table className="w-full text-left text-xs min-w-[1040px]">
-                      <thead className="bg-white/[0.03] text-gray-400 uppercase font-mono border-b border-white/10">
+                      <thead className="bg-[#181818] text-[#A1A1AA] uppercase font-mono border-b border-[#262626]">
                         <tr>
                           <th className="p-4 pl-5">Client Profile</th>
                           <th className="p-4">Business / Archetype</th>
@@ -989,23 +1031,23 @@ export const AdminDashboardPage: React.FC = () => {
                           <th className="p-4 pr-5 text-right">Actions</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-white/5">
+                      <tbody className="divide-y divide-[#262626]/60">
                         {filteredRequests.map((r) => (
                           <tr
                             key={r._id}
-                            className="hover:bg-white/[0.02] transition-colors cursor-pointer group"
+                            className="hover:bg-[#181818] transition-colors cursor-pointer group"
                             onClick={() => setViewingRequest(r)}
                           >
                             <td className="p-4 pl-5">
                               <div className="flex items-center gap-3">
-                                <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-indigo-600 to-purple-600 flex items-center justify-center font-bold text-white text-xs shrink-0">
+                                <div className="w-8 h-8 rounded-full bg-[#262626] border border-[#363636] flex items-center justify-center font-bold text-white text-xs shrink-0">
                                   {r.name?.charAt(0) || 'C'}
                                 </div>
                                 <div className="min-w-0">
-                                  <p className="font-bold text-white group-hover:text-indigo-300 transition-colors">
+                                  <p className="font-bold text-white transition-colors">
                                     {r.name}
                                   </p>
-                                  <p className="text-[11px] text-gray-400 truncate max-w-[150px]">
+                                  <p className="text-[11px] text-[#8D8D8D] truncate max-w-[150px]">
                                     {r.email}
                                   </p>
                                 </div>
@@ -1013,13 +1055,13 @@ export const AdminDashboardPage: React.FC = () => {
                             </td>
 
                             <td className="p-4">
-                              <p className="font-semibold text-gray-200">
+                              <p className="font-semibold text-[#EEEEEE]">
                                 {r.businessName || r.websiteType}
                               </p>
-                              <span className="text-[11px] text-gray-400">{r.websiteType}</span>
+                              <span className="text-[11px] text-[#8D8D8D]">{r.websiteType}</span>
                             </td>
 
-                            <td className="p-4 font-mono font-bold text-emerald-400 whitespace-nowrap">
+                            <td className="p-4 font-mono font-bold text-[#EEEEEE] whitespace-nowrap">
                               ${r.budgetMin?.toLocaleString()} – ${r.budgetMax?.toLocaleString()}
                             </td>
 
@@ -1102,38 +1144,38 @@ export const AdminDashboardPage: React.FC = () => {
                 Questions and purchase requests submitted by visitors on showcase catalog items
               </p>
             </div>
-              <span className="text-xs font-mono text-indigo-400">Total: {filteredInquiries.length}</span>
+              <span className="text-xs font-mono text-[#EEEEEE]">Total: {filteredInquiries.length}</span>
           </div>
 
           {filteredInquiries.length === 0 ? (
             <div className="text-center py-12 px-4">
-              <MessageSquare className="w-8 h-8 text-gray-400 mx-auto mb-2" />
-              <p className="text-xs text-gray-400">No showcase inquiries match your filter.</p>
+              <MessageSquare className="w-8 h-8 text-[#71717A] mx-auto mb-2" />
+              <p className="text-xs text-[#A1A1AA]">No showcase inquiries match your filter.</p>
             </div>
           ) : (
             <>
               {/* Mobile Card List (sm:hidden) */}
-              <div className="p-3.5 space-y-3 sm:hidden divide-y divide-white/5">
+              <div className="p-3.5 space-y-3 sm:hidden divide-y divide-[#262626]">
                 {filteredInquiries.map((inq) => (
                   <div key={inq._id} className="pt-3 first:pt-0 space-y-2">
                     <div className="flex items-center justify-between gap-2">
                       <p className="font-bold text-xs text-white truncate">{inq.name}</p>
-                      <span className="font-mono text-[10px] text-gray-400">
+                      <span className="font-mono text-[10px] text-[#8D8D8D]">
                         {inq.createdAt ? new Date(inq.createdAt).toLocaleDateString() : '—'}
                       </span>
                     </div>
                     <div className="flex items-center gap-2 text-[11px]">
                       <a
                         href={`mailto:${inq.email}`}
-                        className="text-indigo-400 hover:underline flex items-center gap-1 truncate"
+                        className="text-[#EEEEEE] hover:underline flex items-center gap-1 truncate"
                       >
                         <Mail className="w-3 h-3 shrink-0" />
                         <span className="truncate">{inq.email}</span>
                       </a>
-                      <span className="text-gray-500">•</span>
-                      <span className="font-mono text-indigo-300 text-[10px]">{inq.projectId}</span>
+                      <span className="text-[#71717A]">•</span>
+                      <span className="font-mono text-[#C9C9C9] text-[10px]">{inq.projectId}</span>
                     </div>
-                    <p className="text-xs text-gray-300 leading-relaxed bg-white/[0.02] p-2.5 rounded-lg border border-white/5">
+                    <p className="text-xs text-[#C9C9C9] leading-relaxed bg-[#181818] p-2.5 rounded-lg border border-[#262626]">
                       {inq.message}
                     </p>
                   </div>
@@ -1141,9 +1183,9 @@ export const AdminDashboardPage: React.FC = () => {
               </div>
 
               {/* Desktop & Tablet Table (hidden sm:block) */}
-              <div className="hidden sm:block overflow-x-auto scrollbar-thin scrollbar-thumb-slate-800">
+              <div className="hidden sm:block overflow-x-auto scrollbar-thin scrollbar-thumb-[#262626]">
                 <table className="w-full text-left text-xs min-w-[760px]">
-                  <thead className="bg-white/[0.03] text-gray-400 uppercase font-mono border-b border-white/10">
+                  <thead className="bg-[#181818] text-[#A1A1AA] uppercase font-mono border-b border-[#262626]">
                     <tr>
                       <th className="p-4 pl-5">Client Name</th>
                       <th className="p-4">Email</th>
@@ -1152,22 +1194,22 @@ export const AdminDashboardPage: React.FC = () => {
                       <th className="p-4 pr-5 text-right">Received Date</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-white/5">
+                  <tbody className="divide-y divide-[#262626]/60">
                     {filteredInquiries.map((inq) => (
-                      <tr key={inq._id} className="hover:bg-white/[0.02]">
+                      <tr key={inq._id} className="hover:bg-[#181818]">
                         <td className="p-4 pl-5 font-bold text-white">{inq.name}</td>
                         <td className="p-4">
                           <a
                             href={`mailto:${inq.email}`}
-                            className="text-indigo-400 hover:underline flex items-center gap-1"
+                            className="text-[#EEEEEE] hover:underline flex items-center gap-1"
                           >
                             <Mail className="w-3 h-3" />
                             <span>{inq.email}</span>
                           </a>
                         </td>
-                        <td className="p-4 font-mono text-indigo-300 font-semibold">{inq.projectId}</td>
-                        <td className="p-4 text-gray-300 max-w-md leading-relaxed">{inq.message}</td>
-                        <td className="p-4 pr-5 text-right text-gray-400 font-mono text-[11px]">
+                        <td className="p-4 font-mono text-[#C9C9C9] font-semibold">{inq.projectId}</td>
+                        <td className="p-4 text-[#C9C9C9] max-w-md leading-relaxed">{inq.message}</td>
+                        <td className="p-4 pr-5 text-right text-[#8D8D8D] font-mono text-[11px]">
                           {inq.createdAt ? new Date(inq.createdAt).toLocaleDateString() : '—'}
                         </td>
                       </tr>
@@ -1189,11 +1231,11 @@ export const AdminDashboardPage: React.FC = () => {
             <div>
               <div className="flex items-center gap-2.5">
                 <h3 className="text-base font-bold text-white">Live Showcase Portfolio Catalog</h3>
-                <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 font-mono">
+                <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#181818] text-[#EEEEEE] border border-[#363636] font-mono">
                   {projects.length} Total
                 </span>
               </div>
-              <p className="text-xs text-gray-400 mt-0.5">
+              <p className="text-xs text-[#A1A1AA] mt-0.5">
                 Manage demo websites, tech stacks, acquisition pricing, and delete showcase builds
               </p>
             </div>
@@ -1208,21 +1250,21 @@ export const AdminDashboardPage: React.FC = () => {
           </div>
 
           {/* Search & Category Filter Toolbar */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-2xl bg-[#0D1527] border border-slate-800">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-xl bg-[#121212] border border-[#262626]">
             <div className="relative flex-1 max-w-md">
-              <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-[#8D8D8D] absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 placeholder="Search showcase by title, stack, or category..."
                 value={projectSearchQuery}
                 onChange={(e) => setProjectSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-8 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-indigo-500/60 focus:ring-1 focus:ring-indigo-500/30 transition-all"
+                className="w-full pl-9 pr-8 py-2 rounded-xl bg-[#181818] border border-[#262626] text-xs text-[#EEEEEE] placeholder-[#71717A] focus:outline-none focus:border-[#EEEEEE] transition-all"
               />
               {projectSearchQuery && (
                 <button
                   type="button"
                   onClick={() => setProjectSearchQuery('')}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#A1A1AA] hover:text-white"
                   aria-label="Clear search"
                 >
                   <X className="w-3.5 h-3.5" />
@@ -1238,8 +1280,8 @@ export const AdminDashboardPage: React.FC = () => {
                   onClick={() => setProjectCategoryFilter(cat)}
                   className={`px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap transition-all ${
                     projectCategoryFilter === cat
-                      ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30'
-                      : 'bg-white/5 text-gray-400 hover:text-white hover:bg-white/10 border border-white/5'
+                      ? 'bg-[#EEEEEE] text-[#121212] font-bold shadow-md'
+                      : 'bg-[#181818] text-[#A1A1AA] hover:text-white hover:bg-[#222222] border border-[#262626]'
                   }`}
                 >
                   {cat === 'ALL' ? 'All Categories' : cat}
@@ -1249,12 +1291,12 @@ export const AdminDashboardPage: React.FC = () => {
           </div>
 
           {filteredProjects.length === 0 ? (
-            <Card className="p-12 text-center border-dashed border-white/10">
-              <div className="w-12 h-12 rounded-2xl bg-white/5 mx-auto flex items-center justify-center text-gray-400 mb-3">
+            <Card className="p-12 text-center border-dashed border-[#363636]">
+              <div className="w-12 h-12 rounded-2xl bg-[#181818] border border-[#262626] mx-auto flex items-center justify-center text-[#A1A1AA] mb-3">
                 <FolderGit2 className="w-6 h-6" />
               </div>
               <h4 className="text-sm font-bold text-white mb-1">No Showcase Projects Found</h4>
-              <p className="text-xs text-gray-400 mb-4 max-w-sm mx-auto">
+              <p className="text-xs text-[#A1A1AA] mb-4 max-w-sm mx-auto">
                 {projectSearchQuery || projectCategoryFilter !== 'ALL'
                   ? 'No projects matched your search criteria. Try resetting your search filters.'
                   : 'There are currently no projects in the live showcase catalog.'}
@@ -1292,13 +1334,13 @@ export const AdminDashboardPage: React.FC = () => {
                 return (
                   <Card
                     key={proj._id || proj.slug}
-                    className={`p-0 overflow-hidden flex flex-col justify-between group hover:border-indigo-500/30 hover:shadow-xl hover:shadow-indigo-950/20 transition-all duration-300 relative bg-[#0F172A]/90 ${
+                    className={`p-0 overflow-hidden flex flex-col justify-between group hover:border-[#EEEEEE]/30 hover:shadow-xl transition-all duration-300 relative bg-[#121212] ${
                       isTargetDeleting ? 'opacity-50 pointer-events-none' : ''
                     }`}
                   >
                     <div>
                       {/* Thumbnail Header */}
-                      <div className="h-44 w-full bg-slate-900 relative overflow-hidden">
+                      <div className="h-44 w-full bg-[#181818] relative overflow-hidden">
                         <img
                           src={
                             proj.thumbnail ||
@@ -1308,23 +1350,23 @@ export const AdminDashboardPage: React.FC = () => {
                           alt={proj.title}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A] via-transparent to-black/30 pointer-events-none" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#121212] via-transparent to-black/30 pointer-events-none" />
 
                         {/* Top-Right Price & Badges */}
                         <div className="absolute top-3 right-3 flex items-center gap-1.5">
                           {proj.featured && (
-                            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 backdrop-blur-md">
+                            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#EEEEEE] text-[#121212] border border-white backdrop-blur-md">
                               Featured
                             </span>
                           )}
-                          <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-950/85 text-emerald-400 border border-emerald-500/30 backdrop-blur-md font-mono shadow-sm">
+                          <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-[#121212]/90 text-[#EEEEEE] border border-[#363636] backdrop-blur-md font-mono shadow-sm">
                             ${proj.price?.toLocaleString()}
                           </span>
                         </div>
 
                         {/* Category Badge on Bottom-Left */}
                         <div className="absolute bottom-3 left-3">
-                          <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-950/80 text-gray-200 border border-white/10 backdrop-blur-md shadow-sm">
+                          <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#121212]/90 text-[#D4D4D8] border border-[#363636] backdrop-blur-md shadow-sm">
                             {proj.category}
                           </span>
                         </div>
@@ -1332,10 +1374,10 @@ export const AdminDashboardPage: React.FC = () => {
 
                       {/* Content Section */}
                       <div className="p-4 space-y-2">
-                        <h4 className="text-sm font-bold text-white group-hover:text-indigo-400 transition-colors line-clamp-1">
+                        <h4 className="text-sm font-bold text-white transition-colors line-clamp-1">
                           {proj.title}
                         </h4>
-                        <p className="text-xs text-gray-400 line-clamp-2 leading-relaxed">
+                        <p className="text-xs text-[#A1A1AA] line-clamp-2 leading-relaxed">
                           {proj.shortDescription || proj.description}
                         </p>
 
@@ -1343,7 +1385,7 @@ export const AdminDashboardPage: React.FC = () => {
                           {proj.technologies?.slice(0, 4).map((tech, i) => (
                             <span
                               key={i}
-                              className="px-2 py-0.5 rounded-md text-[10px] font-medium bg-white/5 text-gray-300 border border-white/5"
+                              className="px-2 py-0.5 rounded-md text-[10px] font-medium bg-[#181818] text-[#C9C9C9] border border-[#262626]"
                             >
                               {tech}
                             </span>
@@ -1353,11 +1395,11 @@ export const AdminDashboardPage: React.FC = () => {
                     </div>
 
                     {/* Footer Section */}
-                    <div className="p-3.5 sm:p-4 pt-0 flex items-center justify-between border-t border-white/5 mt-2 bg-[#0B1222]/40">
+                    <div className="p-3.5 sm:p-4 pt-0 flex items-center justify-between border-t border-[#262626] mt-2 bg-[#101010]">
                       <div className="flex items-center gap-1.5">
-                        <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                        <span className="text-[11px] text-gray-400 font-mono">
-                          <strong className="text-emerald-400 font-medium">{proj.status}</strong>
+                        <span className="w-2 h-2 rounded-full bg-[#4ADE80] animate-pulse" />
+                        <span className="text-[11px] text-[#A1A1AA] font-mono">
+                          <strong className="text-[#EEEEEE] font-medium">{proj.status}</strong>
                         </span>
                       </div>
 
@@ -1367,7 +1409,7 @@ export const AdminDashboardPage: React.FC = () => {
                             href={proj.demoUrl}
                             target="_blank"
                             rel="noreferrer"
-                            className="p-1.5 sm:p-2 rounded-xl text-gray-400 hover:text-white hover:bg-white/10 transition-colors"
+                            className="p-1.5 sm:p-2 rounded-xl text-[#A1A1AA] hover:text-white hover:bg-[#1E1E1E] transition-colors"
                             title="View Live Demo"
                             aria-label={`View live demo of ${proj.title}`}
                           >
@@ -1376,7 +1418,7 @@ export const AdminDashboardPage: React.FC = () => {
                         )}
                         <Link
                           to={`/projects/${proj.slug || proj._id}`}
-                          className="p-1.5 sm:p-2 rounded-xl text-gray-400 hover:text-indigo-400 hover:bg-white/10 transition-colors"
+                          className="p-1.5 sm:p-2 rounded-xl text-[#A1A1AA] hover:text-white hover:bg-[#1E1E1E] transition-colors"
                           title="Inspect Public View"
                           aria-label={`Inspect ${proj.title} public page`}
                         >
@@ -1405,41 +1447,46 @@ export const AdminDashboardPage: React.FC = () => {
       {/* TAB 4: USERS DIRECTORY */}
       {/* ========================================================================= */}
       {activeTab === 'users' && (
-        <Card className="p-0 overflow-hidden border border-white/10">
-          <div className="p-4 sm:p-5 border-b border-white/10 flex items-center justify-between">
+        <Card className="p-0 overflow-hidden border border-[#262626]">
+          <div className="p-4 sm:p-5 border-b border-[#262626] flex items-center justify-between">
             <div>
               <h3 className="text-base font-bold text-white">Platform User Directory</h3>
-              <p className="text-xs text-gray-400 mt-0.5">
+              <p className="text-xs text-[#A1A1AA] mt-0.5">
                 All registered client profiles, team accounts, and system administrators
               </p>
             </div>
-            <span className="text-xs font-mono text-indigo-400">Total: {filteredUsers.length}</span>
+            <span className="text-xs font-mono text-[#EEEEEE]">Total: {filteredUsers.length}</span>
           </div>
 
           {/* Mobile User Card List (sm:hidden) */}
-          <div className="p-3.5 space-y-3 sm:hidden divide-y divide-white/5">
+          <div className="p-3.5 space-y-3 sm:hidden divide-y divide-[#262626]">
             {filteredUsers.map((u) => (
               <div key={u.id} className="pt-3 first:pt-0 space-y-2">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="w-8 h-8 rounded-full bg-slate-800 border border-white/10 flex items-center justify-center font-bold text-xs text-white shrink-0">
+                    <div className="w-8 h-8 rounded-full bg-[#181818] border border-[#363636] flex items-center justify-center font-bold text-xs text-white shrink-0">
                       {u.name?.charAt(0) || 'U'}
                     </div>
                     <div className="min-w-0">
                       <p className="font-bold text-xs text-white truncate">{u.name}</p>
-                      <p className="text-[11px] text-gray-400 font-mono truncate">{u.email}</p>
+                      <p className="text-[11px] text-[#A1A1AA] font-mono truncate">{u.email}</p>
                     </div>
                   </div>
-                  <Badge
-                    variant={u.role === 'ADMIN' ? 'purple' : u.role === 'TEAM_MEMBER' ? 'sky' : 'gray'}
-                    size="sm"
+                  <span
+                    className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                      u.role === 'ADMIN'
+                        ? 'bg-[#EEEEEE] text-[#121212]'
+                        : u.role === 'TEAM_MEMBER'
+                        ? 'bg-[#262626] text-white border border-[#444444]'
+                        : 'bg-[#181818] text-[#A1A1AA] border border-[#262626]'
+                    }`}
                   >
                     {u.role}
-                  </Badge>
+                  </span>
                 </div>
-                <div className="flex items-center justify-between text-[11px] text-gray-400 pl-10">
+                <div className="flex items-center justify-between text-[11px] text-[#A1A1AA] pl-10">
                   <span>Phone: {u.phone || '—'}</span>
-                  <span className="font-mono text-[10px] text-gray-400">
+                  <span className="font-mono text-[10px] text-[#8D8D8D]">
                     {u.createdAt ? new Date(u.createdAt).toLocaleDateString() : 'Active'}
                   </span>
                 </div>
@@ -1448,9 +1495,9 @@ export const AdminDashboardPage: React.FC = () => {
           </div>
 
           {/* Desktop & Tablet Table (hidden sm:block) */}
-          <div className="hidden sm:block overflow-x-auto scrollbar-thin scrollbar-thumb-slate-800">
+          <div className="hidden sm:block overflow-x-auto scrollbar-thin scrollbar-thumb-[#262626]">
             <table className="w-full text-left text-xs min-w-[680px]">
-              <thead className="bg-white/[0.03] text-gray-400 uppercase font-mono border-b border-white/10">
+              <thead className="bg-[#181818] text-[#A1A1AA] uppercase font-mono border-b border-[#262626]">
                 <tr>
                   <th className="p-4 pl-5">User</th>
                   <th className="p-4">Email</th>
@@ -1459,28 +1506,33 @@ export const AdminDashboardPage: React.FC = () => {
                   <th className="p-4 pr-5 text-right">Joined</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5">
+              <tbody className="divide-y divide-[#262626]/60">
                 {filteredUsers.map((u) => (
-                  <tr key={u.id} className="hover:bg-white/[0.02]">
+                  <tr key={u.id} className="hover:bg-[#181818]">
                     <td className="p-4 pl-5">
                       <div className="flex items-center gap-2.5">
-                        <div className="w-7 h-7 rounded-full bg-slate-800 border border-white/10 flex items-center justify-center font-bold text-xs text-white">
+                        <div className="w-7 h-7 rounded-full bg-[#181818] border border-[#363636] flex items-center justify-center font-bold text-xs text-white">
                           {u.name?.charAt(0) || 'U'}
                         </div>
                         <span className="font-bold text-white">{u.name}</span>
                       </div>
                     </td>
-                    <td className="p-4 text-gray-300 font-mono">{u.email}</td>
-                    <td className="p-4 text-gray-400">{u.phone || '—'}</td>
+                    <td className="p-4 text-[#C9C9C9] font-mono">{u.email}</td>
+                    <td className="p-4 text-[#A1A1AA]">{u.phone || '—'}</td>
                     <td className="p-4">
-                      <Badge
-                        variant={u.role === 'ADMIN' ? 'purple' : u.role === 'TEAM_MEMBER' ? 'sky' : 'gray'}
-                        size="sm"
+                      <span
+                        className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                          u.role === 'ADMIN'
+                            ? 'bg-[#EEEEEE] text-[#121212]'
+                            : u.role === 'TEAM_MEMBER'
+                            ? 'bg-[#262626] text-white border border-[#444444]'
+                            : 'bg-[#181818] text-[#A1A1AA] border border-[#262626]'
+                        }`}
                       >
                         {u.role}
-                      </Badge>
+                      </span>
                     </td>
-                    <td className="p-4 pr-5 text-right text-gray-400 font-mono text-[11px]">
+                    <td className="p-4 pr-5 text-right text-[#8D8D8D] font-mono text-[11px]">
                       {u.createdAt ? new Date(u.createdAt).toLocaleDateString() : 'Active'}
                     </td>
                   </tr>
@@ -1537,15 +1589,15 @@ export const AdminDashboardPage: React.FC = () => {
         {viewingRequest && (
           <div className="space-y-5 text-left text-xs">
             {/* Header info */}
-            <div className="p-4 rounded-2xl bg-gradient-to-r from-indigo-950/40 to-slate-900 border border-indigo-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="p-4 rounded-xl bg-[#181818] border border-[#262626] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <span className="text-[10px] uppercase font-mono text-indigo-400 tracking-wider">
+                <span className="text-[10px] uppercase font-mono text-[#A1A1AA] tracking-wider">
                   Request ID: {viewingRequest._id}
                 </span>
                 <h3 className="text-base font-extrabold text-white mt-0.5">
                   {viewingRequest.businessName || viewingRequest.websiteType}
                 </h3>
-                <span className="text-xs text-gray-400">{viewingRequest.websiteType}</span>
+                <span className="text-xs text-[#A1A1AA]">{viewingRequest.websiteType}</span>
               </div>
               <div className="flex items-center gap-2">
                 {getStatusBadge(viewingRequest.status)}
@@ -1554,42 +1606,42 @@ export const AdminDashboardPage: React.FC = () => {
             </div>
 
             {/* Client Profile */}
-            <div className="p-3.5 rounded-xl bg-white/[0.02] border border-white/5 space-y-2">
-              <h4 className="text-[11px] font-bold uppercase tracking-wider text-gray-400">
+            <div className="p-3.5 rounded-xl bg-[#181818] border border-[#262626] space-y-2">
+              <h4 className="text-[11px] font-bold uppercase tracking-wider text-[#8D8D8D]">
                 Client Contact Information
               </h4>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <div>
-                  <span className="text-gray-400 text-[11px] block">Full Name:</span>
+                  <span className="text-[#8D8D8D] text-[11px] block">Full Name:</span>
                   <span className="font-semibold text-white">{viewingRequest.name}</span>
                 </div>
                 <div>
-                  <span className="text-gray-400 text-[11px] block">Email:</span>
+                  <span className="text-[#8D8D8D] text-[11px] block">Email:</span>
                   <a
                     href={`mailto:${viewingRequest.email}`}
-                    className="font-mono text-indigo-400 hover:underline flex items-center gap-1 mt-0.5"
+                    className="font-mono text-[#EEEEEE] hover:underline flex items-center gap-1 mt-0.5"
                   >
                     <Mail className="w-3 h-3" />
                     <span>{viewingRequest.email}</span>
                   </a>
                 </div>
                 <div>
-                  <span className="text-gray-400 text-[11px] block">Phone / WhatsApp:</span>
+                  <span className="text-[#8D8D8D] text-[11px] block">Phone / WhatsApp:</span>
                   {viewingRequest.phone ? (
                     <a
                       href={`tel:${viewingRequest.phone}`}
-                      className="font-mono text-gray-200 hover:underline flex items-center gap-1 mt-0.5"
+                      className="font-mono text-[#EEEEEE] hover:underline flex items-center gap-1 mt-0.5"
                     >
-                      <Phone className="w-3 h-3 text-emerald-400" />
+                      <Phone className="w-3 h-3 text-[#EEEEEE]" />
                       <span>{viewingRequest.phone}</span>
                     </a>
                   ) : (
-                    <span className="text-gray-400">Not provided</span>
+                    <span className="text-[#8D8D8D]">Not provided</span>
                   )}
                 </div>
                 <div>
-                  <span className="text-gray-400 text-[11px] block">Preferred Contact Channel:</span>
-                  <span className="font-bold text-amber-300">
+                  <span className="text-[#8D8D8D] text-[11px] block">Preferred Contact Channel:</span>
+                  <span className="font-bold text-[#EEEEEE]">
                     {viewingRequest.contactMethod || 'EMAIL'}
                   </span>
                 </div>
@@ -1598,10 +1650,10 @@ export const AdminDashboardPage: React.FC = () => {
 
             {/* Project Requirements Description */}
             <div className="space-y-1.5">
-              <h4 className="text-[11px] font-bold uppercase tracking-wider text-gray-400">
+              <h4 className="text-[11px] font-bold uppercase tracking-wider text-[#8D8D8D]">
                 Detailed Requirement Scope
               </h4>
-              <div className="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 text-gray-200 leading-relaxed whitespace-pre-line text-xs">
+              <div className="p-3.5 rounded-xl bg-[#181818] border border-[#262626] text-[#EEEEEE] leading-relaxed whitespace-pre-line text-xs">
                 {viewingRequest.description}
               </div>
             </div>
@@ -1609,16 +1661,16 @@ export const AdminDashboardPage: React.FC = () => {
             {/* Required Features Tags */}
             {viewingRequest.requiredFeatures && viewingRequest.requiredFeatures.length > 0 && (
               <div className="space-y-1.5">
-                <h4 className="text-[11px] font-bold uppercase tracking-wider text-gray-400">
+                <h4 className="text-[11px] font-bold uppercase tracking-wider text-[#8D8D8D]">
                   Key Functional Features Requested
                 </h4>
                 <div className="flex flex-wrap gap-1.5">
                   {viewingRequest.requiredFeatures.map((feat, i) => (
                     <span
                       key={i}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 font-semibold"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#181818] text-[#EEEEEE] border border-[#363636] font-semibold"
                     >
-                      <Check className="w-3 h-3 text-indigo-400" />
+                      <Check className="w-3 h-3 text-[#EEEEEE]" />
                       <span>{feat}</span>
                     </span>
                   ))}
@@ -1627,15 +1679,15 @@ export const AdminDashboardPage: React.FC = () => {
             )}
 
             {/* Budget & Timeline */}
-            <div className="grid grid-cols-2 gap-3 p-3 rounded-xl bg-white/[0.02] border border-white/5">
+            <div className="grid grid-cols-2 gap-3 p-3 rounded-xl bg-[#181818] border border-[#262626]">
               <div>
-                <span className="text-gray-400 text-[11px] block">Budget Range:</span>
-                <span className="font-mono font-extrabold text-emerald-400 text-sm mt-0.5 block">
+                <span className="text-[#8D8D8D] text-[11px] block">Budget Range:</span>
+                <span className="font-mono font-extrabold text-[#EEEEEE] text-sm mt-0.5 block">
                   ${viewingRequest.budgetMin?.toLocaleString()} – ${viewingRequest.budgetMax?.toLocaleString()}
                 </span>
               </div>
               <div>
-                <span className="text-gray-400 text-[11px] block">Target Launch Deadline:</span>
+                <span className="text-[#8D8D8D] text-[11px] block">Target Launch Deadline:</span>
                 <span className="font-mono text-white text-sm mt-0.5 block">
                   {viewingRequest.deadline || 'Flexible timeline'}
                 </span>
@@ -1645,7 +1697,7 @@ export const AdminDashboardPage: React.FC = () => {
             {/* Reference URLs */}
             {viewingRequest.referenceUrls && viewingRequest.referenceUrls.length > 0 && (
               <div className="space-y-1.5">
-                <h4 className="text-[11px] font-bold uppercase tracking-wider text-gray-400">
+                <h4 className="text-[11px] font-bold uppercase tracking-wider text-[#8D8D8D]">
                   Inspiration & Reference URLs
                 </h4>
                 <div className="space-y-1">
@@ -1655,7 +1707,7 @@ export const AdminDashboardPage: React.FC = () => {
                       href={url.startsWith('http') ? url : `https://${url}`}
                       target="_blank"
                       rel="noreferrer"
-                      className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-indigo-300 flex items-center justify-between text-xs transition-colors"
+                      className="p-2 rounded-lg bg-[#181818] hover:bg-[#222222] text-[#EEEEEE] border border-[#262626] flex items-center justify-between text-xs transition-colors"
                     >
                       <span className="truncate">{url}</span>
                       <ExternalLink className="w-3.5 h-3.5 shrink-0 ml-2" />
@@ -1668,7 +1720,7 @@ export const AdminDashboardPage: React.FC = () => {
             {/* Attachments */}
             {viewingRequest.attachments && viewingRequest.attachments.length > 0 && (
               <div className="space-y-1.5">
-                <h4 className="text-[11px] font-bold uppercase tracking-wider text-gray-400">
+                <h4 className="text-[11px] font-bold uppercase tracking-wider text-[#8D8D8D]">
                   Client Attachments / Wireframes
                 </h4>
                 <div className="space-y-1">
@@ -1678,7 +1730,7 @@ export const AdminDashboardPage: React.FC = () => {
                       href={file}
                       target="_blank"
                       rel="noreferrer"
-                      className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-emerald-300 flex items-center gap-2 text-xs transition-colors"
+                      className="p-2 rounded-lg bg-[#181818] hover:bg-[#222222] text-[#EEEEEE] border border-[#262626] flex items-center gap-2 text-xs transition-colors"
                     >
                       <FileText className="w-4 h-4 shrink-0" />
                       <span className="truncate">{file}</span>
@@ -1737,7 +1789,7 @@ export const AdminDashboardPage: React.FC = () => {
             <select
               value={newStatus}
               onChange={(e) => setNewStatus(e.target.value)}
-              className="w-full bg-[#111827] text-white text-xs rounded-xl border border-white/10 px-3.5 py-2.5 focus:outline-none focus:border-indigo-500 font-semibold"
+              className="w-full bg-[#181818] text-[#EEEEEE] text-xs rounded-xl border border-[#262626] px-3.5 py-2.5 focus:outline-none focus:border-[#EEEEEE] font-semibold"
             >
               <option value="NEW">NEW — Newly Received</option>
               <option value="UNDER_REVIEW">UNDER_REVIEW — Architect Assessing Scope</option>
@@ -1886,7 +1938,7 @@ export const AdminDashboardPage: React.FC = () => {
 
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-3 rounded-2xl bg-emerald-600 text-white text-xs font-bold shadow-2xl shadow-emerald-600/40 animate-in slide-in-from-bottom duration-200">
+        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-3 rounded-2xl bg-[#EEEEEE] text-[#121212] border border-white text-xs font-bold shadow-2xl animate-in slide-in-from-bottom duration-200">
           <Check className="w-4 h-4" />
           <span>{toastMessage}</span>
         </div>

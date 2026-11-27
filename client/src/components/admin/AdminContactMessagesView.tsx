@@ -130,16 +130,16 @@ export const AdminContactMessagesView: React.FC = () => {
 
   return (
     <div className="space-y-6 max-w-7xl mx-auto animate-in fade-in duration-300">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 sm:p-6 rounded-3xl bg-[#0D1527] border border-slate-800">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 sm:p-6 rounded-2xl bg-[#121212] border border-[#262626]">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-cyan-600/20 text-cyan-400 flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-[#181818] border border-[#262626] text-[#EEEEEE] flex items-center justify-center shrink-0">
             <Send className="w-5 h-5" />
           </div>
           <div>
             <h2 className="text-xl font-extrabold text-white tracking-tight">
               Inbound Contact Submissions & Inquiries
             </h2>
-            <p className="text-xs text-slate-400 mt-0.5">
+            <p className="text-xs text-[#A1A1AA] mt-0.5">
               Live messages submitted via the public /contact form
             </p>
           </div>
@@ -147,33 +147,33 @@ export const AdminContactMessagesView: React.FC = () => {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
-        <div className="p-3.5 sm:p-4 rounded-2xl bg-[#0D1527] border border-slate-800">
-          <span className="text-[11px] font-medium text-slate-400">Total Form Inquiries</span>
+        <div className="p-3.5 sm:p-4 rounded-xl bg-[#121212] border border-[#262626]">
+          <span className="text-[11px] font-medium text-[#A1A1AA]">Total Form Inquiries</span>
           <p className="text-xl sm:text-2xl font-black text-white mt-1">{messages.length}</p>
         </div>
-        <div className="p-3.5 sm:p-4 rounded-2xl bg-[#0D1527] border border-slate-800">
-          <span className="text-[11px] font-medium text-slate-400">Unread Submissions</span>
-          <p className="text-xl sm:text-2xl font-black text-blue-400 mt-1">
+        <div className="p-3.5 sm:p-4 rounded-xl bg-[#121212] border border-[#262626]">
+          <span className="text-[11px] font-medium text-[#A1A1AA]">Unread Submissions</span>
+          <p className="text-xl sm:text-2xl font-black text-white mt-1">
             {messages.filter((m) => m.status === 'UNREAD').length}
           </p>
         </div>
-        <div className="p-3.5 sm:p-4 rounded-2xl bg-[#0D1527] border border-slate-800">
-          <span className="text-[11px] font-medium text-slate-400">Resolved / Replied</span>
-          <p className="text-xl sm:text-2xl font-black text-emerald-400 mt-1">
+        <div className="p-3.5 sm:p-4 rounded-xl bg-[#121212] border border-[#262626]">
+          <span className="text-[11px] font-medium text-[#A1A1AA]">Resolved / Replied</span>
+          <p className="text-xl sm:text-2xl font-black text-[#EEEEEE] mt-1">
             {messages.filter((m) => m.status === 'RESOLVED' || m.status === 'REPLIED').length}
           </p>
         </div>
       </div>
 
-      <div className="p-3.5 sm:p-4 rounded-2xl bg-[#0D1527] border border-slate-800 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+      <div className="p-3.5 sm:p-4 rounded-xl bg-[#121212] border border-[#262626] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         <div className="relative flex-1 max-w-md">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-[#8D8D8D] absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search sender, email, subject..."
-            className="w-full bg-[#111827] text-xs text-white rounded-xl pl-9 pr-4 py-2 border border-slate-700 focus:outline-none focus:border-blue-500"
+            className="w-full bg-[#181818] text-xs text-[#EEEEEE] rounded-xl pl-9 pr-4 py-2 border border-[#262626] placeholder:text-[#71717A] focus:outline-none focus:border-[#EEEEEE]"
           />
         </div>
 
@@ -184,8 +184,8 @@ export const AdminContactMessagesView: React.FC = () => {
               onClick={() => setFilter(st)}
               className={`px-3 py-1.5 rounded-xl font-semibold transition-colors whitespace-nowrap ${
                 filter === st
-                  ? 'bg-blue-600 text-white'
-                  : 'bg-[#111827] text-slate-400 hover:text-white border border-slate-800'
+                  ? 'bg-[#EEEEEE] text-[#121212]'
+                  : 'bg-[#181818] text-[#A1A1AA] hover:text-white border border-[#262626]'
               }`}
             >
               {st}
@@ -196,14 +196,14 @@ export const AdminContactMessagesView: React.FC = () => {
 
       <div className="space-y-3">
         {loading && messages.length === 0 ? (
-          <div className="p-10 text-center rounded-2xl bg-[#0D1527] border border-slate-800 text-xs text-slate-400">
+          <div className="p-10 text-center rounded-xl bg-[#121212] border border-[#262626] text-xs text-[#A1A1AA]">
             Loading inbound contact submissions...
           </div>
         ) : filtered.length === 0 ? (
-          <div className="p-10 text-center rounded-2xl bg-[#0D1527] border border-slate-800">
-            <Mail className="w-7 h-7 text-slate-500 mx-auto mb-2" />
+          <div className="p-10 text-center rounded-xl bg-[#121212] border border-[#262626]">
+            <Mail className="w-7 h-7 text-[#71717A] mx-auto mb-2" />
             <p className="text-sm font-semibold text-white">No contact submissions yet</p>
-            <p className="text-xs text-slate-400 mt-1">
+            <p className="text-xs text-[#A1A1AA] mt-1">
               New inquiries submitted on /contact appear here in real time.
             </p>
           </div>
@@ -211,29 +211,29 @@ export const AdminContactMessagesView: React.FC = () => {
           filtered.map((msg) => (
             <div
               key={msg.id}
-              className="p-4 sm:p-5 rounded-2xl bg-[#0D1527] border border-slate-800 hover:border-slate-700 transition-all flex flex-col justify-between group"
+              className="p-4 sm:p-5 rounded-xl bg-[#121212] border border-[#262626] hover:border-[#363636] transition-all flex flex-col justify-between group"
             >
               <div>
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b border-slate-800/80">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b border-[#262626]">
                   <div className="flex items-center gap-2.5 min-w-0">
                     <span
                       className={`w-2.5 h-2.5 rounded-full shrink-0 ${
-                        msg.status === 'UNREAD' ? 'bg-blue-400 animate-pulse' : 'bg-slate-600'
+                        msg.status === 'UNREAD' ? 'bg-white animate-pulse' : 'bg-[#52525B]'
                       }`}
                     />
-                    <h3 className="text-sm font-bold text-white group-hover:text-cyan-300 transition-colors truncate">
+                    <h3 className="text-sm font-bold text-white transition-colors truncate">
                       {msg.name}
                     </h3>
-                    <span className="text-xs text-slate-400 truncate">({msg.email})</span>
+                    <span className="text-xs text-[#A1A1AA] truncate">({msg.email})</span>
                   </div>
 
                   <div className="flex items-center gap-3 shrink-0">
-                    <span className="text-[11px] text-slate-500">{msg.date}</span>
+                    <span className="text-[11px] text-[#71717A]">{msg.date}</span>
                     <span
                       className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
                         msg.status === 'UNREAD'
-                          ? 'bg-blue-500/20 text-blue-400 border border-blue-500/30'
-                          : 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
+                          ? 'bg-[#EEEEEE] text-[#121212] border border-white'
+                          : 'bg-[#181818] text-[#C9C9C9] border border-[#363636]'
                       }`}
                     >
                       {msg.status}
@@ -241,14 +241,14 @@ export const AdminContactMessagesView: React.FC = () => {
                   </div>
                 </div>
 
-                <h4 className="text-xs font-bold text-slate-200 mt-3">{msg.subject}</h4>
-                <p className="text-xs text-slate-400 mt-1 leading-relaxed">{msg.message}</p>
+                <h4 className="text-xs font-bold text-[#EEEEEE] mt-3">{msg.subject}</h4>
+                <p className="text-xs text-[#A1A1AA] mt-1 leading-relaxed">{msg.message}</p>
               </div>
 
-              <div className="pt-3 mt-3 border-t border-slate-800/80 flex flex-wrap items-center justify-end gap-2">
+              <div className="pt-3 mt-3 border-t border-[#262626] flex flex-wrap items-center justify-end gap-2">
                 <button
                   onClick={() => setReplyModalMessage(msg)}
-                  className="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors"
+                  className="px-3 py-1.5 rounded-xl bg-[#EEEEEE] hover:bg-white text-[#121212] text-xs font-bold flex items-center gap-1.5 transition-colors"
                 >
                   <Mail className="w-3.5 h-3.5" />
                   <span>Reply via Email</span>
@@ -257,7 +257,7 @@ export const AdminContactMessagesView: React.FC = () => {
                 {msg.status !== 'RESOLVED' && (
                   <button
                     onClick={() => handleUpdateStatus(msg.id, 'RESOLVED')}
-                    className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold flex items-center gap-1.5 transition-colors"
+                    className="px-3 py-1.5 rounded-xl bg-[#181818] hover:bg-[#262626] text-[#EEEEEE] border border-[#363636] text-xs font-semibold flex items-center gap-1.5 transition-colors"
                   >
                     <Check className="w-3.5 h-3.5" />
                     <span>Mark Resolved</span>
@@ -266,7 +266,7 @@ export const AdminContactMessagesView: React.FC = () => {
 
                 <button
                   onClick={() => handleDelete(msg.id)}
-                  className="p-1.5 rounded-lg text-slate-400 hover:text-red-400 hover:bg-red-500/10 transition-colors"
+                  className="p-1.5 rounded-lg text-[#A1A1AA] hover:text-red-400 hover:bg-red-500/10 transition-colors"
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>
@@ -282,48 +282,48 @@ export const AdminContactMessagesView: React.FC = () => {
             className="fixed inset-0 bg-black/80 backdrop-blur-sm"
             onClick={() => setReplyModalMessage(null)}
           />
-          <div className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl bg-[#0F172A] border border-slate-700 shadow-2xl p-6 z-10 animate-in zoom-in-95">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-800 mb-4">
+          <div className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl bg-[#121212] border border-[#363636] shadow-2xl p-6 z-10 animate-in zoom-in-95">
+            <div className="flex items-center justify-between pb-3 border-b border-[#262626] mb-4">
               <div>
                 <h3 className="font-bold text-base text-white">Reply to {replyModalMessage.name}</h3>
-                <p className="text-xs text-slate-400">{replyModalMessage.email}</p>
+                <p className="text-xs text-[#A1A1AA]">{replyModalMessage.email}</p>
               </div>
               <button
                 onClick={() => setReplyModalMessage(null)}
-                className="text-slate-400 hover:text-white"
+                className="text-[#A1A1AA] hover:text-white"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <form onSubmit={handleSendReply} className="space-y-3.5">
-              <div className="p-3 rounded-xl bg-[#111827] text-xs text-slate-400 italic">
+              <div className="p-3 rounded-xl bg-[#181818] border border-[#262626] text-xs text-[#A1A1AA] italic">
                 "{replyModalMessage.message}"
               </div>
 
               <div>
-                <label className="text-xs text-slate-400 block mb-1">Your Response</label>
+                <label className="text-xs text-[#A1A1AA] block mb-1">Your Response</label>
                 <textarea
                   rows={4}
                   required
                   value={replyText}
                   onChange={(e) => setReplyText(e.target.value)}
                   placeholder="Type your official consultation response..."
-                  className="w-full bg-[#111827] text-xs text-white rounded-xl px-3 py-2 border border-slate-700"
+                  className="w-full bg-[#181818] text-xs text-[#EEEEEE] rounded-xl px-3 py-2 border border-[#262626] placeholder:text-[#71717A] focus:outline-none focus:border-[#EEEEEE]"
                 />
               </div>
 
-              <div className="pt-3 border-t border-slate-800 flex justify-end gap-2">
+              <div className="pt-3 border-t border-[#262626] flex justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setReplyModalMessage(null)}
-                  className="px-4 py-2 rounded-xl text-xs text-slate-400 hover:text-white"
+                  className="px-4 py-2 rounded-xl text-xs text-[#A1A1AA] hover:text-white"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow-lg flex items-center gap-1.5"
+                  className="px-5 py-2 rounded-xl bg-[#EEEEEE] hover:bg-white text-[#121212] text-xs font-bold shadow-lg flex items-center gap-1.5"
                 >
                   <Send className="w-4 h-4" />
                   <span>Open Email & Mark Replied</span>

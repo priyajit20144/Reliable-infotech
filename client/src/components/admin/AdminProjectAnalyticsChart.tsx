@@ -115,7 +115,7 @@ export const AdminProjectAnalyticsChart: React.FC = () => {
             </button>
 
           {dropdownOpen && (
-            <div className="absolute right-0 mt-1 w-32 rounded-xl bg-[#0F172A] border border-slate-700/80 shadow-2xl py-1 z-30">
+            <div className="absolute right-0 mt-1 w-32 rounded-xl bg-[#181818] border border-[#363636] shadow-2xl py-1 z-30">
               {Object.entries(dataSets).map(([key, val]) => (
                 <button
                   key={key}
@@ -125,8 +125,8 @@ export const AdminProjectAnalyticsChart: React.FC = () => {
                   }}
                   className={`w-full text-left px-3 py-1.5 text-xs transition-colors ${
                     timeRange === key
-                      ? 'text-blue-400 font-semibold bg-blue-500/10'
-                      : 'text-slate-300 hover:text-white hover:bg-slate-800/50'
+                      ? 'text-[#EEEEEE] font-semibold bg-[#262626]'
+                      : 'text-[#C9C9C9] hover:text-[#FFFFFF] hover:bg-[#222222]'
                   }`}
                 >
                   {val.label}
@@ -142,14 +142,14 @@ export const AdminProjectAnalyticsChart: React.FC = () => {
         {/* Hover Tooltip Floating Card */}
         {hoveredPoint && hoveredIndex !== null && (
           <div
-            className="absolute z-20 pointer-events-none -translate-x-1/2 -translate-y-full px-2.5 py-1 rounded-lg bg-blue-950/90 border border-blue-500/50 text-white text-[11px] shadow-xl shadow-blue-900/40 backdrop-blur-md"
+            className="absolute z-20 pointer-events-none -translate-x-1/2 -translate-y-full px-2.5 py-1 rounded-lg bg-[#181818]/95 border border-[#363636] text-[#EEEEEE] text-[11px] shadow-xl backdrop-blur-md"
             style={{
               left: `${Math.max(15, Math.min(85, (points[hoveredIndex].x / width) * 100))}%`,
               top: `${(points[hoveredIndex].y / height) * 100 - 8}%`,
             }}
           >
-            <div className="font-bold text-cyan-300">{hoveredPoint.value} Projects</div>
-            <div className="text-[9px] text-slate-300">{hoveredPoint.label}</div>
+            <div className="font-bold text-[#FFFFFF]">{hoveredPoint.value} Projects</div>
+            <div className="text-[9px] text-[#A1A1AA]">{hoveredPoint.label}</div>
           </div>
         )}
 
@@ -160,14 +160,14 @@ export const AdminProjectAnalyticsChart: React.FC = () => {
           <defs>
             {/* Area Fill Gradient */}
             <linearGradient id="analyticsAreaGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#818CF8" stopOpacity="0.35" />
-              <stop offset="60%" stopColor="#6366F1" stopOpacity="0.12" />
-              <stop offset="100%" stopColor="#4F46E5" stopOpacity="0.0" />
+              <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.28" />
+              <stop offset="60%" stopColor="#A1A1AA" stopOpacity="0.10" />
+              <stop offset="100%" stopColor="#262626" stopOpacity="0.0" />
             </linearGradient>
 
-            {/* Line Neon Glow Filter */}
+            {/* Line Subtle Monochrome Glow Filter */}
             <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
-              <feGaussianBlur stdDeviation="3" result="blur" />
+              <feGaussianBlur stdDeviation="2.5" result="blur" />
               <feMerge>
                 <feMergeNode in="blur" />
                 <feMergeNode in="SourceGraphic" />
@@ -185,7 +185,7 @@ export const AdminProjectAnalyticsChart: React.FC = () => {
                   y1={y}
                   x2={width - paddingX}
                   y2={y}
-                  stroke="rgba(148, 163, 184, 0.12)"
+                  stroke="rgba(255, 255, 255, 0.08)"
                   strokeDasharray="3 3"
                 />
                 <text
@@ -193,7 +193,7 @@ export const AdminProjectAnalyticsChart: React.FC = () => {
                   y={y + 3}
                   textAnchor="end"
                   fontSize="10"
-                  fill="#64748B"
+                  fill="#71717A"
                   fontWeight="500"
                 >
                   {tick}
@@ -205,11 +205,11 @@ export const AdminProjectAnalyticsChart: React.FC = () => {
           {/* Area Fill */}
           <path d={areaPath} fill="url(#analyticsAreaGrad)" />
 
-          {/* Main Neon Line */}
+          {/* Main Monochrome Line */}
           <path
             d={linePath}
             fill="none"
-            stroke="#818CF8"
+            stroke="#EEEEEE"
             strokeWidth="3"
             filter="url(#neonGlow)"
             strokeLinecap="round"
@@ -235,12 +235,12 @@ export const AdminProjectAnalyticsChart: React.FC = () => {
                 {/* Invisible large touch circle */}
                 <circle cx={p.x} cy={p.y} r="16" fill="transparent" />
 
-                {/* Outer Glow Circle */}
+                {/* Outer Halo Circle */}
                 <circle
                   cx={p.x}
                   cy={p.y}
                   r={isHovered ? '7' : '4.5'}
-                  fill="#4F46E5"
+                  fill="#71717A"
                   className="transition-all duration-200"
                 />
 
@@ -259,7 +259,7 @@ export const AdminProjectAnalyticsChart: React.FC = () => {
                   y={height - 5}
                   textAnchor="middle"
                   fontSize="10"
-                  fill={isHovered ? '#FFFFFF' : '#94A3B8'}
+                  fill={isHovered ? '#FFFFFF' : '#8D8D8D'}
                   fontWeight={isHovered ? '700' : '500'}
                   className="transition-colors"
                 >

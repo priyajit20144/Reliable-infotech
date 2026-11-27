@@ -32,7 +32,7 @@ export const AdminRequestTypesDonut: React.FC<AdminRequestTypesDonutProps> = ({
     return diffDays > 30 && diffDays <= 60;
   });
 
-  const palette = ['#8B5CF6', '#3B82F6', '#06B6D4', '#F59E0B', '#64748B'];
+  const palette = ['#FFFFFF', '#D4D4D8', '#A1A1AA', '#71717A', '#52525B'];
   const countsMap = new Map<string, number>();
   filteredRequests.forEach((r) => {
     const key = r.websiteType || 'Custom Website';
@@ -115,13 +115,13 @@ export const AdminRequestTypesDonut: React.FC<AdminRequestTypesDonutProps> = ({
             </button>
 
           {dropdownOpen && (
-            <div className="absolute right-0 mt-1 w-32 rounded-xl bg-[#0F172A] border border-slate-700/80 shadow-2xl py-1 z-30">
+            <div className="absolute right-0 mt-1 w-32 rounded-xl bg-[#181818] border border-[#363636] shadow-2xl py-1 z-30">
               <button
                 onClick={() => {
                   setFilterPeriod('month');
                   setDropdownOpen(false);
                 }}
-                className="w-full text-left px-3 py-1.5 text-xs text-slate-300 hover:text-white hover:bg-slate-800/50"
+                className="w-full text-left px-3 py-1.5 text-xs text-[#C9C9C9] hover:text-white hover:bg-[#262626]"
               >
                 This Month
               </button>
@@ -130,7 +130,7 @@ export const AdminRequestTypesDonut: React.FC<AdminRequestTypesDonutProps> = ({
                   setFilterPeriod('last_month');
                   setDropdownOpen(false);
                 }}
-                className="w-full text-left px-3 py-1.5 text-xs text-slate-300 hover:text-white hover:bg-slate-800/50"
+                className="w-full text-left px-3 py-1.5 text-xs text-[#C9C9C9] hover:text-white hover:bg-[#262626]"
               >
                 Last Month
               </button>
@@ -139,7 +139,7 @@ export const AdminRequestTypesDonut: React.FC<AdminRequestTypesDonutProps> = ({
                   setFilterPeriod('all');
                   setDropdownOpen(false);
                 }}
-                className="w-full text-left px-3 py-1.5 text-xs text-slate-300 hover:text-white hover:bg-slate-800/50"
+                className="w-full text-left px-3 py-1.5 text-xs text-[#C9C9C9] hover:text-white hover:bg-[#262626]"
               >
                 All Time
               </button>
@@ -159,7 +159,7 @@ export const AdminRequestTypesDonut: React.FC<AdminRequestTypesDonutProps> = ({
               cy={size / 2}
               r={radius}
               fill="transparent"
-              stroke="#1E293B"
+              stroke="#262626"
               strokeWidth={strokeWidth}
             />
 
@@ -196,7 +196,7 @@ export const AdminRequestTypesDonut: React.FC<AdminRequestTypesDonutProps> = ({
                 ? items.find((i) => i.id === hoveredSegment)?.count ?? totalCount
                 : totalCount}
             </span>
-            <span className="text-[11px] font-medium text-slate-400 mt-1">
+            <span className="text-[11px] font-medium text-[#8D8D8D] mt-1">
               {hoveredSegment
                 ? items.find((i) => i.id === hoveredSegment)?.label
                 : 'Total'}
@@ -214,7 +214,7 @@ export const AdminRequestTypesDonut: React.FC<AdminRequestTypesDonutProps> = ({
                 onMouseEnter={() => setHoveredSegment(item.id)}
                 onMouseLeave={() => setHoveredSegment(null)}
                 className={`flex items-center justify-between text-xs cursor-pointer p-1 rounded-lg transition-colors ${
-                  isHovered ? 'bg-slate-800/60' : 'hover:bg-slate-800/30'
+                  isHovered ? 'bg-[#1E1E1E]' : 'hover:bg-[#181818]'
                 }`}
               >
                 <div className="flex items-center gap-2 truncate">
@@ -227,7 +227,7 @@ export const AdminRequestTypesDonut: React.FC<AdminRequestTypesDonutProps> = ({
                   />
                   <span
                     className={`truncate font-medium transition-colors ${
-                      isHovered ? 'text-white font-semibold' : 'text-slate-300'
+                      isHovered ? 'text-white font-semibold' : 'text-[#C9C9C9]'
                     }`}
                   >
                     {item.label}
@@ -236,7 +236,7 @@ export const AdminRequestTypesDonut: React.FC<AdminRequestTypesDonutProps> = ({
 
                 <div className="flex items-center gap-1.5 shrink-0 pl-2">
                   <span className="font-bold text-white text-xs">{item.percent}%</span>
-                  <span className="text-[11px] text-slate-400">({item.count})</span>
+                  <span className="text-[11px] text-[#8D8D8D]">({item.count})</span>
                 </div>
               </div>
             );

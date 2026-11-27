@@ -128,11 +128,11 @@ export const ProjectDetailPage: React.FC = () => {
 
   if (!project) {
     return (
-      <div className="min-h-screen bg-[#0B0F19] text-[#F8FAFC]">
+      <div className="min-h-screen bg-[#0B0B0B] text-[#EEEEEE]">
         <PublicNavbar />
         <div className="max-w-4xl mx-auto px-4 py-24 text-center">
           <h2 className="text-2xl font-bold text-white">Project Not Found</h2>
-          <p className="text-sm text-gray-400 mt-2">The requested project could not be located in our showcase catalog.</p>
+          <p className="text-sm text-[#8D8D8D] mt-2">The requested project could not be located in our showcase catalog.</p>
           <Link to="/projects" className="mt-6 inline-block">
             <Button variant="primary">Return to Showcase</Button>
           </Link>

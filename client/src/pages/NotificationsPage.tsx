@@ -13,22 +13,22 @@ export const NotificationsPage: React.FC = () => {
   const getIcon = (type: string) => {
     switch (type) {
       case 'REQUEST_STATUS':
-        return <Zap className="w-4 h-4 text-indigo-400" />;
+        return <Zap className="w-4 h-4 text-[#EEEEEE]" />;
       case 'MESSAGE':
-        return <MessageSquare className="w-4 h-4 text-emerald-400" />;
+        return <MessageSquare className="w-4 h-4 text-[#EEEEEE]" />;
       case 'PROJECT_COMPLETED':
-        return <CheckCircle2 className="w-4 h-4 text-purple-400" />;
+        return <CheckCircle2 className="w-4 h-4 text-[#4ADE80]" />;
       default:
-        return <Bell className="w-4 h-4 text-amber-400" />;
+        return <Bell className="w-4 h-4 text-[#C9C9C9]" />;
     }
   };
 
   return (
     <div className="space-y-6 max-w-4xl mx-auto w-full min-w-0">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-white/8">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#262626]">
         <div>
-          <h1 className="text-2xl font-bold text-white">Notifications Center</h1>
-          <p className="text-xs text-gray-400 mt-1">
+          <h1 className="text-2xl font-medium text-white">Notifications Center</h1>
+          <p className="text-xs text-[#8D8D8D] mt-1">
             Stay informed on custom website milestones, review notices, and sprint updates
           </p>
         </div>

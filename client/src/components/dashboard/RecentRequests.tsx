@@ -62,14 +62,14 @@ export const RecentRequests: React.FC<RecentRequestsProps> = ({
 
           <div className="flex items-center gap-2">
             {isAdmin && allClientRequests.length > 0 && (
-              <div className="flex items-center p-0.5 rounded-xl bg-white/5 border border-white/10 text-xs">
+              <div className="flex items-center p-0.5 rounded bg-[#121212] border border-[#262626] text-xs font-mono">
                 <button
                   type="button"
                   onClick={() => setViewMode('admin')}
-                  className={`px-2.5 py-1 rounded-lg font-semibold transition-all ${
+                  className={`px-2.5 py-1 rounded font-semibold transition-all ${
                     viewMode === 'admin'
-                      ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
-                      : 'text-gray-400 hover:text-white'
+                      ? 'bg-[#EEEEEE] text-[#121212]'
+                      : 'text-[#8D8D8D] hover:text-white'
                   }`}
                 >
                   All Clients ({allClientRequests.length})
@@ -77,10 +77,10 @@ export const RecentRequests: React.FC<RecentRequestsProps> = ({
                 <button
                   type="button"
                   onClick={() => setViewMode('my')}
-                  className={`px-2.5 py-1 rounded-lg font-semibold transition-all ${
+                  className={`px-2.5 py-1 rounded font-semibold transition-all ${
                     viewMode === 'my'
-                      ? 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/30'
-                      : 'text-gray-400 hover:text-white'
+                      ? 'bg-[#EEEEEE] text-[#121212]'
+                      : 'text-[#8D8D8D] hover:text-white'
                   }`}
                 >
                   My Own ({requests.length})
@@ -90,7 +90,7 @@ export const RecentRequests: React.FC<RecentRequestsProps> = ({
 
             <Link
               to={viewMode === 'admin' ? '/admin?tab=requests' : '/dashboard/requests'}
-              className="text-xs font-semibold text-indigo-400 hover:text-indigo-300 inline-flex items-center gap-1 transition-colors ml-1"
+              className="text-xs font-mono font-semibold text-[#EEEEEE] hover:text-white inline-flex items-center gap-1 transition-colors ml-1"
             >
               <span>View All</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -100,14 +100,14 @@ export const RecentRequests: React.FC<RecentRequestsProps> = ({
 
         {displayedRequests.length === 0 ? (
           <div className="text-center py-10">
-            <p className="text-xs text-gray-400">
+            <p className="text-xs text-[#8D8D8D]">
               {viewMode === 'admin'
                 ? 'No client website requests found in database.'
                 : 'No active personal custom website requests found.'}
             </p>
             <Link
               to="/request"
-              className="mt-3 inline-block text-xs font-semibold text-indigo-400 hover:underline"
+              className="mt-3 inline-block text-xs font-mono font-semibold text-[#EEEEEE] hover:underline"
             >
               Submit a new request
             </Link>
@@ -117,23 +117,23 @@ export const RecentRequests: React.FC<RecentRequestsProps> = ({
             {displayedRequests.slice(0, 5).map((req) => (
               <div
                 key={req._id}
-                className="p-3.5 rounded-xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/5 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 group"
+                className="p-3.5 rounded bg-[#121212] hover:bg-[#1E1E1E] border border-[#262626] transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 group"
               >
                 <div className="space-y-1 min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-sm font-bold text-white group-hover:text-indigo-300 transition-colors">
+                    <span className="text-sm font-semibold text-white transition-colors">
                       {req.businessName || req.websiteType}
                     </span>
-                    <span className="text-xs text-gray-400 font-mono">
+                    <span className="text-xs text-[#8D8D8D] font-mono">
                       · ${req.budgetMin}–${req.budgetMax}
                     </span>
                     {viewMode === 'admin' && (
-                      <span className="text-[11px] text-amber-300 font-medium">
+                      <span className="text-[11px] font-mono text-[#C9C9C9] font-medium">
                         (Client: {req.name})
                       </span>
                     )}
                   </div>
-                  <p className="text-xs text-gray-400 line-clamp-1 leading-relaxed">
+                  <p className="text-xs text-[#8D8D8D] line-clamp-1 leading-relaxed">
                     {req.description}
                   </p>
                 </div>
@@ -146,7 +146,7 @@ export const RecentRequests: React.FC<RecentRequestsProps> = ({
                         ? `/admin?tab=requests`
                         : `/dashboard/requests/${req._id}`
                     }
-                    className="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/10 transition-colors"
+                    className="p-1.5 rounded text-[#8D8D8D] hover:text-white hover:bg-[#262626] transition-colors"
                     title={viewMode === 'admin' ? 'Manage in Admin Console' : 'View request timeline'}
                   >
                     <ExternalLink className="w-4 h-4" />
@@ -158,22 +158,22 @@ export const RecentRequests: React.FC<RecentRequestsProps> = ({
         )}
       </div>
 
-      <div className="pt-4 mt-4 border-t border-white/5 flex items-center justify-between">
+      <div className="pt-4 mt-4 border-t border-[#262626] flex items-center justify-between">
         {isAdmin ? (
           <Link
             to="/admin?tab=requests"
-            className="text-xs font-semibold text-amber-400 hover:text-amber-300 inline-flex items-center gap-1.5"
+            className="text-xs font-mono font-semibold text-[#EEEEEE] hover:text-white inline-flex items-center gap-1.5"
           >
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>Open Master Admin Console</span>
           </Link>
         ) : (
-          <span className="text-[11px] text-gray-400">Fixed scope & custom quote</span>
+          <span className="text-[11px] font-mono text-[#71717A]">Fixed scope &amp; custom quote</span>
         )}
 
         <Link
           to="/request"
-          className="text-xs font-semibold text-indigo-400 hover:text-indigo-300"
+          className="text-xs font-mono font-semibold text-[#EEEEEE] hover:text-white"
         >
           + Request New Website Project
         </Link>

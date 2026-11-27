@@ -107,7 +107,7 @@ export const PublicNavbar: React.FC = () => {
                     : item.isIntro
                     ? 'text-[#C9C9C9] hover:text-[#EEEEEE] border border-dashed border-[#363636] hover:border-[#5D5D5D]'
                     : item.isAdmin
-                    ? 'text-amber-300 hover:text-amber-200 bg-amber-500/10 border border-amber-500/30'
+                    ? 'text-[#EEEEEE] hover:text-white bg-[#1E1E1E] border border-[#363636]'
                     : 'text-[#8D8D8D] hover:text-[#EEEEEE]'
                 }`}
               >
@@ -119,7 +119,7 @@ export const PublicNavbar: React.FC = () => {
                   />
                 )}
                 <span className="flex items-center gap-1.5">
-                  {item.isAdmin && <ShieldCheck className="w-3.5 h-3.5 text-amber-400" />}
+                  {item.isAdmin && <ShieldCheck className="w-3.5 h-3.5 text-[#EEEEEE]" />}
                   {item.isDashboard && <LayoutDashboard className="w-3.5 h-3.5 text-[#A1A1AA]" />}
                   {item.isIntro && <Sparkles className="w-3.5 h-3.5 text-[#E4E4E7]" />}
                   <span>{item.label}</span>

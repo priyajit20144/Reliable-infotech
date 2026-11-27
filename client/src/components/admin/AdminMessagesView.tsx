@@ -86,7 +86,7 @@ export const AdminMessagesView: React.FC = () => {
               ? c.clientAvatar
               : `https://ui-avatars.com/api/?name=${encodeURIComponent(
                   c.clientName || 'User'
-                )}&background=2563eb&color=fff&bold=true`,
+                )}&background=262626&color=eee&bold=true`,
           projectSubject:
             c.projectSubject && !c.projectSubject.includes('DevCraft')
               ? c.projectSubject
@@ -345,27 +345,27 @@ export const AdminMessagesView: React.FC = () => {
   return (
     <div className="space-y-4 max-w-7xl mx-auto h-[calc(100vh-140px)] min-h-[560px] flex flex-col animate-in fade-in duration-300">
       {/* Messages Shell Container */}
-      <div className="flex-1 rounded-2xl sm:rounded-3xl bg-[#0B0F1D] border border-slate-800 overflow-hidden flex flex-col md:flex-row shadow-2xl relative">
+      <div className="flex-1 rounded-2xl bg-[#121212] border border-[#262626] overflow-hidden flex flex-col md:flex-row shadow-2xl relative">
         {/* ======================================================== */}
         {/* LEFT PANEL: Client Messages List                          */}
         {/* ======================================================== */}
         <div
-          className={`w-full md:w-80 lg:w-96 border-r border-slate-800/80 flex flex-col bg-[#070D1E] shrink-0 h-full ${
+          className={`w-full md:w-80 lg:w-96 border-r border-[#262626] flex flex-col bg-[#0E0E0E] shrink-0 h-full ${
             mobileThreadOpen ? 'hidden md:flex' : 'flex'
           }`}
         >
           {/* Header & Search */}
-          <div className="p-4 sm:p-5 border-b border-slate-800 space-y-3.5 shrink-0">
+          <div className="p-4 sm:p-5 border-b border-[#262626] space-y-3.5 shrink-0">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-blue-600/20 text-blue-400 flex items-center justify-center">
+                <div className="w-8 h-8 rounded-xl bg-[#181818] border border-[#262626] text-[#EEEEEE] flex items-center justify-center">
                   <Mail className="w-4 h-4" />
                 </div>
                 <div>
                   <h3 className="font-extrabold text-base text-white tracking-tight">
                     Client Messages
                   </h3>
-                  <p className="text-[10px] text-slate-400 font-medium">
+                  <p className="text-[10px] text-[#A1A1AA] font-medium">
                     Verified Registered Users
                   </p>
                 </div>
@@ -375,11 +375,11 @@ export const AdminMessagesView: React.FC = () => {
                 <button
                   onClick={() => fetchConversations()}
                   title="Refresh conversations"
-                  className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+                  className="p-1.5 rounded-lg text-[#A1A1AA] hover:text-white hover:bg-[#1E1E1E] transition-colors"
                 >
                   <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
                 </button>
-                <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-600/20 text-blue-400 border border-blue-500/30">
+                <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#181818] text-[#EEEEEE] border border-[#363636]">
                   {totalUnread > 0 ? `${totalUnread} Unread` : 'All Read'}
                 </span>
               </div>
@@ -387,26 +387,26 @@ export const AdminMessagesView: React.FC = () => {
 
             {/* Search conversations input */}
             <div className="relative">
-              <Search className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-[#71717A] absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={searchFilter}
                 onChange={(e) => setSearchFilter(e.target.value)}
                 placeholder="Search clients, email, or messages..."
-                className="w-full bg-[#0B1224] text-xs text-white placeholder-slate-500 rounded-xl pl-9 pr-3.5 py-2.5 border border-slate-800 focus:outline-none focus:border-blue-500/80 transition-colors"
+                className="w-full bg-[#181818] text-xs text-[#EEEEEE] placeholder-[#71717A] rounded-xl pl-9 pr-3.5 py-2.5 border border-[#262626] focus:outline-none focus:border-[#EEEEEE] transition-colors"
               />
             </div>
           </div>
 
           {/* Conversation List */}
-          <div className="flex-1 overflow-y-auto divide-y divide-slate-800/40">
+          <div className="flex-1 overflow-y-auto divide-y divide-[#262626]/60">
             {loading && conversations.length === 0 ? (
-              <div className="p-8 text-center text-slate-500 text-xs flex flex-col items-center justify-center gap-3">
-                <RefreshCw className="w-5 h-5 animate-spin text-blue-500" />
+              <div className="p-8 text-center text-[#8D8D8D] text-xs flex flex-col items-center justify-center gap-3">
+                <RefreshCw className="w-5 h-5 animate-spin text-[#EEEEEE]" />
                 <span>Loading active client messages...</span>
               </div>
             ) : filteredConversations.length === 0 ? (
-              <div className="p-8 text-center text-slate-500 text-xs">
+              <div className="p-8 text-center text-[#8D8D8D] text-xs">
                 {conversations.length === 0
                   ? 'No client conversations yet.'
                   : 'No conversations matching search.'}
@@ -423,8 +423,8 @@ export const AdminMessagesView: React.FC = () => {
                     }}
                     className={`w-full text-left p-4 flex items-start gap-3.5 transition-all relative ${
                       isSelected
-                        ? 'bg-blue-600/10 border-l-4 border-blue-500'
-                        : 'hover:bg-slate-800/30 border-l-4 border-transparent'
+                        ? 'bg-[#181818] border-l-4 border-[#EEEEEE]'
+                        : 'hover:bg-[#141414] border-l-4 border-transparent'
                     }`}
                   >
                     {/* Client Avatar with Online Status Indicator */}
@@ -436,12 +436,12 @@ export const AdminMessagesView: React.FC = () => {
                           // Fallback on image error
                           (e.target as HTMLImageElement).src = `https://ui-avatars.com/api/?name=${encodeURIComponent(
                             conv.clientName || 'User'
-                          )}&background=2563eb&color=fff&bold=true`;
+                          )}&background=262626&color=eee&bold=true`;
                         }}
-                        className="w-11 h-11 rounded-xl object-cover ring-2 ring-slate-700/80 bg-slate-800"
+                        className="w-11 h-11 rounded-xl object-cover ring-2 ring-[#363636] bg-[#181818]"
                       />
                       {conv.online && (
-                        <span className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-400 ring-2 ring-[#070D1E]" />
+                        <span className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-[#4ADE80] ring-2 ring-[#0E0E0E]" />
                       )}
                     </div>
 
@@ -451,25 +451,25 @@ export const AdminMessagesView: React.FC = () => {
                         <span className="text-xs font-bold text-white truncate">
                           {conv.clientName}
                         </span>
-                        <span className="text-[10px] font-medium text-slate-500 shrink-0">
+                        <span className="text-[10px] font-medium text-[#71717A] shrink-0">
                           {conv.time}
                         </span>
                       </div>
 
                       {/* Project / Subject Tag */}
-                      <p className="text-[11px] font-medium text-cyan-400 truncate mt-0.5">
+                      <p className="text-[11px] font-medium text-[#C9C9C9] truncate mt-0.5">
                         {conv.projectSubject}
                       </p>
 
                       {/* Message Preview Snippet */}
-                      <p className="text-[11px] text-slate-400 truncate mt-1">
+                      <p className="text-[11px] text-[#8D8D8D] truncate mt-1">
                         {conv.lastMessage}
                       </p>
                     </div>
 
                     {/* Unread Pill Badge */}
                     {conv.unreadCount > 0 && (
-                      <span className="w-5 h-5 rounded-full bg-blue-600 text-white text-[10px] font-bold shrink-0 self-center flex items-center justify-center shadow-md shadow-blue-600/40">
+                      <span className="w-5 h-5 rounded-full bg-[#EEEEEE] text-[#121212] text-[10px] font-bold shrink-0 self-center flex items-center justify-center shadow-md">
                         {conv.unreadCount}
                       </span>
                     )}
@@ -484,19 +484,19 @@ export const AdminMessagesView: React.FC = () => {
         {/* RIGHT PANEL: Active Chat Thread                          */}
         {/* ======================================================== */}
         <div
-          className={`flex-1 flex flex-col bg-[#0A1024] min-w-0 h-full ${
+          className={`flex-1 flex flex-col bg-[#121212] min-w-0 h-full ${
             !mobileThreadOpen ? 'hidden md:flex' : 'flex'
           }`}
         >
           {selectedConv ? (
             <>
               {/* Thread Header */}
-              <div className="p-3.5 sm:p-5 border-b border-slate-800/80 flex items-center justify-between gap-3 bg-[#080E20]/90 backdrop-blur-md shrink-0">
+              <div className="p-3.5 sm:p-5 border-b border-[#262626] flex items-center justify-between gap-3 bg-[#101010]/95 backdrop-blur-md shrink-0">
                 <div className="flex items-center gap-3 min-w-0">
                   {/* Mobile Back Button */}
                   <button
                     onClick={() => setMobileThreadOpen(false)}
-                    className="md:hidden p-2 rounded-xl text-slate-400 hover:text-white bg-slate-800 hover:bg-slate-700 transition-colors shrink-0"
+                    className="md:hidden p-2 rounded-xl text-[#A1A1AA] hover:text-white bg-[#181818] hover:bg-[#262626] border border-[#262626] transition-colors shrink-0"
                     title="Back to conversation list"
                   >
                     <ChevronLeft className="w-5 h-5" />
@@ -509,12 +509,12 @@ export const AdminMessagesView: React.FC = () => {
                       onError={(e) => {
                         (e.target as HTMLImageElement).src = `https://ui-avatars.com/api/?name=${encodeURIComponent(
                           selectedConv.clientName || 'User'
-                        )}&background=2563eb&color=fff&bold=true`;
+                        )}&background=262626&color=eee&bold=true`;
                       }}
-                      className="w-10 h-10 rounded-xl object-cover ring-2 ring-slate-700 bg-slate-800"
+                      className="w-10 h-10 rounded-xl object-cover ring-2 ring-[#363636] bg-[#181818]"
                     />
                     {selectedConv.online && (
-                      <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-[#080E20]" />
+                      <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-[#4ADE80] ring-2 ring-[#101010]" />
                     )}
                   </div>
 
@@ -522,12 +522,12 @@ export const AdminMessagesView: React.FC = () => {
                     <h4 className="text-xs sm:text-sm font-bold text-white flex items-center gap-1.5 truncate">
                       <span>{selectedConv.clientName}</span>
                       {selectedConv.clientEmail && (
-                        <span className="text-[11px] font-normal text-slate-400 truncate hidden sm:inline">
+                        <span className="text-[11px] font-normal text-[#8D8D8D] truncate hidden sm:inline">
                           ({selectedConv.clientEmail})
                         </span>
                       )}
                     </h4>
-                    <p className="text-[11px] font-medium text-cyan-400 truncate mt-0.5">
+                    <p className="text-[11px] font-medium text-[#C9C9C9] truncate mt-0.5">
                       {selectedConv.projectSubject}
                     </p>
                   </div>
@@ -535,30 +535,30 @@ export const AdminMessagesView: React.FC = () => {
 
                 {/* Encrypted Channel Badge */}
                 <div className="flex items-center gap-2 shrink-0">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                    <Circle className="w-1.5 h-1.5 fill-emerald-400" />
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-semibold bg-[#181818] text-[#C9C9C9] border border-[#262626]">
+                    <Circle className="w-1.5 h-1.5 fill-[#4ADE80] text-[#4ADE80]" />
                     <span>Encrypted Channel</span>
                   </span>
                 </div>
               </div>
 
               {/* Messages Scroll Area */}
-              <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 bg-[#070D1E]/40">
+              <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 bg-[#0B0B0B]/60">
                 {/* Centered Consultation Notice */}
                 <div className="text-center my-2">
-                  <span className="px-3.5 py-1 rounded-full bg-slate-900/90 text-[11px] text-slate-400 border border-slate-800 font-medium">
+                  <span className="px-3.5 py-1 rounded-full bg-[#181818] text-[11px] text-[#A1A1AA] border border-[#262626] font-medium">
                     Direct Consultation with{' '}
-                    <strong className="text-slate-200">{selectedConv.clientName}</strong>
+                    <strong className="text-[#EEEEEE]">{selectedConv.clientName}</strong>
                   </span>
                 </div>
 
                 {messagesLoading && messages.length === 0 ? (
-                  <div className="py-12 text-center text-slate-500 text-xs flex flex-col items-center justify-center gap-2">
-                    <RefreshCw className="w-5 h-5 animate-spin text-blue-500" />
+                  <div className="py-12 text-center text-[#8D8D8D] text-xs flex flex-col items-center justify-center gap-2">
+                    <RefreshCw className="w-5 h-5 animate-spin text-[#EEEEEE]" />
                     <span>Loading conversation history...</span>
                   </div>
                 ) : messages.length === 0 ? (
-                  <div className="py-16 text-center text-slate-500 text-xs">
+                  <div className="py-16 text-center text-[#8D8D8D] text-xs">
                     No messages in this conversation yet. Send a greeting below!
                   </div>
                 ) : (
@@ -573,18 +573,18 @@ export const AdminMessagesView: React.FC = () => {
                           msg.isMe ? 'flex-row-reverse text-right' : 'text-left'
                         }`}
                       >
-                        <span className="font-bold text-slate-300">
+                        <span className="font-bold text-[#C9C9C9]">
                           {msg.isMe ? 'You (Administrator)' : msg.senderName}
                         </span>
-                        <span className="text-slate-500 text-[10px]">{msg.time}</span>
+                        <span className="text-[#71717A] text-[10px]">{msg.time}</span>
                       </div>
 
                       {/* Message Bubble */}
                       <div
                         className={`max-w-[85%] sm:max-w-[70%] p-3.5 sm:p-4 rounded-2xl text-xs sm:text-sm leading-relaxed break-words whitespace-pre-wrap select-text ${
                           msg.isMe
-                            ? 'bg-blue-600 text-white rounded-tr-sm shadow-[0_0_20px_rgba(37,99,235,0.35)] font-normal'
-                            : 'bg-[#111A2E] text-slate-200 rounded-tl-sm border border-slate-800/80 font-normal shadow-md'
+                            ? 'bg-[#EEEEEE] text-[#121212] rounded-tr-sm shadow-lg font-medium'
+                            : 'bg-[#181818] text-[#EEEEEE] rounded-tl-sm border border-[#262626] font-normal shadow-md'
                         }`}
                       >
                         {msg.text || msg.message}
@@ -598,7 +598,7 @@ export const AdminMessagesView: React.FC = () => {
               {/* Bottom Reply Bar */}
               <form
                 onSubmit={handleSendMessage}
-                className="p-3 sm:p-4 border-t border-slate-800/80 bg-[#070D1E]/95 backdrop-blur-md flex items-center gap-2.5 shrink-0"
+                className="p-3 sm:p-4 border-t border-[#262626] bg-[#101010]/95 backdrop-blur-md flex items-center gap-2.5 shrink-0"
               >
                 <input
                   ref={inputRef}
@@ -623,13 +623,13 @@ export const AdminMessagesView: React.FC = () => {
                     }
                   }}
                   placeholder={`Reply to ${selectedConv.clientName}...`}
-                  className="flex-1 min-w-0 bg-[#0F172A] text-xs sm:text-sm text-white placeholder-slate-500 rounded-xl px-4 py-3 border border-slate-800 focus:outline-none focus:border-blue-500 transition-colors"
+                  className="flex-1 min-w-0 bg-[#181818] text-xs sm:text-sm text-[#EEEEEE] placeholder-[#71717A] rounded-xl px-4 py-3 border border-[#262626] focus:outline-none focus:border-[#EEEEEE] transition-colors"
                 />
 
                 <button
                   type="submit"
                   disabled={!inputText.trim() || sending}
-                  className="p-3 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:opacity-40 disabled:cursor-not-allowed text-white shadow-lg shadow-blue-600/30 transition-all shrink-0 active:scale-95 flex items-center justify-center min-w-[44px]"
+                  className="p-3 rounded-xl bg-[#EEEEEE] hover:bg-white disabled:opacity-40 disabled:cursor-not-allowed text-[#121212] shadow-lg transition-all shrink-0 active:scale-95 flex items-center justify-center min-w-[44px]"
                   title="Send reply"
                 >
                   <Send className="w-4 h-4" />
@@ -639,11 +639,11 @@ export const AdminMessagesView: React.FC = () => {
           ) : (
             /* Empty State when no conversation is selected */
             <div className="flex-1 flex flex-col items-center justify-center p-8 text-center">
-              <div className="w-16 h-16 rounded-2xl bg-blue-600/10 border border-blue-500/20 flex items-center justify-center text-blue-400 mb-4 shadow-lg shadow-blue-500/10">
+              <div className="w-16 h-16 rounded-2xl bg-[#181818] border border-[#262626] flex items-center justify-center text-[#EEEEEE] mb-4 shadow-lg">
                 <MessageSquare className="w-8 h-8" />
               </div>
               <h4 className="text-base font-bold text-white mb-1">Select a Conversation</h4>
-              <p className="text-xs text-slate-400 max-w-sm">
+              <p className="text-xs text-[#A1A1AA] max-w-sm">
                 Choose a client from the conversation sidebar on the left to review inquiries, milestones, and send direct architectural replies.
               </p>
             </div>

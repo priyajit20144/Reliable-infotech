@@ -10,28 +10,28 @@ export const QuickActions: React.FC = () => {
       sub: 'Explore live showcase',
       path: '/projects',
       icon: FolderGit2,
-      color: 'text-indigo-400 bg-indigo-500/10 border-indigo-500/20',
+      color: 'text-[#EEEEEE] bg-[#121212] border-[#363636]',
     },
     {
       label: 'Request Website',
       sub: 'Build custom product',
       path: '/request',
       icon: PlusCircle,
-      color: 'text-purple-400 bg-purple-500/10 border-purple-500/20',
+      color: 'text-[#EEEEEE] bg-[#121212] border-[#363636]',
     },
     {
       label: 'Contact Team',
       sub: 'Talk to an architect',
       path: '/contact',
       icon: MessageSquare,
-      color: 'text-cyan-400 bg-cyan-500/10 border-cyan-500/20',
+      color: 'text-[#C9C9C9] bg-[#121212] border-[#363636]',
     },
     {
       label: 'View Requests',
       sub: 'Track active status',
       path: '/dashboard/requests',
       icon: GitPullRequest,
-      color: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20',
+      color: 'text-[#EEEEEE] bg-[#121212] border-[#363636]',
     },
   ];
 
@@ -47,18 +47,18 @@ export const QuickActions: React.FC = () => {
             <Link
               key={i}
               to={act.path}
-              className="p-3.5 rounded-xl bg-white/[0.02] hover:bg-white/[0.06] border border-white/5 hover:border-indigo-500/30 transition-all flex items-center gap-3 group"
+              className="p-3.5 rounded bg-[#121212] hover:bg-[#1E1E1E] border border-[#262626] hover:border-[#363636] transition-all flex items-center gap-3 group"
             >
               <div
-                className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 ${act.color} group-hover:scale-105 transition-transform`}
+                className={`w-9 h-9 rounded border flex items-center justify-center shrink-0 ${act.color} group-hover:scale-105 transition-transform`}
               >
                 <Icon className="w-4 h-4" />
               </div>
               <div className="truncate">
-                <p className="text-xs font-semibold text-white group-hover:text-indigo-300 transition-colors truncate">
+                <p className="text-xs font-semibold text-white group-hover:text-[#EEEEEE] transition-colors truncate">
                   {act.label}
                 </p>
-                <p className="text-[10px] text-gray-400 truncate">{act.sub}</p>
+                <p className="text-[10px] font-mono text-[#71717A] truncate">{act.sub}</p>
               </div>
             </Link>
           );

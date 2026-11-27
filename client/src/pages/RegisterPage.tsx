@@ -67,7 +67,7 @@ export const RegisterPage: React.FC = () => {
       case 2:
         return { score: 50, label: 'Fair', color: 'bg-amber-500' };
       case 3:
-        return { score: 75, label: 'Good', color: 'bg-sky-500' };
+        return { score: 75, label: 'Good', color: 'bg-[#C9C9C9]' };
       case 4:
         return { score: 100, label: 'Strong', color: 'bg-emerald-500' };
       default:

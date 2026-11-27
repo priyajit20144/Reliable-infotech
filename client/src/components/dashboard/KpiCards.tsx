@@ -26,7 +26,7 @@ export const KpiCards: React.FC<KpiCardsProps> = ({ stats }) => {
       value: stats.totalRequests,
       trend: '+20% from last month',
       icon: FolderGit2,
-      iconBg: 'bg-indigo-500/15 text-indigo-400 border-indigo-500/30',
+      iconBg: 'bg-[#121212] text-[#EEEEEE] border-[#363636]',
       link: '/dashboard/requests',
     },
     {
@@ -34,7 +34,7 @@ export const KpiCards: React.FC<KpiCardsProps> = ({ stats }) => {
       value: stats.activeProjects,
       trend: '+100% active sprint',
       icon: Monitor,
-      iconBg: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30',
+      iconBg: 'bg-[#121212] text-[#EEEEEE] border-[#363636]',
       link: '/dashboard/requests',
     },
     {
@@ -42,7 +42,7 @@ export const KpiCards: React.FC<KpiCardsProps> = ({ stats }) => {
       value: stats.pendingRequests,
       trend: 'Under team review',
       icon: Clock,
-      iconBg: 'bg-amber-500/15 text-amber-400 border-amber-500/30',
+      iconBg: 'bg-[#121212] text-[#C9C9C9] border-[#363636]',
       link: '/dashboard/requests',
     },
     {
@@ -50,7 +50,7 @@ export const KpiCards: React.FC<KpiCardsProps> = ({ stats }) => {
       value: stats.completedProjects,
       trend: 'Successfully launched',
       icon: CheckCircle2,
-      iconBg: 'bg-purple-500/15 text-purple-400 border-purple-500/30',
+      iconBg: 'bg-[#121212] text-[#EEEEEE] border-[#363636]',
       link: '/dashboard/requests',
     },
   ];

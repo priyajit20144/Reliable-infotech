@@ -9,7 +9,7 @@ export const AppShell: React.FC = () => {
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
 
   return (
-    <div className="min-h-screen w-full bg-[#0B0F19] text-[#F8FAFC] flex flex-col">
+    <div className="min-h-screen w-full bg-[#0B0B0B] text-[#EEEEEE] flex flex-col">
       {/* 1. Global Public Navbar: Always visible across all sections including Dashboard */}
       <PublicNavbar />
 
@@ -30,7 +30,7 @@ export const AppShell: React.FC = () => {
         </div>
 
         {/* Main Content Area */}
-        <div className="flex flex-col min-w-0 w-full min-h-[calc(100vh-5rem)] bg-[#0B0F19]">
+        <div className="flex flex-col min-w-0 w-full min-h-[calc(100vh-5rem)] bg-[#0B0B0B]">
           {/* Workspace Context Toolbar */}
           <Navbar onOpenMobileSidebar={() => setMobileSidebarOpen(true)} />
 

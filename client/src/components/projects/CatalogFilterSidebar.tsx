@@ -111,12 +111,12 @@ export const CatalogFilterSidebar: React.FC<CatalogFilterSidebarProps> = ({
                 Filters
               </h3>
               {activeFiltersCount > 0 && (
-                <span className="px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-indigo-500/25 text-indigo-300 border border-indigo-500/40 animate-pulse">
+                <span className="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-[#EEEEEE] text-[#121212]">
                   {activeFiltersCount} Active
                 </span>
               )}
             </div>
-            <p className="text-[9px] text-gray-400">Single option refine</p>
+            <p className="text-[9px] text-[#71717A] font-mono">Single option refine</p>
           </div>
         </div>
 
@@ -124,10 +124,10 @@ export const CatalogFilterSidebar: React.FC<CatalogFilterSidebarProps> = ({
           <button
             type="button"
             onClick={onClearFilters}
-            className="group/reset inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-semibold text-gray-400 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 transition-all duration-200 cursor-pointer"
+            className="group/reset inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono font-semibold text-[#A1A1AA] hover:text-white bg-[#121212] hover:bg-[#222222] border border-[#262626] transition-all duration-200 cursor-pointer"
             title="Reset all filters"
           >
-            <RotateCcw className="w-2.5 h-2.5 text-indigo-400 group-hover/reset:-rotate-180 transition-transform duration-500" />
+            <RotateCcw className="w-2.5 h-2.5 text-[#EEEEEE] group-hover/reset:-rotate-180 transition-transform duration-500" />
             <span>Reset</span>
           </button>
         )}
@@ -143,18 +143,18 @@ export const CatalogFilterSidebar: React.FC<CatalogFilterSidebarProps> = ({
           className="w-full flex items-center justify-between py-1 group/header cursor-pointer text-left transition-colors"
         >
           <div className="flex items-center gap-1.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-indigo-400" />
-            <h4 className="text-[10px] font-bold uppercase tracking-wider text-gray-300 group-hover/header:text-white transition-colors">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#EEEEEE]" />
+            <h4 className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C9C9C9] group-hover/header:text-white transition-colors">
               Category
             </h4>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="text-[9px] text-indigo-300 font-semibold truncate max-w-[100px] px-1.5 py-0.5 rounded bg-indigo-500/15 border border-indigo-500/25">
+            <span className="text-[9px] font-mono text-[#EEEEEE] font-semibold truncate max-w-[100px] px-1.5 py-0.5 rounded bg-[#121212] border border-[#363636]">
               {selectedCategory}
             </span>
             <ChevronDown
-              className={`w-3 h-3 text-gray-400 group-hover/header:text-white transition-transform duration-300 ${
-                activeSection === 'category' ? 'rotate-180 text-indigo-400' : 'rotate-0'
+              className={`w-3 h-3 text-[#8D8D8D] group-hover/header:text-white transition-transform duration-300 ${
+                activeSection === 'category' ? 'rotate-180 text-[#EEEEEE]' : 'rotate-0'
               }`}
             />
           </div>
@@ -174,18 +174,18 @@ export const CatalogFilterSidebar: React.FC<CatalogFilterSidebarProps> = ({
                     onSelectCategory(cat.label);
                     if (isMobile && onCloseMobile) onCloseMobile();
                   }}
-                  className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-[11px] transition-all duration-200 group/cat cursor-pointer ${
+                  className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded text-[11px] transition-all duration-200 group/cat cursor-pointer ${
                     isSelected
-                      ? 'bg-gradient-to-r from-indigo-600 via-indigo-500 to-purple-600 text-white font-semibold shadow-[0_0_15px_rgba(99,102,241,0.35)] border border-indigo-400/40 translate-x-0.5'
-                      : 'text-gray-400 hover:text-white hover:bg-white/[0.05] hover:translate-x-0.5 border border-transparent'
+                      ? 'bg-[#EEEEEE] text-[#121212] font-semibold border border-[#EEEEEE] translate-x-0.5'
+                      : 'text-[#8D8D8D] hover:text-white hover:bg-[#121212] hover:translate-x-0.5 border border-transparent'
                   }`}
                 >
                   <div className="flex items-center gap-2 min-w-0">
                     <Icon
                       className={`w-3 h-3 shrink-0 transition-transform duration-200 ${
                         isSelected
-                          ? 'text-white scale-110'
-                          : 'text-gray-400 group-hover/cat:text-indigo-400 group-hover/cat:scale-110'
+                          ? 'text-[#121212] scale-110'
+                          : 'text-[#8D8D8D] group-hover/cat:text-white group-hover/cat:scale-110'
                       }`}
                     />
                     <span className="truncate">{cat.label}</span>
@@ -193,13 +193,13 @@ export const CatalogFilterSidebar: React.FC<CatalogFilterSidebarProps> = ({
 
                   <div className="flex items-center gap-1 shrink-0 ml-1.5">
                     {isSelected && (
-                      <span className="w-1 h-1 rounded-full bg-white shadow-[0_0_6px_white] animate-pulse" />
+                      <span className="w-1 h-1 rounded-full bg-[#121212]" />
                     )}
                     <span
-                      className={`text-[9px] font-mono px-1.5 py-0.5 rounded-full transition-colors ${
+                      className={`text-[9px] font-mono px-1.5 py-0.5 rounded transition-colors ${
                         isSelected
-                          ? 'bg-white/20 text-white border border-white/20'
-                          : 'bg-white/5 text-gray-400 group-hover/cat:bg-white/10 group-hover/cat:text-gray-200'
+                          ? 'bg-[#121212]/15 text-[#121212] font-bold'
+                          : 'bg-[#121212] text-[#8D8D8D] group-hover/cat:text-[#EEEEEE]'
                       }`}
                     >
                       {cat.count}
@@ -215,25 +215,25 @@ export const CatalogFilterSidebar: React.FC<CatalogFilterSidebarProps> = ({
       {/* =================================================================== */}
       {/* 3. TECHNOLOGY SECTION (Single Option Expandable Radio)              */}
       {/* =================================================================== */}
-      <div className="relative z-10 space-y-1.5 pt-3 border-t border-white/10">
+      <div className="relative z-10 space-y-1.5 pt-3 border-t border-[#262626]">
         <button
           type="button"
           onClick={() => toggleSection('technology')}
           className="w-full flex items-center justify-between py-1 group/header cursor-pointer text-left transition-colors"
         >
           <div className="flex items-center gap-1.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
-            <h4 className="text-[10px] font-bold uppercase tracking-wider text-gray-300 group-hover/header:text-white transition-colors">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#A1A1AA]" />
+            <h4 className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C9C9C9] group-hover/header:text-white transition-colors">
               Technology
             </h4>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="text-[9px] text-cyan-300 font-semibold truncate max-w-[100px] px-1.5 py-0.5 rounded bg-cyan-500/15 border border-cyan-500/25">
+            <span className="text-[9px] font-mono text-[#EEEEEE] font-semibold truncate max-w-[100px] px-1.5 py-0.5 rounded bg-[#121212] border border-[#363636]">
               {selectedTechs.length > 0 ? selectedTechs[0] : 'All'}
             </span>
             <ChevronDown
-              className={`w-3 h-3 text-gray-400 group-hover/header:text-white transition-transform duration-300 ${
-                activeSection === 'technology' ? 'rotate-180 text-cyan-400' : 'rotate-0'
+              className={`w-3 h-3 text-[#8D8D8D] group-hover/header:text-white transition-transform duration-300 ${
+                activeSection === 'technology' ? 'rotate-180 text-[#EEEEEE]' : 'rotate-0'
               }`}
             />
           </div>
@@ -246,29 +246,29 @@ export const CatalogFilterSidebar: React.FC<CatalogFilterSidebarProps> = ({
               onClick={() => {
                 if (selectedTechs.length > 0) onToggleTech(selectedTechs[0]);
               }}
-              className={`w-full flex items-center justify-between px-2 py-1.5 rounded-lg text-[11px] transition-all duration-200 group/tech cursor-pointer active:scale-[0.98] border ${
+              className={`w-full flex items-center justify-between px-2 py-1.5 rounded text-[11px] transition-all duration-200 group/tech cursor-pointer active:scale-[0.98] border ${
                 selectedTechs.length === 0
-                  ? 'bg-cyan-500/15 border-cyan-500/35 text-white shadow-sm'
-                  : 'border-transparent hover:bg-white/[0.04] text-gray-400 hover:text-gray-200'
+                  ? 'bg-[#121212] border-[#EEEEEE]/50 text-white'
+                  : 'border-transparent hover:bg-[#121212] text-[#8D8D8D] hover:text-[#EEEEEE]'
               }`}
             >
               <div className="flex items-center gap-2 min-w-0">
                 <div
                   className={`w-3.5 h-3.5 rounded-full border flex items-center justify-center transition-all duration-200 shrink-0 ${
                     selectedTechs.length === 0
-                      ? 'border-cyan-400 bg-cyan-500/20 shadow-[0_0_8px_rgba(6,182,212,0.5)]'
-                      : 'border-slate-700 bg-slate-900/80 group-hover/tech:border-cyan-400/50'
+                      ? 'border-[#EEEEEE] bg-[#262626]'
+                      : 'border-[#363636] bg-[#121212] group-hover/tech:border-[#8D8D8D]'
                   }`}
                 >
                   {selectedTechs.length === 0 && (
-                    <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_6px_#22D3EE] animate-in zoom-in-50 duration-150" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#EEEEEE] animate-in zoom-in-50 duration-150" />
                   )}
                 </div>
                 <span className={`truncate text-[11px] ${selectedTechs.length === 0 ? 'font-bold text-white' : 'font-normal'}`}>
                   All Technologies
                 </span>
               </div>
-              <span className={`text-[9px] font-mono px-1.5 py-0.5 rounded-md ${selectedTechs.length === 0 ? 'bg-cyan-500/30 text-cyan-200 font-bold' : 'text-gray-500'}`}>
+              <span className={`text-[9px] font-mono px-1.5 py-0.5 rounded ${selectedTechs.length === 0 ? 'bg-[#EEEEEE] text-[#121212] font-bold' : 'text-[#71717A]'}`}>
                 {categoriesList[0]?.count ?? 0}
               </span>
             </div>
@@ -281,22 +281,22 @@ export const CatalogFilterSidebar: React.FC<CatalogFilterSidebarProps> = ({
                 <div
                   key={t.name}
                   onClick={() => onToggleTech(t.name)}
-                  className={`w-full flex items-center justify-between px-2 py-1.5 rounded-lg text-[11px] transition-all duration-200 group/tech cursor-pointer active:scale-[0.98] border ${
+                  className={`w-full flex items-center justify-between px-2 py-1.5 rounded text-[11px] transition-all duration-200 group/tech cursor-pointer active:scale-[0.98] border ${
                     isChecked
-                      ? 'bg-cyan-500/15 border-cyan-500/35 text-white shadow-sm'
-                      : 'border-transparent hover:bg-white/[0.04] text-gray-400 hover:text-gray-200'
+                      ? 'bg-[#121212] border-[#EEEEEE]/50 text-white'
+                      : 'border-transparent hover:bg-[#121212] text-[#8D8D8D] hover:text-[#EEEEEE]'
                   }`}
                 >
                   <div className="flex items-center gap-2 min-w-0">
                     <div
                       className={`w-3.5 h-3.5 rounded-full border flex items-center justify-center transition-all duration-200 shrink-0 ${
                         isChecked
-                          ? 'border-cyan-400 bg-cyan-500/20 shadow-[0_0_8px_rgba(6,182,212,0.5)]'
-                          : 'border-slate-700 bg-slate-900/80 group-hover/tech:border-cyan-400/50'
+                          ? 'border-[#EEEEEE] bg-[#262626]'
+                          : 'border-[#363636] bg-[#121212] group-hover/tech:border-[#8D8D8D]'
                       }`}
                     >
                       {isChecked && (
-                        <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_6px_#22D3EE] animate-in zoom-in-50 duration-150" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#EEEEEE] animate-in zoom-in-50 duration-150" />
                       )}
                     </div>
 
@@ -304,7 +304,7 @@ export const CatalogFilterSidebar: React.FC<CatalogFilterSidebarProps> = ({
                       className={`truncate text-[11px] ${
                         isChecked
                           ? 'font-bold text-white'
-                          : 'font-normal group-hover/tech:text-gray-200'
+                          : 'font-normal group-hover/tech:text-[#EEEEEE]'
                       }`}
                     >
                       {t.name}
@@ -312,10 +312,10 @@ export const CatalogFilterSidebar: React.FC<CatalogFilterSidebarProps> = ({
                   </div>
 
                   <span
-                    className={`text-[9px] font-mono px-1.5 py-0.5 rounded-md transition-colors ${
+                    className={`text-[9px] font-mono px-1.5 py-0.5 rounded transition-colors ${
                       isChecked
-                        ? 'bg-cyan-500/30 text-cyan-200 font-bold'
-                        : 'text-gray-500 group-hover/tech:text-gray-300'
+                        ? 'bg-[#EEEEEE] text-[#121212] font-bold'
+                        : 'text-[#71717A] group-hover/tech:text-[#C9C9C9]'
                     }`}
                   >
                     {t.count}
@@ -330,25 +330,25 @@ export const CatalogFilterSidebar: React.FC<CatalogFilterSidebarProps> = ({
       {/* =================================================================== */}
       {/* 4. PROJECT TYPE SECTION (Single Option Expandable Radio)            */}
       {/* =================================================================== */}
-      <div className="relative z-10 space-y-1.5 pt-3 border-t border-white/10">
+      <div className="relative z-10 space-y-1.5 pt-3 border-t border-[#262626]">
         <button
           type="button"
           onClick={() => toggleSection('projectType')}
           className="w-full flex items-center justify-between py-1 group/header cursor-pointer text-left transition-colors"
         >
           <div className="flex items-center gap-1.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-purple-400" />
-            <h4 className="text-[10px] font-bold uppercase tracking-wider text-gray-300 group-hover/header:text-white transition-colors">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#71717A]" />
+            <h4 className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#C9C9C9] group-hover/header:text-white transition-colors">
               Project Type
             </h4>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="text-[9px] text-purple-300 font-semibold truncate max-w-[100px] px-1.5 py-0.5 rounded bg-purple-500/15 border border-purple-500/25">
+            <span className="text-[9px] font-mono text-[#EEEEEE] font-semibold truncate max-w-[100px] px-1.5 py-0.5 rounded bg-[#121212] border border-[#363636]">
               {selectedTypes.length > 0 ? selectedTypes[0] : 'All'}
             </span>
             <ChevronDown
-              className={`w-3 h-3 text-gray-400 group-hover/header:text-white transition-transform duration-300 ${
-                activeSection === 'projectType' ? 'rotate-180 text-purple-400' : 'rotate-0'
+              className={`w-3 h-3 text-[#8D8D8D] group-hover/header:text-white transition-transform duration-300 ${
+                activeSection === 'projectType' ? 'rotate-180 text-[#EEEEEE]' : 'rotate-0'
               }`}
             />
           </div>
@@ -361,30 +361,30 @@ export const CatalogFilterSidebar: React.FC<CatalogFilterSidebarProps> = ({
               onClick={() => {
                 if (selectedTypes.length > 0) onToggleType(selectedTypes[0]);
               }}
-              className={`w-full flex items-center justify-between px-2 py-1.5 rounded-lg text-[11px] transition-all duration-200 group/type cursor-pointer active:scale-[0.98] border ${
+              className={`w-full flex items-center justify-between px-2 py-1.5 rounded text-[11px] transition-all duration-200 group/type cursor-pointer active:scale-[0.98] border ${
                 selectedTypes.length === 0
-                  ? 'bg-purple-500/15 border-purple-500/35 text-white shadow-sm'
-                  : 'border-transparent hover:bg-white/[0.04] text-gray-400 hover:text-gray-200'
+                  ? 'bg-[#121212] border-[#EEEEEE]/50 text-white'
+                  : 'border-transparent hover:bg-[#121212] text-[#8D8D8D] hover:text-[#EEEEEE]'
               }`}
             >
               <div className="flex items-center gap-2 min-w-0">
                 <div
                   className={`w-3.5 h-3.5 rounded-full border flex items-center justify-center transition-all duration-200 shrink-0 ${
                     selectedTypes.length === 0
-                      ? 'border-purple-400 bg-purple-500/20 shadow-[0_0_8px_rgba(168,85,247,0.5)]'
-                      : 'border-slate-700 bg-slate-900/80 group-hover/type:border-purple-400/50'
+                      ? 'border-[#EEEEEE] bg-[#262626]'
+                      : 'border-[#363636] bg-[#121212] group-hover/type:border-[#8D8D8D]'
                   }`}
                 >
                   {selectedTypes.length === 0 && (
-                    <span className="w-1.5 h-1.5 rounded-full bg-purple-400 shadow-[0_0_6px_#C084FC] animate-in zoom-in-50 duration-150" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#EEEEEE] animate-in zoom-in-50 duration-150" />
                   )}
                 </div>
-                <SlidersHorizontal className={`w-3 h-3 shrink-0 ${selectedTypes.length === 0 ? 'text-purple-300' : 'text-gray-400'}`} />
+                <SlidersHorizontal className={`w-3 h-3 shrink-0 ${selectedTypes.length === 0 ? 'text-[#EEEEEE]' : 'text-[#8D8D8D]'}`} />
                 <span className={`truncate text-[11px] ${selectedTypes.length === 0 ? 'font-bold text-white' : 'font-normal'}`}>
                   All Types
                 </span>
               </div>
-              <span className={`text-[9px] font-mono px-1.5 py-0.5 rounded-md ${selectedTypes.length === 0 ? 'bg-purple-500/30 text-purple-200 font-bold' : 'text-gray-500'}`}>
+              <span className={`text-[9px] font-mono px-1.5 py-0.5 rounded ${selectedTypes.length === 0 ? 'bg-[#EEEEEE] text-[#121212] font-bold' : 'text-[#71717A]'}`}>
                 {categoriesList[0]?.count ?? 0}
               </span>
             </div>
@@ -398,28 +398,28 @@ export const CatalogFilterSidebar: React.FC<CatalogFilterSidebarProps> = ({
                 <div
                   key={type.name}
                   onClick={() => onToggleType(type.name)}
-                  className={`w-full flex items-center justify-between px-2 py-1.5 rounded-lg text-[11px] transition-all duration-200 group/type cursor-pointer active:scale-[0.98] border ${
+                  className={`w-full flex items-center justify-between px-2 py-1.5 rounded text-[11px] transition-all duration-200 group/type cursor-pointer active:scale-[0.98] border ${
                     isChecked
-                      ? 'bg-purple-500/15 border-purple-500/35 text-white shadow-sm'
-                      : 'border-transparent hover:bg-white/[0.04] text-gray-400 hover:text-gray-200'
+                      ? 'bg-[#121212] border-[#EEEEEE]/50 text-white'
+                      : 'border-transparent hover:bg-[#121212] text-[#8D8D8D] hover:text-[#EEEEEE]'
                   }`}
                 >
                   <div className="flex items-center gap-2 min-w-0">
                     <div
                       className={`w-3.5 h-3.5 rounded-full border flex items-center justify-center transition-all duration-200 shrink-0 ${
                         isChecked
-                          ? 'border-purple-400 bg-purple-500/20 shadow-[0_0_8px_rgba(168,85,247,0.5)]'
-                          : 'border-slate-700 bg-slate-900/80 group-hover/type:border-purple-400/50'
+                          ? 'border-[#EEEEEE] bg-[#262626]'
+                          : 'border-[#363636] bg-[#121212] group-hover/type:border-[#8D8D8D]'
                       }`}
                     >
                       {isChecked && (
-                        <span className="w-1.5 h-1.5 rounded-full bg-purple-400 shadow-[0_0_6px_#C084FC] animate-in zoom-in-50 duration-150" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#EEEEEE] animate-in zoom-in-50 duration-150" />
                       )}
                     </div>
 
                     <Icon
                       className={`w-3 h-3 shrink-0 transition-colors ${
-                        isChecked ? 'text-purple-300' : 'text-gray-400 group-hover/type:text-gray-300'
+                        isChecked ? 'text-[#EEEEEE]' : 'text-[#8D8D8D] group-hover/type:text-[#C9C9C9]'
                       }`}
                     />
 
@@ -427,7 +427,7 @@ export const CatalogFilterSidebar: React.FC<CatalogFilterSidebarProps> = ({
                       className={`truncate text-[11px] ${
                         isChecked
                           ? 'font-bold text-white'
-                          : 'font-normal group-hover/type:text-gray-200'
+                          : 'font-normal group-hover/type:text-[#EEEEEE]'
                       }`}
                     >
                       {type.name}
@@ -435,10 +435,10 @@ export const CatalogFilterSidebar: React.FC<CatalogFilterSidebarProps> = ({
                   </div>
 
                   <span
-                    className={`text-[9px] font-mono px-1.5 py-0.5 rounded-md transition-colors ${
+                    className={`text-[9px] font-mono px-1.5 py-0.5 rounded transition-colors ${
                       isChecked
-                        ? 'bg-purple-500/30 text-purple-200 font-bold'
-                        : 'text-gray-500 group-hover/type:text-gray-300'
+                        ? 'bg-[#EEEEEE] text-[#121212] font-bold'
+                        : 'text-[#71717A] group-hover/type:text-[#C9C9C9]'
                     }`}
                   >
                     {type.count}
@@ -457,12 +457,12 @@ export const CatalogFilterSidebar: React.FC<CatalogFilterSidebarProps> = ({
         <button
           type="button"
           onClick={onClearFilters}
-          className="w-full py-2 px-3 rounded-xl text-[11px] font-bold text-slate-300 hover:text-white bg-gradient-to-r from-white/[0.04] to-white/[0.02] hover:from-white/10 hover:to-white/5 border border-white/10 hover:border-indigo-500/40 shadow-sm transition-all duration-200 flex items-center justify-center gap-1.5 group/clear active:scale-[0.98] cursor-pointer"
+          className="w-full py-2 px-3 rounded text-[11px] font-mono font-bold text-[#C9C9C9] hover:text-white bg-[#121212] hover:bg-[#222222] border border-[#262626] hover:border-[#363636] shadow-sm transition-all duration-200 flex items-center justify-center gap-1.5 group/clear active:scale-[0.98] cursor-pointer"
         >
-          <RotateCcw className="w-3 h-3 text-indigo-400 group-hover/clear:-rotate-180 transition-transform duration-500" />
+          <RotateCcw className="w-3 h-3 text-[#EEEEEE] group-hover/clear:-rotate-180 transition-transform duration-500" />
           <span>Clear Filters</span>
           {activeFiltersCount > 0 && (
-            <span className="w-3.5 h-3.5 rounded-full bg-indigo-500/30 text-indigo-300 border border-indigo-500/40 text-[8px] flex items-center justify-center font-mono font-bold">
+            <span className="w-4 h-4 rounded bg-[#EEEEEE] text-[#121212] text-[9px] flex items-center justify-center font-mono font-bold">
               {activeFiltersCount}
             </span>
           )}
